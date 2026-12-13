@@ -1,0 +1,128 @@
+
+/* ══════════════════════════════════════════════════════════════════════
+   Strass Go · rafraîchissement « Uber » des écrans après connexion
+   (Accueil · Recherche · Favoris · Réglages · barre de navigation · fiches)
+   100 % CSS : aucune logique de l'app modifiée, l'écran d'accueil d'avant connexion n'est pas touché.
+   Noir profond, surfaces plates, typographie nette, rouge Strasbourg pour l'action.
+   ══════════════════════════════════════════════════════════════════════ */
+:root{--sgu-ease:cubic-bezier(.32,.72,0,1);--sgu-s1:#0F0F10;--sgu-s2:#161617;--sgu-bd:rgba(255,255,255,.07);--sgu-bd2:rgba(255,255,255,.12);--sgu-tx2:#A8A4A0;--sgu-red:#C8102E}
+
+/* ── fonds : noir profond, sans halos rouges ni bleu nuit ── */
+body:not(.light) #view-home,body:not(.light) #view-search,body:not(.light) #view-favs,body:not(.light) #view-info{background:#000}
+body:not(.light) #view-home .home-scroll.ubh{background:#000!important}
+body:not(.light) #view-search .sx-hero{background:#000!important}
+body:not(.light) #view-favs .topbar,body:not(.light) #view-info .topbar{background:#000!important;border-bottom:1px solid var(--sgu-bd)!important;box-shadow:none!important}
+body:not(.light) #view-info .acc-wrap,body:not(.light) #view-favs .fav-wrap{background:#000!important}
+
+/* ── titres façon Uber ── */
+body:not(.light) #view-home .ubh-title{letter-spacing:-.035em!important;font-weight:800!important}
+body:not(.light) #view-home .ubh-hello{color:var(--sgu-tx2)!important;font-weight:600!important}
+body:not(.light) #view-home .ubh-sec-h h2{padding-left:0!important;font-size:21px!important;font-weight:700!important;letter-spacing:-.025em!important}
+body:not(.light) #view-home .ubh-sec-h h2::before,body:not(.light) #view-home .ubh-sec-h h2::after{display:none!important}
+body:not(.light) #view-favs .topbar h1,body:not(.light) #view-info .topbar h1,body:not(.light) #view-favs .topbar h2,body:not(.light) #view-info .topbar h2{text-align:left!important;justify-content:flex-start!important;font-size:30px!important;font-weight:800!important;letter-spacing:-.035em!important}
+body:not(.light) #view-favs .topbar h1 .accent,body:not(.light) #view-info .topbar h1 .accent,body:not(.light) #view-favs .topbar h2 .accent,body:not(.light) #view-info .topbar h2 .accent{color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important;text-shadow:none!important}
+body:not(.light) #view-favs .topbar,body:not(.light) #view-info .topbar{justify-content:space-between!important}
+body:not(.light) .ubh-logo.chrome{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;text-shadow:none!important;filter:none!important}
+
+
+/* ── surfaces : cartes plates, bord fin, aucune lueur ── */
+body:not(.light) #view-home .ubh-envc,body:not(.light) #view-home .ubh-mapcard,body:not(.light) #view-home .hx-info-block,body:not(.light) #view-home .cts-line-card,body:not(.light) #view-home .ubh-sign,body:not(.light) #view-home .ubh-cts,body:not(.light) #view-home .cts-refresh-btn,body:not(.light) #view-home .hx-velo-item,body:not(.light) #view-info .oxy-ws,body:not(.light) #view-info .oxy-ws-group,body:not(.light) #view-info .oxy-ws-identity,body:not(.light) #view-info .set2-group,body:not(.light) #view-info .acc-card,body:not(.light) #view-info .acc-prefs,body:not(.light) #view-info .faq-settings-btn,body:not(.light) #view-favs .fav-notice{
+  background:var(--sgu-s1)!important;border:1px solid var(--sgu-bd)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body:not(.light) #view-home .ubh-envc,body:not(.light) #view-home .ubh-mapcard,body:not(.light) #view-home .hx-info-block,body:not(.light) #view-home .cts-line-card,body:not(.light) #view-home .ubh-tile,body:not(.light) #view-info .set2-group,body:not(.light) #view-info .oxy-ws-group,body:not(.light) #view-info .acc-card{border-radius:18px!important}
+body:not(.light) #view-home .ubh-tile{background:var(--sgu-s1)!important;border:1px solid var(--sgu-bd)!important;box-shadow:none!important}
+body:not(.light) #view-home .ubh-tile-ic,body:not(.light) #view-home .ubh-envc-ic,body:not(.light) #view-home .cts-badge,body:not(.light) #view-home .sgu-cta-ic{box-shadow:none!important;filter:none!important}
+body:not(.light) #view-home .ubh-tile-t,body:not(.light) #view-home .ubh-envc-v b{letter-spacing:-.015em!important}
+body:not(.light) #view-home .ubh-tile-s,body:not(.light) #view-home .ubh-envc-s,body:not(.light) #view-home .ubh-envc-k{color:var(--sgu-tx2)!important}
+body:not(.light) #view-home .ubh-envc-k{letter-spacing:.02em!important}
+body:not(.light) #view-home .ubh-stats{border-color:var(--sgu-bd)!important}
+body:not(.light) #view-home .ubh-mapbtn{background:var(--sgu-s2)!important;border:0!important;box-shadow:none!important}
+/* polices « terminal » remplacées par la police de l'interface */
+body:not(.light) #view-home .cts-status-banner,body:not(.light) #view-home .hx-meteo-pill,body:not(.light) #view-home .hx-info-block,body:not(.light) #view-home .hx-info-block *,body:not(.light) #view-home .cts-line-card *,body:not(.light) #view-home .ubh-envc-s{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+body:not(.light) #view-home .cts-status-banner{background:var(--sgu-s1)!important;border:1px solid var(--sgu-bd)!important;border-radius:14px!important}
+
+/* ── bouton « Services de Strasbourg » sous l'image : carte Uber ── */
+body:not(.light) .sgu-home .sgu-cta{background:var(--sgu-s1)!important;background-image:none!important;border:1px solid var(--sgu-bd2)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+body:not(.light) .sgu-home .sgu-cta::before,body:not(.light) .sgu-home .sgu-cta::after{display:none!important}
+body:not(.light) .sgu-home .sgu-cta-ic{background:var(--sgu-red)!important;background-image:none!important;box-shadow:none!important}
+body:not(.light) .sgu-home .sgu-cta-arr{background:rgba(255,255,255,.1)!important}
+
+
+/* ── titres Favoris / Réglages / Recherche : texte net façon Uber (le rendu néon WebGL est masqué) ── */
+body:not(.light) .sgt-layer{display:none!important}
+body:not(.light) .sgt-h.sgt-on{color:#fff!important}
+body:not(.light) .sgt-h,body:not(.light) .sgt-h.sgt-on{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;font-weight:800!important;letter-spacing:-.035em!important}
+body:not(.light) #view-favs .topbar h1.sgt-h,body:not(.light) #view-info .topbar h1.sgt-h,body:not(.light) #view-favs .topbar h2.sgt-h,body:not(.light) #view-info .topbar h2.sgt-h{font-size:30px!important;text-align:left!important}
+body:not(.light) .sgt-h .accent,body:not(.light) .sgt-h.sgt-on .accent{color:inherit!important}
+body:not(.light) .sx-hero-txt h1.sgt-h b,body:not(.light) .sx-hero-txt h1.sgt-h.sgt-on b,body:not(.light) .sx-hero-txt h2.sgt-h b,body:not(.light) .sx-hero-txt h2.sgt-h.sgt-on b{color:var(--sgu-red)!important}
+
+body:not(.light) #view-favs .topbar,body:not(.light) #view-info .topbar{justify-content:flex-start!important;padding-left:18px!important}
+
+/* ── recherche, puces, filtres : pilules Uber ── */
+body:not(.light) #view-home .ubh-search,body:not(.light) #view-search .sx-bar{background:var(--sgu-s2)!important;border:0!important;box-shadow:none!important;border-radius:999px!important}
+body:not(.light) #view-home .ubh-search:focus-within,body:not(.light) #view-search .sx-bar:focus-within{box-shadow:inset 0 0 0 2px #fff!important}
+
+body:not(.light) #view-home .ubh-chip,body:not(.light) #view-search .sx-chip,body:not(.light) #view-home .cts-filter-btn,body:not(.light) #view-home .ubh-badge{background:var(--sgu-s2)!important;border:0!important;box-shadow:none!important;color:#fff!important}
+body:not(.light) #view-home .ubh-chip,body:not(.light) #view-search .sx-chip,body:not(.light) #view-home .cts-filter-btn{border-radius:999px!important;font-weight:600!important}
+body:not(.light) #view-search .sx-chip.on,body:not(.light) #view-home .cts-filter-btn.active{background:#fff!important;color:#000!important;box-shadow:none!important;background-image:none!important}
+
+
+/* ── mode de transport : pastilles plates, sélection blanche (Uber) ── */
+body:not(.light) #view-home .ubh-mode-ic{background:var(--sgu-s2)!important;border:0!important;box-shadow:none!important}
+body:not(.light) #view-home .ubh-mode.on .ubh-mode-ic,body:not(.light) #view-home .ubh-mode[aria-selected="true"] .ubh-mode-ic,body:not(.light) #view-home .ubh-mode.active .ubh-mode-ic{background:#fff!important;color:#000!important;box-shadow:none!important}
+body:not(.light) #view-home .ubh-mode.on .ubh-mode-ic svg,body:not(.light) #view-home .ubh-mode[aria-selected="true"] .ubh-mode-ic svg,body:not(.light) #view-home .ubh-mode.active .ubh-mode-ic svg{color:#000!important;stroke:#000!important}
+
+
+body:not(.light) #view-home .ubh-modes-label b{color:inherit!important}
+
+/* ── boutons d'action : rouge Strasbourg plat ── */
+body:not(.light) #view-info .acc-save,body:not(.light) #view-home .cts-refresh-btn:active{background:var(--sgu-red)!important;background-image:none!important;color:#fff!important;box-shadow:0 10px 22px -14px rgba(200,16,46,.9)!important;border:0!important}
+body:not(.light) #view-info .acc-logout{background:transparent!important;border:1px solid rgba(200,16,46,.45)!important;color:#FF6B81!important}
+body:not(.light) #view-info .acc-inp,body:not(.light) #view-info #oxy-q{background:var(--sgu-s2)!important;border:1px solid var(--sgu-bd)!important;box-shadow:none!important}
+body:not(.light) #view-info .sw-t{box-shadow:none!important}
+body:not(.light) #view-info .sgprem-card{box-shadow:none!important}
+
+/* ── barre de navigation flottante façon Uber ── */
+body:not(.light) #sgnav.navbar.sgn{background:rgba(14,14,15,.9)!important;backdrop-filter:blur(22px) saturate(180%)!important;-webkit-backdrop-filter:blur(22px) saturate(180%)!important;border:1px solid var(--sgu-bd2)!important;box-shadow:0 14px 34px -12px rgba(0,0,0,.75)!important}
+body:not(.light) #sgnav .nbtab{transition:color .2s var(--sgu-ease),transform .12s ease!important}
+body:not(.light) #sgnav .nbtab:active{transform:scale(.92)}
+body:not(.light) #sgnav .nbtab.active{color:#fff!important}
+body:not(.light) #sgnav .nbtab:not(.active):not(.sgn-c){color:#8E8A86!important}
+body:not(.light) #sgnav .nav-ind{background:rgba(255,255,255,.1)!important;box-shadow:none!important;border:0!important;transition:transform .32s var(--sgu-ease),width .32s var(--sgu-ease)!important}
+body:not(.light) #sgnav .sgn-fab{background:var(--sgu-red)!important;background-image:none!important;box-shadow:0 10px 22px -10px rgba(200,16,46,.9),0 0 0 4px #000!important;transition:transform .15s ease!important}
+body:not(.light) #sgnav .sgn-c:active .sgn-fab{transform:scale(.92)}
+
+
+
+
+
+/* ── fiches (arrêt / véhicule / météo / air) : tiroir Uber ── */
+body:not(.light) .modal-bg .modal,body:not(.light) .detail-bg .detail-panel{background:#0B0B0C!important;border-top:1px solid var(--sgu-bd2)!important;box-shadow:0 -20px 60px -20px rgba(0,0,0,.85)!important}
+body:not(.light) .modal-bg .modal,body:not(.light) .detail-bg .detail-panel{border-radius:24px 24px 0 0!important}
+body:not(.light) .detail-bg .wx-cell,body:not(.light) .detail-bg .wx-week,body:not(.light) .detail-bg .wx-h,body:not(.light) .modal-bg .vd-grid{background:var(--sgu-s1)!important;border:1px solid var(--sgu-bd)!important;box-shadow:none!important}
+
+/* ══════════ ANIMATIONS (transitions d'écran, apparitions en cascade, retour tactile) ══════════ */
+@keyframes sgvIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@keyframes sgvFade{from{opacity:0}to{opacity:1}}
+@keyframes sgvUp{from{opacity:0;transform:translate3d(0,18px,0) scale(.985)}to{opacity:1;transform:none}}
+body:not(.light) #view-home.active,body:not(.light) #view-search.active,body:not(.light) #view-favs.active,body:not(.light) #view-info.active{animation:sgvIn .3s var(--sgu-ease) both}
+body:not(.light) #view-map.active{animation:sgvFade .25s ease both}
+body:not(.light) #view-home.active .ubh-hero>*,body:not(.light) #view-home.active .ubh-modes-label,body:not(.light) #view-home.active .ubh-modes,body:not(.light) #view-home.active .ubh-sec,body:not(.light) #view-home.active .hx-info-section>*,body:not(.light) #view-home.active .sgu-home{animation:sgvUp .42s var(--sgu-ease) both}
+body:not(.light) #view-home.active .ubh-hero>*:nth-child(2){animation-delay:.03s}body:not(.light) #view-home.active .ubh-hero>*:nth-child(3){animation-delay:.06s}body:not(.light) #view-home.active .ubh-hero>*:nth-child(4){animation-delay:.09s}body:not(.light) #view-home.active .ubh-hero>*:nth-child(5){animation-delay:.12s}body:not(.light) #view-home.active .ubh-hero>*:nth-child(n+6){animation-delay:.15s}
+body:not(.light) #view-home.active .ubh-modes-label{animation-delay:.16s}body:not(.light) #view-home.active .ubh-modes{animation-delay:.19s}
+body:not(.light) #view-home.active .ubh-sec:nth-of-type(1){animation-delay:.22s}body:not(.light) #view-home.active .ubh-sec:nth-of-type(2){animation-delay:.26s}body:not(.light) #view-home.active .ubh-sec:nth-of-type(3){animation-delay:.3s}body:not(.light) #view-home.active .ubh-sec:nth-of-type(n+4){animation-delay:.34s}
+body:not(.light) #view-home.active .ubh-tile{animation:sgvUp .4s var(--sgu-ease) both}
+body:not(.light) #view-home.active .ubh-tile:nth-child(2){animation-delay:.05s}body:not(.light) #view-home.active .ubh-tile:nth-child(3){animation-delay:.1s}body:not(.light) #view-home.active .ubh-tile:nth-child(4){animation-delay:.15s}body:not(.light) #view-home.active .ubh-tile:nth-child(n+5){animation-delay:.2s}
+body:not(.light) #view-search.active .sx-bar,body:not(.light) #view-search.active .sx-chips,body:not(.light) #view-search.active .sx-res{animation:sgvUp .4s var(--sgu-ease) both}
+body:not(.light) #view-search.active .sx-chips{animation-delay:.06s}body:not(.light) #view-search.active .sx-res{animation-delay:.12s}
+body:not(.light) #view-favs.active .fav-wrap>*,body:not(.light) #view-info.active .acc-wrap>*{animation:sgvUp .4s var(--sgu-ease) both}
+body:not(.light) #view-favs.active .fav-wrap>*:nth-child(2),body:not(.light) #view-info.active .acc-wrap>*:nth-child(2){animation-delay:.05s}
+body:not(.light) #view-favs.active .fav-wrap>*:nth-child(3),body:not(.light) #view-info.active .acc-wrap>*:nth-child(3){animation-delay:.1s}
+body:not(.light) #view-favs.active .fav-wrap>*:nth-child(n+4),body:not(.light) #view-info.active .acc-wrap>*:nth-child(n+4){animation-delay:.15s}
+body:not(.light) #view-home .ubh-tile,body:not(.light) #view-home .ubh-envc,body:not(.light) #view-home .ubh-chip,body:not(.light) #view-home .ubh-mode,body:not(.light) #view-home .cts-line-card,body:not(.light) #view-home .ubh-mapbtn,body:not(.light) #view-home .sgu-cta,body:not(.light) #view-search .sx-chip,body:not(.light) #view-info .set2-row,body:not(.light) #view-info .faq-settings-btn,body:not(.light) #view-info .acc-save,body:not(.light) #view-info .acc-logout{transition:transform .14s ease,background-color .2s ease,opacity .2s ease!important}
+body:not(.light) #view-home .ubh-tile:active,body:not(.light) #view-home .ubh-envc:active,body:not(.light) #view-home .cts-line-card:active,body:not(.light) #view-home .ubh-mapbtn:active,body:not(.light) #view-home .sgu-cta:active,body:not(.light) #view-info .faq-settings-btn:active,body:not(.light) #view-info .acc-save:active,body:not(.light) #view-info .acc-logout:active{transform:scale(.975)}
+body:not(.light) #view-home .ubh-chip:active,body:not(.light) #view-home .ubh-mode:active,body:not(.light) #view-search .sx-chip:active,body:not(.light) #view-info .set2-row:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){
+  body:not(.light) #view-home.active,body:not(.light) #view-search.active,body:not(.light) #view-favs.active,body:not(.light) #view-info.active,body:not(.light) #view-map.active,body:not(.light) #view-home.active *,body:not(.light) #view-search.active *,body:not(.light) #view-favs.active *,body:not(.light) #view-info.active *{animation:none!important}
+}
+#sgx-apple{display:none!important}

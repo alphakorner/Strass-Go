@@ -1,0 +1,140 @@
+
+#sg-onb{position:fixed;inset:0;z-index:5200;display:none;align-items:center;justify-content:center;
+  padding:calc(18px + env(safe-area-inset-top,0)) 18px calc(20px + env(safe-area-inset-bottom,0));
+  overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:var(--f);
+  background:radial-gradient(135% 95% at 50% -10%, rgba(217,13,36,.13), transparent 56%), rgba(2,3,6,.90);
+  -webkit-backdrop-filter:blur(20px) saturate(120%);backdrop-filter:blur(20px) saturate(120%);
+  opacity:0;transition:opacity .42s ease}
+#sg-onb.show{opacity:1}
+#sg-onb::before{content:"";position:absolute;left:50%;top:-12%;transform:translateX(-50%);width:140vw;height:60vh;
+  pointer-events:none;filter:blur(90px);opacity:.7;z-index:0;
+  background:radial-gradient(closest-side, rgba(217,13,36,.22), transparent 70%), radial-gradient(closest-side, rgba(123,110,255,.13), transparent 72%)}
+
+.sgo-card{position:relative;z-index:1;width:100%;max-width:440px;margin:auto;border-radius:28px;overflow:hidden;
+  background:linear-gradient(180deg, rgba(20,22,30,.95), rgba(9,10,15,.96));
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 34px 88px rgba(0,0,0,.74), inset 0 1px 0 rgba(255,255,255,.06);
+  transform:translateY(20px) scale(.955);opacity:0;transition:transform .6s cubic-bezier(.22,1,.36,1), opacity .48s ease}
+#sg-onb.show .sgo-card{transform:none;opacity:1}
+.sgo-card::after{content:"";position:absolute;top:-44%;left:50%;transform:translateX(-50%);width:150%;height:62%;pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side, rgba(217,13,36,.15), transparent 70%)}
+
+/* En-tête : dots de progression + croix */
+.sgo-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:16px 18px 0}
+.sgo-dots{display:flex;gap:7px}
+.sgo-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.16);transition:.35s}
+.sgo-dots i.on{width:24px;border-radius:5px;background:linear-gradient(90deg,var(--cyan),#d6323f);box-shadow:0 0 10px rgba(217,13,36,.6)}
+.sgo-x{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);
+  color:#cfd6e2;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.2s;flex:0 0 auto}
+.sgo-x:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* Écrans */
+.sgo-body{position:relative;z-index:2;padding:6px 24px 24px}
+.sgo-screen{display:none}
+.sgo-screen.on{display:block;animation:sgoIn .5s cubic-bezier(.22,1,.36,1)}
+@keyframes sgoIn{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+
+/* Logo métal repris du landing, recadré */
+.sgo-logo{display:flex;justify-content:center;margin:10px 0 4px}
+.sgo-logo .metal-plate{margin:0;padding:8px 20px 10px;border-radius:13px;transform:scale(.92)}
+
+/* Bandeau de slogans (bus · arrêt · panneau stop) */
+.sgo-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:12px 0 4px}
+.sgo-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#cfe9f5;
+  background:rgba(217,13,36,.09);border:1px solid rgba(217,13,36,.26);border-radius:30px;padding:6px 12px;font-family:var(--f)}
+.sgo-chip .e{font-size:14px;line-height:1}
+
+/* Illustration page 1 : notifications Strass Go façon écran de verrouillage */
+.sgo-hero{position:relative;margin:16px auto 8px;width:100%;max-width:330px;min-height:138px}
+.sgo-hero::before{content:"";position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:240px;height:160px;
+  background:radial-gradient(closest-side, rgba(217,13,36,.20), transparent 72%);filter:blur(8px);pointer-events:none}
+.sgo-ntf{position:relative;display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:18px;margin:0 0 10px;
+  background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 26px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:0;transform:translateY(10px) scale(.98);animation:sgoNtf .6s cubic-bezier(.22,1,.36,1) forwards}
+.sgo-screen.on .sgo-ntf:nth-child(1){animation-delay:.18s}
+.sgo-screen.on .sgo-ntf:nth-child(2){animation-delay:.34s;transform:translateY(10px) scale(.98) rotate(0)}
+@keyframes sgoNtf{to{opacity:1;transform:none}}
+.sgo-ntf-ic{width:40px;height:40px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;font-size:20px;
+  background:radial-gradient(circle at 50% 30%, rgba(217,13,36,.30), rgba(217,13,36,.06));border:1px solid rgba(217,13,36,.3)}
+.sgo-ntf-ic.red{background:radial-gradient(circle at 50% 30%, rgba(226,0,26,.34), rgba(226,0,26,.06));border-color:rgba(255,90,77,.4)}
+.sgo-ntf-tx{flex:1;min-width:0;text-align:left}
+.sgo-ntf-tt{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--fd);font-weight:800;font-size:13px;color:#fff}
+.sgo-ntf-tt span{font-family:var(--fm);font-size:10px;font-weight:600;color:var(--muted)}
+.sgo-ntf-ds{font-size:12px;color:rgba(255,255,255,.74);line-height:1.35;margin-top:2px}
+.sgo-ntf-ds b{color:#ffb3ba;font-weight:700}
+
+/* Illustration page 2 : tuiles d'autorisation (position + notifications) */
+.sgo-perms{display:flex;gap:12px;margin:14px 0 4px}
+.sgo-perm{flex:1;position:relative;border-radius:20px;padding:16px 12px 14px;text-align:center;
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);opacity:0;transform:translateY(12px);animation:sgoNtf .55s cubic-bezier(.22,1,.36,1) forwards}
+.sgo-screen.on .sgo-perm:nth-child(1){animation-delay:.16s}
+.sgo-screen.on .sgo-perm:nth-child(2){animation-delay:.3s}
+.sgo-perm-ic{width:56px;height:56px;margin:0 auto 10px;border-radius:18px;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 50% 30%, rgba(217,13,36,.22), rgba(217,13,36,.05));border:1px solid rgba(217,13,36,.28)}
+.sgo-radar{width:15px;height:15px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px rgba(217,13,36,.85);position:relative}
+.sgo-radar::before,.sgo-radar::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:15px;border-radius:50%;
+  border:2px solid rgba(217,13,36,.55);transform:translate(-50%,-50%);animation:sgoPing 2.1s ease-out infinite}
+.sgo-radar::after{animation-delay:1.05s}
+@keyframes sgoPing{0%{width:15px;height:15px;opacity:.85}100%{width:54px;height:54px;opacity:0}}
+.sgo-bell{font-size:27px;line-height:1;animation:sgoSwing 2.6s ease-in-out infinite;transform-origin:50% 14%}
+@keyframes sgoSwing{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(12deg)}82%{transform:rotate(-9deg)}88%{transform:rotate(5deg)}94%{transform:rotate(-2deg)}}
+.sgo-perm-tt{font-family:var(--fd);font-weight:800;font-size:14px;color:#fff}
+.sgo-perm-sb{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35}
+.sgo-perm-badge{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-family:var(--fm);font-size:10px;font-weight:700;
+  letter-spacing:.4px;color:#ffb3ba;background:rgba(217,13,36,.12);border:1px solid rgba(217,13,36,.3);border-radius:30px;padding:3px 9px}
+.sgo-perm.ok .sgo-perm-badge{color:#bff3df;background:rgba(31,217,154,.14);border-color:rgba(31,217,154,.45)}
+.sgo-perm-badge .d{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+
+/* Texte */
+.sgo-title{font-family:var(--fd);font-weight:900;font-size:clamp(21px,calc(5.6 * var(--vwd)),26px);line-height:1.18;color:#fff;
+  text-align:center;letter-spacing:-.3px;margin:16px 0 8px}
+.sgo-title .g{background:linear-gradient(90deg,#d90d24,#d6323f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sgo-lead{font-size:13.5px;line-height:1.6;color:var(--muted);text-align:center;margin:0 auto 16px;max-width:34ch}
+.sgo-lead b{color:#cfe9f5;font-weight:700}
+
+/* Petits points "pourquoi" */
+.sgo-points{display:flex;flex-direction:column;gap:9px;margin:0 0 20px}
+.sgo-pt{display:flex;align-items:center;gap:11px;font-size:12.5px;color:#d6dbe6;line-height:1.4;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:11px 13px;text-align:left}
+.sgo-pt .e{font-size:17px;flex:0 0 auto;width:22px;text-align:center}
+.sgo-pt b{color:#fff;font-weight:700}
+
+/* Bouton principal (pilule premium, façon photo + dégradé app) */
+.sgo-cta{position:relative;width:100%;border:none;cursor:pointer;font-family:var(--fd);font-weight:800;font-size:15.5px;color:#fff;
+  min-height:54px;padding:16px;border-radius:999px;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(180deg, rgba(28,32,44,.98), rgba(10,12,18,.98));
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 14px 32px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .15s ease, box-shadow .25s ease, filter .2s ease}
+.sgo-cta::before{content:"";position:absolute;top:0;left:-70%;width:42%;height:100%;pointer-events:none;
+  background:linear-gradient(105deg, transparent, rgba(255,255,255,.18), transparent);transform:skewX(-18deg);animation:sgoShine 4.5s ease-in-out infinite}
+@keyframes sgoShine{0%{left:-70%}55%{left:150%}100%{left:150%}}
+.sgo-cta:hover{transform:translateY(-1px);box-shadow:0 18px 38px rgba(0,0,0,.55)}
+.sgo-cta:active{transform:translateY(0) scale(.99)}
+.sgo-cta .ar{font-size:17px;transition:transform .25s}
+.sgo-cta:hover .ar{transform:translateX(3px)}
+/* Variante "action clé" : dégradé bleu vif de l'app + halo cyan */
+.sgo-cta.go{color:#fff;background:linear-gradient(135deg,#905f64,#7e4f54);border-color:rgba(255,255,255,.22);
+  box-shadow:0 14px 34px rgba(43,110,224,.46), inset 0 1px 0 rgba(255,255,255,.3);animation:sgoPulse 2.8s ease-in-out infinite}
+@keyframes sgoPulse{0%,100%{box-shadow:0 14px 34px rgba(43,110,224,.40), 0 0 0 rgba(217,13,36,0)}50%{box-shadow:0 14px 34px rgba(43,110,224,.46), 0 0 26px rgba(217,13,36,.30)}}
+.sgo-cta.go:hover{filter:brightness(1.05)}
+.sgo-cta[disabled]{pointer-events:none;filter:saturate(.7) brightness(.92)}
+.sgo-cta.done{background:linear-gradient(135deg,#1fd99a,#10b07e);border-color:rgba(255,255,255,.22);box-shadow:0 14px 32px rgba(31,217,154,.4);animation:none}
+.sgo-spin{width:19px;height:19px;border-radius:50%;border:2.4px solid rgba(255,255,255,.35);border-top-color:#fff;display:inline-block;animation:sgoSpin .7s linear infinite}
+@keyframes sgoSpin{to{transform:rotate(360deg)}}
+
+/* Lien secondaire (façon "Une autre fois") */
+.sgo-skip{display:block;width:100%;margin:13px 0 2px;background:none;border:none;cursor:pointer;
+  font-family:var(--f);font-weight:600;font-size:13px;color:var(--muted);text-align:center;padding:8px;transition:color .2s}
+.sgo-skip:hover{color:#dfe5ee}
+.sgo-fine{margin:12px 6px 0;font-size:11px;line-height:1.5;color:var(--dim);text-align:center}
+.sgo-foot{position:relative;z-index:2;padding:0 24px 18px;text-align:center}
+.sgo-sign{font-family:var(--fm);font-size:9.5px;letter-spacing:.4px;color:rgba(255,255,255,.28)}
+
+@media (max-width:480px){.sgo-card{max-width:min(95vw,390px)}.sgo-hero{max-width:300px}}
+@media (prefers-reduced-motion:reduce){
+  #sg-onb,.sgo-card,.sgo-screen,.sgo-ntf,.sgo-perm{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}
+  .sgo-cta::before,.sgo-cta.go,.sgo-radar::before,.sgo-radar::after,.sgo-bell{animation:none!important}
+}

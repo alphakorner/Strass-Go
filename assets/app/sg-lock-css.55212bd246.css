@@ -1,0 +1,375 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{--vwd:4.11px}
+html.sg-wide{background:radial-gradient(900px 600px at 50% 0%,#1a0508,#030305 70%)!important}
+html.sg-wide body{left:50%!important;right:auto!important;width:480px!important;max-width:480px!important;margin-left:-240px!important;
+  zoom:.9;height:calc(100vh / .9)!important;min-height:calc(100vh / .9)!important;transform:translateZ(0);overflow:hidden!important;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 30px 90px rgba(0,0,0,.7)}
+
+/* ══════════════════════════════════════════════════════════
+   FAQ PAGE — Design Spark Admin (forest dark + lime)
+   © Strass Go v117 — Alpha Korner Strasbourg
+══════════════════════════════════════════════════════════ */
+:root{
+  --faq-bg:#0a0a0a;
+  --faq-bg2:#111111;
+  --faq-bg3:#161616;
+  --faq-lime:#B4F105;
+  --faq-lime-h:#c1f824;
+  --faq-lime-t:rgba(180,241,5,.13);
+  --faq-lime-t2:rgba(180,241,5,.07);
+  --faq-card:#171717;
+  --faq-card2:#1c1c1c;
+  --faq-border:rgba(180,241,5,.10);
+  --faq-border2:rgba(255,255,255,.06);
+  --faq-text:#f0f0f0;
+  --faq-muted:rgba(240,240,240,.45);
+  --faq-shadow:0 10px 30px rgba(0,0,0,.55);
+  --faq-shadow-lg:0 20px 60px rgba(0,0,0,.7);
+  --faq-r:18px;
+  --faq-r-lg:24px;
+  --faq-font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+}
+
+
+/* ── Overlay principal ── */
+#sg-faq-page{
+  position:fixed;inset:0;z-index:800;
+  background:#0a0a0a;
+  display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(28px);
+  transition:opacity .32s cubic-bezier(.4,0,.2,1),
+             visibility .32s,
+             transform .32s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+  font-family:var(--faq-font);
+  -webkit-overflow-scrolling:touch;
+}
+#sg-faq-page.open{
+  opacity:1;visibility:visible;pointer-events:all;
+  transform:translateY(0);
+}
+
+/* ── Topbar ── */
+.faq-topbar{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;gap:12px;
+  padding:14px 20px;
+  background:rgba(10,10,10,.92);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  flex-shrink:0;
+}
+.faq-back-btn{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(180,241,5,.1);
+  border:1px solid rgba(180,241,5,.2);
+  color:var(--faq-lime);
+  border-radius:50px;
+  padding:7px 16px;
+  font-size:13px;font-weight:600;
+  cursor:pointer;
+  transition:all .18s ease;
+  font-family:var(--faq-font);
+  white-space:nowrap;
+}
+.faq-back-btn:hover{
+  background:rgba(180,241,5,.18);
+  transform:translateX(-2px);
+}
+.faq-topbar-brand{
+  display:flex;align-items:center;gap:8px;
+  font-weight:700;font-size:15px;color:var(--faq-lime);
+  letter-spacing:-.01em;
+  flex:1;justify-content:center;
+}
+.faq-topbar-brand span{color:var(--faq-text);}
+.faq-topbar-badge{
+  font-size:11px;color:var(--faq-muted);
+  font-weight:500;white-space:nowrap;
+}
+
+/* ── Contenu scrollable ── */
+.faq-body{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(180,241,5,.2) transparent;
+}
+.faq-body::-webkit-scrollbar{width:4px;}
+.faq-body::-webkit-scrollbar-thumb{background:rgba(180,241,5,.2);border-radius:4px;}
+
+/* ── Hero ── */
+.faq-hero{
+  position:relative;
+  padding:48px 24px 36px;
+  text-align:center;
+  overflow:hidden;
+}
+.faq-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(180,241,5,.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.faq-hero-logo{
+  width:72px;height:72px;border-radius:22px;
+  box-shadow:0 0 0 1px rgba(180,241,5,.25),0 12px 40px rgba(180,241,5,.15);
+  margin:0 auto 20px;display:block;
+  animation:faqLogoPulse 4s ease-in-out infinite;
+}
+@keyframes faqLogoPulse{
+  0%,100%{box-shadow:0 0 0 1px rgba(180,241,5,.25),0 12px 40px rgba(180,241,5,.12);}
+  50%{box-shadow:0 0 0 4px rgba(180,241,5,.15),0 12px 40px rgba(180,241,5,.25);}
+}
+.faq-hero h1,.faq-hero h2{
+  font-size:clamp(26px,6vw,38px);font-weight:800;
+  color:var(--faq-text);line-height:1.1;
+  letter-spacing:-.02em;margin:0 0 12px;
+}
+.faq-hero h1 em,.faq-hero h2 em{
+  font-style:normal;
+  color:var(--faq-lime);
+}
+.faq-hero-sub{
+  font-size:15px;color:var(--faq-muted);
+  max-width:480px;margin:0 auto 28px;line-height:1.6;
+}
+/* Stats pills */
+.faq-hero-stats{
+  display:flex;flex-wrap:wrap;gap:10px;
+  justify-content:center;
+}
+.faq-stat{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(180,241,5,.08);
+  border:1px solid rgba(180,241,5,.15);
+  border-radius:50px;
+  padding:8px 16px;
+  font-size:13px;font-weight:600;color:var(--faq-lime);
+  animation:faqStatIn .5s ease both;
+}
+.faq-stat .fs-ic{font-size:16px;}
+@keyframes faqStatIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* ── Section titre ── */
+.faq-section{padding:0 20px 32px;}
+.faq-section-head{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:16px;padding-bottom:12px;
+  border-bottom:1px solid var(--faq-border);
+}
+.faq-section-ic{
+  width:36px;height:36px;border-radius:12px;
+  background:var(--faq-lime-t);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.faq-section-title{
+  font-size:17px;font-weight:700;color:var(--faq-text);
+  letter-spacing:-.01em;
+}
+.faq-section-sub{
+  font-size:12px;color:var(--faq-muted);font-weight:500;
+  margin-top:1px;
+}
+
+/* ── Feature cards (présentation) ── */
+.faq-features{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-bottom:4px;
+}
+@media(max-width:420px){.faq-features{grid-template-columns:1fr;}}
+.faq-feat-card{
+  background:var(--faq-card);
+  border:1px solid var(--faq-border2);
+  border-radius:var(--faq-r);
+  padding:18px 16px;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  cursor:default;
+}
+.faq-feat-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(180,241,5,.2);
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+}
+.faq-feat-ic{
+  font-size:26px;margin-bottom:8px;
+  display:block;
+  animation:faqFeatIc 3s ease-in-out infinite;
+}
+@keyframes faqFeatIc{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.faq-feat-card h3{
+  font-size:13.5px;font-weight:700;color:var(--faq-text);
+  margin:0 0 5px;letter-spacing:-.01em;
+}
+.faq-feat-card p{
+  font-size:12px;color:var(--faq-muted);line-height:1.5;margin:0;
+}
+/* Premium badge sur une card */
+.faq-feat-card.is-premium{
+  border-color:rgba(180,241,5,.25);
+  background:linear-gradient(135deg,rgba(180,241,5,.06) 0%,var(--faq-card) 60%);
+}
+.faq-premium-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--faq-lime);color:#051C12;
+  font-size:9.5px;font-weight:800;letter-spacing:.04em;
+  border-radius:50px;padding:2px 7px;
+  margin-bottom:6px;text-transform:uppercase;
+}
+
+/* ── FAQ accordéon ── */
+.faq-list{display:flex;flex-direction:column;gap:8px;}
+.faq-item{
+  background:var(--faq-card);
+  border:1px solid var(--faq-border2);
+  border-radius:var(--faq-r);
+  overflow:hidden;
+  transition:border-color .2s ease;
+}
+.faq-item.open{border-color:rgba(180,241,5,.2);}
+.faq-q{
+  width:100%;background:none;border:none;
+  display:flex;align-items:center;gap:12px;
+  padding:16px;
+  text-align:left;cursor:pointer;
+  font-family:var(--faq-font);
+  transition:background .15s ease;
+}
+.faq-q:hover{background:rgba(180,241,5,.04);}
+.faq-q-ic{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--faq-lime-t2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+  transition:background .2s ease;
+}
+.faq-item.open .faq-q-ic{background:var(--faq-lime-t);}
+.faq-q-text{
+  flex:1;font-size:13.5px;font-weight:600;color:var(--faq-text);
+  line-height:1.4;
+}
+.faq-q-arr{
+  font-size:18px;color:var(--faq-muted);
+  transition:transform .22s cubic-bezier(.4,0,.2,1),color .2s;
+  flex-shrink:0;user-select:none;
+}
+.faq-item.open .faq-q-arr{transform:rotate(180deg);color:var(--faq-lime);}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .3s cubic-bezier(.4,0,.2,1);
+}
+.faq-item.open .faq-a{max-height:600px;}
+.faq-a-inner{
+  padding:0 16px 16px 62px;
+  font-size:13px;color:var(--faq-muted);
+  line-height:1.65;
+}
+.faq-a-inner b{color:var(--faq-text);}
+.faq-a-inner .faq-tip{
+  display:flex;align-items:flex-start;gap:8px;
+  background:var(--faq-lime-t2);
+  border:1px solid rgba(180,241,5,.1);
+  border-radius:10px;padding:10px 12px;
+  margin-top:10px;
+  font-size:12px;color:var(--faq-lime);
+  font-weight:500;
+}
+
+/* ── Bloc contact bas de page ── */
+.faq-contact-block{
+  margin:8px 20px 40px;
+  background:linear-gradient(135deg,var(--faq-lime-t) 0%,rgba(18,18,18,.95) 100%);
+  border:1px solid rgba(180,241,5,.2);
+  border-radius:var(--faq-r-lg);
+  padding:28px 24px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.faq-contact-block::before{
+  content:'';position:absolute;
+  top:-40px;right:-40px;
+  width:120px;height:120px;border-radius:50%;
+  background:rgba(180,241,5,.06);
+  pointer-events:none;
+}
+.faq-contact-block h3{
+  font-size:18px;font-weight:800;color:var(--faq-text);
+  margin:0 0 8px;letter-spacing:-.01em;
+}
+.faq-contact-block p{
+  font-size:13px;color:var(--faq-muted);margin:0 0 20px;line-height:1.5;
+}
+.faq-contact-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--faq-lime);color:#051C12;
+  font-weight:700;font-size:14px;
+  border-radius:50px;padding:12px 24px;
+  border:none;cursor:pointer;
+  font-family:var(--faq-font);
+  text-decoration:none;
+  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
+  box-shadow:0 4px 16px rgba(180,241,5,.3);
+}
+.faq-contact-cta:hover{
+  background:var(--faq-lime-h);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(180,241,5,.4);
+}
+
+/* ── Bouton nav landing ── */
+.lx-faq-link{
+  display:inline-flex;align-items:center;gap:5px;
+  color:rgba(255,255,255,.7);
+  font-size:12.5px;font-weight:600;
+  background:rgba(180,241,5,.1);
+  border:1px solid rgba(180,241,5,.2);
+  border-radius:50px;padding:5px 13px;
+  cursor:pointer;text-decoration:none;
+  transition:all .18s ease;
+  font-family:inherit;
+}
+.lx-faq-link:hover{
+  background:rgba(180,241,5,.18);
+  color:#fff;border-color:rgba(180,241,5,.35);
+}
+
+/* ── Bouton Réglages "Une question ?" ── */
+.faq-settings-btn{
+  display:flex;align-items:center;gap:14px;
+  width:100%;background:linear-gradient(90deg,rgba(180,241,5,.08) 0%,transparent 100%);
+  border:1px solid rgba(180,241,5,.18);
+  border-radius:16px;
+  padding:16px 20px;
+  cursor:pointer;
+  font-family:inherit;
+  transition:all .2s ease;
+  margin:12px 0 4px;
+}
+.faq-settings-btn:hover{
+  background:linear-gradient(90deg,rgba(180,241,5,.14) 0%,transparent 100%);
+  border-color:rgba(180,241,5,.3);
+  transform:translateY(-1px);
+}
+.faq-settings-btn .fsb-ic{
+  width:40px;height:40px;border-radius:12px;
+  background:rgba(180,241,5,.14);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+  animation:heartBeat 2.5s ease-in-out infinite;
+}
+.faq-settings-btn .fsb-label{
+  flex:1;text-align:left;
+}
+.faq-settings-btn .fsb-title{
+  display:block;font-size:14.5px;font-weight:700;
+  color:#B4F105;letter-spacing:-.01em;
+}
+.faq-settings-btn .fsb-sub{
+  display:block;font-size:12px;
+  color:rgba(255,255,255,.45);margin-top:1px;
+}
+.faq-settings-btn .fsb-arr{
+  color:rgba(180,241,5,.5);font-size:20px;
+}
+
