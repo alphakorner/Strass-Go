@@ -6327,6 +6327,7 @@ body.sgx-gps #sgu #sgrep-fab {
 </style>
 <link rel="stylesheet" href="assets/app/desktop-notice.css">
 <link rel="stylesheet" href="assets/app/home-sections.css">
+<script src="assets/app/home-kpis.js" defer></script>
 </head>
 <body>
 <script src="assets/app/desktop-notice.js"></script>
@@ -6433,24 +6434,27 @@ body.sgx-gps #sgu #sgrep-fab {
       <p>Du tram de la place Kléber au bus de la Neustadt : Strass Go suit tout ce qui roule dans l'Eurométropole.</p>
     </div>
     <ul class="nl-strip">
-      <li><figure><img id="nl-i-tram2" src="assets/img/752c2ac678.webp" alt="Tram CTS dans une avenue arborée de Strasbourg" width="820" height="547" loading="lazy" decoding="async"><figcaption>Trams</figcaption></figure></li>
-      <li><figure><img id="nl-i-bus" src="assets/img/6bf1323fef.webp" alt="Bus CTS devant l'église Saint-Paul à Strasbourg" width="900" height="600" loading="lazy" decoding="async"><figcaption>Bus</figcaption></figure></li>
       <li><figure><img id="nl-i-night" src="assets/img/bab3c48cbb.webp" alt="Tram de nuit devant les Galeries Lafayette de Strasbourg" width="900" height="495" loading="lazy" decoding="async"><figcaption>Centre-ville</figcaption></figure></li>
-      <li><figure><img id="nl-i-parkA" src="assets/img/e2e3024419.webp" alt="Entrée d'un parking souterrain en centre-ville" width="760" height="570" loading="lazy" decoding="async"><figcaption>Parkings</figcaption></figure></li>
-      <li><figure><img id="nl-i-cam" src="assets/img/59251f43c6.jpg" alt="Caméra du péage A4 en direct" width="460" height="288" loading="lazy" decoding="async"><figcaption>Péages</figcaption></figure></li>
+      <li><figure><img id="nl-i-tram2" src="assets/img/752c2ac678.webp" alt="Tram CTS dans une avenue arborée de Strasbourg" width="820" height="547" loading="lazy" decoding="async"><figcaption>Trams</figcaption></figure></li>
       <li><figure><img id="nl-i-noel" src="assets/img/d4a285012c.jpg" alt="Marché de Noël de Strasbourg vu d'en haut" width="460" height="288" loading="lazy" decoding="async"><figcaption>Marché de Noël</figcaption></figure></li>
+      <li><figure><img id="nl-i-parkA" src="assets/img/e2e3024419.webp" alt="Entrée d'un parking souterrain en centre-ville" width="760" height="570" loading="lazy" decoding="async"><figcaption>Parkings</figcaption></figure></li>
+      <li><figure><img id="nl-i-bus" src="assets/img/6bf1323fef.webp" alt="Bus CTS devant l'église Saint-Paul à Strasbourg" width="900" height="600" loading="lazy" decoding="async"><figcaption>Bus</figcaption></figure></li>
+      <li><figure><img id="nl-i-cam" src="assets/img/59251f43c6.jpg" alt="Caméra du péage A4 en direct" width="460" height="288" loading="lazy" decoding="async"><figcaption>Péages</figcaption></figure></li>
     </ul>
   </section>
 
-  <!-- ═════ CHIFFRES 2×2 ═════ -->
+  <!-- ═════ CHIFFRES : tableau de bord animé (sans photos) ═════ -->
   <section class="nl-sec" id="nl-cams" aria-labelledby="nl-h-stats">
-    <h2 class="nl-vh" id="nl-h-stats">Strass Go en chiffres</h2>
-    <div class="nl-stats">
-      <div class="nl-stat nl-rv"><b data-count="1154">1&nbsp;154</b><span>caméras en direct</span></div>
-      <div class="nl-stat nl-rv"><b data-count="35">35</b><span>parkings avec places libres</span></div>
-      <div class="nl-stat nl-rv"><b data-count="1300" data-plus="1">1&nbsp;300+</b><span>arrêts avec prochains passages</span></div>
-      <div class="nl-stat nl-rv"><b data-count="55">55</b><span>services en direct</span></div>
+    <div class="nl-head">
+      <span class="nl-kick"><i class="nl-dot red" aria-hidden="true"></i>En chiffres · en direct</span>
+      <h2 id="nl-h-stats">Strass Go, <span class="r">en chiffres</span></h2>
     </div>
+    <ul class="sg-kpis">
+      <li class="sg-kpi rd nl-rv"><span class="sg-kpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3z"/><path d="m15 11 6-3v8l-6-3"/></svg></span><div class="sg-kpi-tx"><b class="sg-kpi-n" data-to="1154" data-suffix="">1&nbsp;154</b><span class="sg-kpi-l">caméras en direct</span><small>Péages A4 et A35, entrées de ville, cathédrale, cols vosgiens.</small></div><i class="sg-kpi-bar" aria-hidden="true"></i></li>
+      <li class="sg-kpi b nl-rv"><span class="sg-kpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></span><div class="sg-kpi-tx"><b class="sg-kpi-n" data-to="35" data-suffix="">35</b><span class="sg-kpi-l">parkings avec places libres</span><small>Centre-ville, gare et parkings-relais P+R, mis à jour toutes les 5 minutes.</small></div><i class="sg-kpi-bar" aria-hidden="true"></i></li>
+      <li class="sg-kpi g nl-rv"><span class="sg-kpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div class="sg-kpi-tx"><b class="sg-kpi-n" data-to="1300" data-suffix="+">1&nbsp;300+</b><span class="sg-kpi-l">arrêts avec prochains passages</span><small>Trams et bus CTS, horaires en temps réel à chaque quai.</small></div><i class="sg-kpi-bar" aria-hidden="true"></i></li>
+      <li class="sg-kpi y nl-rv"><span class="sg-kpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4"/><circle cx="12" cy="12" r="2"/></svg></span><div class="sg-kpi-tx"><b class="sg-kpi-n" data-to="55" data-suffix="">55</b><span class="sg-kpi-l">services en direct</span><small>Trafic, météo, qualité de l’air, Vélhop, carburants et bien plus.</small></div><i class="sg-kpi-bar" aria-hidden="true"></i></li>
+    </ul>
   </section>
 
   <!-- ═════ MANIFESTE (section claire) ═════ -->
