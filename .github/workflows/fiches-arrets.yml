@@ -1,0 +1,55 @@
+name: Fiches arrêts (données CTS)
+
+# Crée les fiches arrêts manquantes à partir du GTFS officiel de la CTS,
+# puis les remet à jour chaque semaine (horaires frais = meilleur référencement).
+on:
+  schedule:
+    - cron: "0 4 * * 1"   # chaque lundi 04:00 UTC, avant « SEO maintenance » qui refait le sitemap
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Regénérer toutes les fiches (sinon seulement les manquantes)"
+        type: boolean
+        default: false
+  push:
+    branches: [seo/reparer-structure-site]
+    paths: [tools/gen_arrets.py, .github/workflows/fiches-arrets.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fiches-arrets-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Télécharger le GTFS CTS
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gtfs.zip" https://opendata.cts-strasbourg.eu/google_transit.zip
+          unzip -l "$RUNNER_TEMP/gtfs.zip"
+
+      - name: Générer les fiches
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.refresh }}" = "true" ]; then
+            python tools/gen_arrets.py "$RUNNER_TEMP/gtfs.zip" --refresh
+          else
+            python tools/gen_arrets.py "$RUNNER_TEMP/gtfs.zip"
+          fi
+
+      - name: Commit des fiches
+        run: |
+          git config user.name "seo-bot"
+          git config user.email "seo-bot@users.noreply.github.com"
+          git add arrets
+          if git diff --cached --quiet; then echo "aucun changement"; exit 0; fi
+          git commit -m "chore(seo): fiches arrêts générées depuis le GTFS CTS"
+          git push
