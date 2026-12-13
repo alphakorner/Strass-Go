@@ -21,7 +21,7 @@ Strass Go est un hub de mobilité unique pour : voiture, moto, scooter, vélo, t
 CTS (SIRI), data.strasbourg.eu, ViewSurf, Windy, YouTube Live, API Prix Carburants (gouvernement), Open-Meteo, ATMO Grand Est.
 
 ## Créateur et contact
-- Créateur : Brice Jacotet — Ingénieur, développeur Full-Stack et concepteur de solutions IA, formateur professionnel.
+- Créateur : Brice Jacotet - Ingénieur, développeur Full-Stack et concepteur de solutions IA, formateur professionnel.
 - Structure : Alpha Korner, 15 route de Hausbergen, 67300 Schiltigheim.
 - Contacts : contact@alphakorner.fr, strassweb67@gmail.com.
 

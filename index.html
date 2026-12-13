@@ -29,14 +29,14 @@
 })();
 </script>
 <script>
-/* ════════ « TOUJOURS LA DERNIÈRE VERSION » — filet anti-cache pour les navigateurs intégrés
+/* ════════ « TOUJOURS LA DERNIÈRE VERSION » - filet anti-cache pour les navigateurs intégrés
    (Instagram, Facebook, Snapchat, WhatsApp, etc., qui ignorent souvent le service worker).
    Compare la version embarquée à version.json (récupéré sans cache). Si différent → purge + recharge.
-   @ By Brice Jct · Alpha OS — bump APP_VERSION + version.json + le cache du service worker à CHAQUE mise en ligne. */
+   @ By Brice Jct · Alpha OS - bump APP_VERSION + version.json + le cache du service worker à CHAQUE mise en ligne. */
 window.SG_APP_VERSION="117";
 (function(){
   /* Sur les navigateurs intégrés (Instagram, Snap, FB, TikTok) : NE PAS faire
-     de location.replace() — ça provoque un écran blanc ou une boucle infinie */
+     de location.replace() - ça provoque un écran blanc ou une boucle infinie */
   var _isWV=(function(){
     var ua=navigator.userAgent||"";
     return /Instagram|FBAN|FBAV|Snapchat|TikTok|Line\/|MicroMessenger|wv/.test(ua);
@@ -74,10 +74,8 @@ window.SG_APP_VERSION="117";
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="assets/app/desktop-notice.css">
-<link rel="stylesheet" href="assets/app/home-sections.css">
 <script id="sg-lock">
-/* v114 — MÊME AFFICHAGE SUR TOUS LES APPAREILS (échelle plus fine : 480 px au lieu de 411)
+/* v114 - MÊME AFFICHAGE SUR TOUS LES APPAREILS (échelle plus fine : 480 px au lieu de 411)
    · téléphone : largeur de mise en page figée à 480 px → chaque téléphone affiche exactement la même chose (mise à l'échelle native)
    · tablette / ordinateur : l'app s'affiche dans une colonne centrée de 480 px, règles CSS de largeur recalées sur 480 px
    @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg */
@@ -131,12 +129,12 @@ window.SG_APP_VERSION="117";
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAIqUlEQVR42r1Wa3BV1RX+1t77nHMfua/cJDdv8yBAIAmEKCCIiqBoRVHU0Q5Oo22Z0VGndcQ67XTa0drWGVu0znR8VUWlaqUUqIAvFASqgEIQYhJIJe+bJ7n35t7c5zl798dNEPRP/7T73z77zPr2Wt/3rb2A//Hi39oTceIaMzzKtgD2lRAlIBNWEjC//ed3YjGi736+cE+CaYY0ilHYnHvlHfMrivSzY7HgfhVr4WZYFyLH4S7Irawqq2xt/XTzm4/f27DYqTmGJsa6o+MDE6H++KQFMCJTqXMhxTc4pDGbU3nqXEs3rLp9za0LYQ6kWo+PDXGZipcqs0DXdLfLW5Bf3lTfuPWdF+8NlDQOD2+PRTlHlRDXeAO+QvumwTMnEgmNmKmkOj8DIk66Q7rrrl7/h98/skQl1ZHDkS+PfzHcczQRHU7FY+nUpGVlTNMsLa4J9nzd/9nW5tz858ZHIwAAL1AL/NiZv7Ss9smBtr9HxyaJLKVUlgMCkdAk91Vc+7O3nr5BjGV27B3qPNPFkcxxeYRuF5pud3g83kBVdX0mOnHs49cedOcOhEbnc97EeZlSGmARTaQnL43h7h881DvceSISAjEJRdPEChSufuK1Nxb65LaPTnFuNTbVBoO97215rvPEgUQsxIhxoef783u72jKR0YsNp5FJaYDXMOrsttmEkVA4pNQiyZYvWj1YVbxqywvtUppSAgBjAtAXN//12V2Tt9zzys3r//Tsjp4NG9905Vf+V0pk7BKP52BxYNjQj4N3Q8TzKh/Ozb9AP57CGavu31Y8ew23eWY2rmi4fG1WxJxrjBgRETEixhgnIgAcxAFBTOdTQi/UxBGvKy74VmF/Q+T8Oa+sQNMAsOzx3IXLTx9+Jdixw5WTo+v6if3bOeOMwbIyUkmllFJSKSmlBQUiBkaKkalk2rJq8krXLVsVM+XdsckUFwb4EUNEGK915U4BGDZ7fqB44NRhTbd5fHnB7jZASigprQstwxjjxJkCs6RG0j2nbP5Ddz606613H12xOo/zr0z5WDrdzxDnok+aDbmBKR/4C0pTybRMJ/LyApaZiYwPAVBZfqZETEQCjElpQKu6qKDp0prGFUtmLb20fOaymfzggSc3/nrQzBDR+6B9mUmPxstgb/IH8G8IALrLb1rk9Xjd3ryRsyF14cUZEyAmLQZ9btNlP7zr6jUNgRK3P51ipx2GpE+Ohx9/7L3ouAQUVAaIKnw5GVmp2fJ93qkMbL7qwqLK8oqZo6PDyWSCMS4tk4gYY1IqKU1QoGrRnTfe/pNbF5cl+s9+cnx7X7Cl3OG8TXH18btH2HA7iBGgFAcYQSq0xcYjI0NTAN78WXV1C4ZOHTx5/JDu8JrEACilLMsCqKZxbdPqh8vrF8vxno0vvR7sOpqO9uW5cmzK+njvhzXXXfXpV50hpRQRAB3IdoiYZbb19U4BREc7qmseeHN0OJOKuX0lVjJiAv7Ciiuv+t6KG9eZvoUHDrXsemPjRPCkyJzlVtKu28LDfftOfX6xZ0Yip3Bvb69JDEoC0Ak6AMBSCGXSUwAy3ovkQMfJQwAEs3EmANzzyNM3Na/pOmPu+fDAmaMfyNCgjeIpM8WFiIRHevvaikxrUd0dB0+cbgVAyDZQG8GhIACCSkg5zQG3dm19ORUPEyGdSluWBPDyM4/u3nM4OGoa4d5cl+7IK/XOne0wrJb3Xx0PtitSVXlzJvOq/3jo+RhhunXCQcxPymYpDZQtlgAwMjS45/0PAFJKKZJKSQCDXS2DXS0M0HWn9Bb7rPJ5q5YFYywWGTYcbrKsxgXXbzzzz4+sLs6YVDLrWI2QqygHMACd8SmAZColeA5ANOUjNa19kkol05P9I539I53dPe2Bhuuq5l8x3nWs2FVklpZt27sRRKZU5/q+BiqCygU0Yg4hpgA0IXz+wGiwmxFxXQAyqyI1/TARETEeDQVnOcWia+44fdCYO3vJvv0745kY51xZ1jkAJ9EMoAREYAViuhcl4pO+/FJvXolm2P2Bat2eyxgRsXNeU0pBSYAG2g/NrKy67a77tYLAscM7iEhKmY0uiEA0z+GYxUQFMIcbVU7nFMBEJMSErXJmkzu3sLSy9uIr1kmpGBfn+1lKyQiD3a0s0rnu+ppTn+/KpKKMMSjFAA0gYjOUWltcVmDSPPCVdhds0yVSSoUnEjWzFyQSExLsngcfnohPHPvwBc6EVNY3hWIMlvXBtk1NVaUte94mkFIqe3dBVCqtxxcvq55dp3oG12TMtMZeH+z+ZmyZTKgrb3mAy/TY2WGu69fc9KOT7cFwsOX8JLJIpztad//j7YGx4BRPAAFziP5w8203Pv9quu30V72d701OtCHzUiScygIwRunYMPLrv7/+Pk5aW1vHF0cPuf35GtMEmZxBCK5puqbZuGZTZnoiGeOabiPkMF5it68NFP2uccmSBcuOvLzpqV1bngh2l9uNo5b8MpOZJp+IEyyt+Bebdt53y/ynXzr2zpYX+zsOCMZczhyn3ca5suma31+ypHzWb1994qcaW+nytkxE4lxww3BaEuPxjJnoRSYIea07V/jcD/R2m4CplMgmL0EsPfjUz+/3e/5y0eULYv+6Itb6NaKd4dGgYJahayBa2iB27zvZFI82Mv5cOPQ1KEaKKzhB9XAuh/My7isv1PdryV/29VhZu54/2RFxxQQ8c+vv/I1r1vK+nR3u9p486rf7R0ZZu+FhpU59z/bNy4W2zcxIQAM8QBFwCYz1ObWLb2hGpHdz+84N3Z1hBROwvjs6EjEikqzQVXNtZcUlNahoKKj2z/Pw6slUuPNXG5qblaXFoiNmxnB5nHZnkdNV5vLVu4tnlNXGpPW33ZufCXUPAqnzJln69vzKNBBTlgkA3CYcLluO124T6ejZyNhAod2RY2aYZcGwc103hOblzJc2/eFYCsnPgCGipFLW9Kvw/1j/AVpU3eyAl/QWAAAAAElFTkSuQmCC">
 <link rel="apple-touch-icon" href="assets/img/8c67e1b054.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/4ded052a62.png">
-<title>Bus &amp; Tram Strasbourg en Temps Réel — Carte CTS en Direct | Strass Go</title>
+<title>Bus &amp; Tram Strasbourg en Temps Réel - Carte CTS en Direct | Strass Go</title>
 
-<!-- ════════ SEO / RÉFÉRENCEMENT NATUREL — Strass Go ════════ -->
+<!-- ════════ SEO / RÉFÉRENCEMENT NATUREL - Strass Go ════════ -->
 <meta name="description" content="Suivez chaque bus et tram CTS géolocalisé en direct sur la carte de Strasbourg : prochains passages en temps réel, alertes d'arrivée, parkings-relais, trafic, météo. 100% gratuit, sans pub, données officielles Eurométropole.">
 <meta name="keywords" content="Strass and Go, Strassgo, application transport Strasbourg, bus Strasbourg, tram Strasbourg, tramway Strasbourg, CTS, CTS Strasbourg, réseau CTS, horaires bus Strasbourg, horaires tram Strasbourg, horaires CTS, temps réel, bus en temps réel, tram en temps réel, bus en direct, tram en direct, géolocalisation bus, géolocalisation tram, suivi bus en direct, suivi GPS bus, position bus temps réel, prochain passage, prochains passages, prochain bus, prochain tram, départ imminent, info trafic CTS, info trafic Strasbourg, retard bus, perturbation CTS, travaux ligne, déviation bus, alerte bus, alerte passage, notification bus, rappel passage, arrêt de bus, arrêt de tram, station tram Strasbourg, ligne A tram, ligne B tram, ligne C tram, ligne D tram, ligne E tram, ligne F tram, ligne bus C1, ligne bus C2, ligne bus C3, ligne bus C4, ligne bus C5, ligne bus C6, ligne bus C7, ligne bus C9, navette Strasbourg, transport en commun Strasbourg, transports publics Strasbourg, mobilité Strasbourg, mobilité urbaine, écomobilité, mobilité durable, se déplacer à Strasbourg, déplacement Strasbourg, trajet Strasbourg, itinéraire Strasbourg, calcul itinéraire, plan du réseau CTS, plan tram Strasbourg, plan bus Strasbourg, carte interactive transport, carte live bus, carte temps réel, suivi véhicule, tracking bus Strasbourg, bus tracker Strasbourg, transit Strasbourg, public transport Strasbourg, real time bus Strasbourg, live tram, next departure Strasbourg, Eurométropole de Strasbourg, Eurométropole, communauté urbaine Strasbourg, CUS, Strasbourg.eu, ville de Strasbourg, agglomération strasbourgeoise, Bas-Rhin, Alsace, Grand Est, 67000, 67100, 67200, 67300, Schiltigheim, Bischheim, Hoenheim, Illkirch-Graffenstaden, Lingolsheim, Ostwald, Hautepierre, Cronenbourg, Neudorf, Esplanade, Robertsau, Koenigshoffen, Krimmeri, Baggersee, Place de l'Homme de Fer, Place Kléber, Gare de Strasbourg, gare centrale Strasbourg, gare TER, TER Grand Est, SNCF Strasbourg, aéroport Strasbourg Entzheim, Vélhop, vélo Strasbourg, vélo libre service, parking relais Strasbourg, P plus R, autopartage, météo Strasbourg, météo en direct, qualité de l'air Strasbourg, indice ATMO, ATMO Grand Est, pollution air Strasbourg, open data Strasbourg, data.strasbourg.eu, données ouvertes, données officielles transport, API CTS, SIRI, SIRI-lite, GTFS, GTFS-RT, application PWA, progressive web app, application web, app installable, ajouter à l'écran d'accueil, application Android, application iOS, application iPhone, smartphone, tablette, application gratuite, info transport gratuite, sans publicité, hors-ligne, mode hors connexion, ne plus rater son bus, ne jamais rater son tram, suivre son bus, suivre un proche, objet oublié bus, téléphone oublié bus, correspondance tram bus, dernier bus, dernier tram, bus de nuit, transport nocturne Strasbourg, étudiant Strasbourg, université de Strasbourg, campus Esplanade, trajet domicile travail, domicile-travail, accessibilité PMR, transport accessible, temps d'attente bus, minuteur bus, compte à rebours passage, fréquence bus, info voyageurs, service voyageurs CTS, favoris arrêts, mes lignes, widget transport, notification push, plan interactif Strasbourg, navigation Strasbourg, GPS transport, smart city Strasbourg, ville intelligente, innovation Strasbourg, transition écologique, transport écologique, Alpha OS, Groupe Alpha Nex Strasbourg, Brice Jacotet, ingénieur web Strasbourg, développeur web Strasbourg, application strasbourgeoise, fait à Strasbourg, local Strasbourg, proximité, bus à l'heure, ponctualité bus, heatmap fréquentation, tableau de bord mobilité, cartographie transport, suivi de flotte, temps réel transport public, réseau de transport, transport intelligent, mobilité connectée, app mobilité Strasbourg, horaires en direct CTS, départs en direct, arrivées en direct, info ligne tram, info ligne bus, recherche arrêt CTS, prochain tram Homme de Fer, bus Strasbourg gratuit, application bus tram, strass go, strasgo, stras go, stras-go, strass-go, stras and go, strass &amp; go, strass app, strassapp, strasapp, stras app, strass fr, strass.fr, strass go strasbourg, strasbourg app, app strasbourg, app strass, application strass go, appli strass go, strass go app, strasgo app, strassgo app, strass go fr, strassgo.fr, strasgo.fr, strasapp strasbourg, strassapp strasbourg, strass go bus, strass go tram, strass go horaires, strass go temps réel, strass go carte, strass go gratuit, strass go application, strass go télécharger, strass go avis, strass go officiel, strassgo bus, strassgo tram, strassgo horaires, strassgo temps réel, strassgo carte, strassgo gratuit, strassgo application, strassgo télécharger, strassgo avis, strassgo officiel, strasgo bus, strasgo tram, strasgo horaires, strasgo temps réel, strasgo carte, strasgo gratuit, strasgo application, strasgo télécharger, strasgo avis, strasgo officiel, stras go bus, stras go tram, stras go horaires, stras go temps réel, stras go carte, stras go gratuit, stras go application, stras go télécharger, stras go avis, stras go officiel, stras-go bus, stras-go tram, stras-go horaires, stras-go temps réel, stras-go carte, stras-go gratuit, stras-go application, stras-go télécharger, stras-go avis, stras-go officiel, strass-go bus, strass-go tram, strass-go horaires, strass-go temps réel, strass-go carte, strass-go gratuit, strass-go application, strass-go télécharger, strass-go avis, strass-go officiel, strass and go bus, strass and go tram, strass and go horaires, strass and go temps réel, strass and go carte, strass and go gratuit, strass and go application, strass and go télécharger, strass and go avis, strass and go officiel, stras and go bus, stras and go tram, stras and go horaires, stras and go temps réel, stras and go carte, stras and go gratuit, stras and go application, stras and go télécharger, stras and go avis, stras and go officiel, strass &amp; go bus, strass &amp; go tram, strass &amp; go horaires, strass &amp; go temps réel, strass &amp; go carte, strass &amp; go gratuit, strass &amp; go application, strass &amp; go télécharger, strass &amp; go avis, strass &amp; go officiel, strass app bus, strass app tram, strass app horaires, strass app temps réel, strass app carte, strass app gratuit, strass app application, strass app télécharger, strass app avis, strass app officiel, strassapp bus, strassapp tram, strassapp horaires, strassapp temps réel, strassapp carte, strassapp gratuit, strassapp application, strassapp télécharger, strassapp avis, strassapp officiel, strasapp bus, strasapp tram, strasapp horaires, strasapp temps réel, strasapp carte, strasapp gratuit, strasapp application, strasapp télécharger, strasapp avis, strasapp officiel, strass go Schiltigheim, strass go Bischheim, strass go Hoenheim, strass go Hœnheim, strass go Souffelweyersheim, strass go Illkirch-Graffenstaden, strass go Illkirch, strass go Lingolsheim, strass go Ostwald, strass go Kehl, strass go Eckbolsheim, strass go Oberhausbergen, strass go Mittelhausbergen, strass go Niederhausbergen, strass go Mundolsheim, strass go Lampertheim, strass go Vendenheim, strass go Reichstett, strass go Wolfisheim, strassgo Strasbourg, strassgo Schiltigheim, strassgo Bischheim, strassgo Hoenheim, strassgo Hœnheim, strassgo Souffelweyersheim, strassgo Illkirch-Graffenstaden, strassgo Illkirch, strassgo Lingolsheim, strassgo Ostwald, strassgo Kehl, strassgo Eckbolsheim, strassgo Oberhausbergen, strassgo Mittelhausbergen, strassgo Niederhausbergen, strassgo Mundolsheim, strassgo Lampertheim, strassgo Vendenheim, strassgo Reichstett, strassgo Wolfisheim, strasgo Strasbourg, strasgo Schiltigheim, strasgo Bischheim, strasgo Hoenheim, strasgo Hœnheim, strasgo Souffelweyersheim, strasgo Illkirch-Graffenstaden, strasgo Illkirch, strasgo Lingolsheim, strasgo Ostwald, strasgo Kehl, strasgo Eckbolsheim, strasgo Oberhausbergen, strasgo Mittelhausbergen, strasgo Niederhausbergen, strasgo Mundolsheim, strasgo Lampertheim, strasgo Vendenheim, strasgo Reichstett, strasgo Wolfisheim, stras go Strasbourg, stras go Schiltigheim, stras go Bischheim, stras go Hoenheim, stras go Hœnheim, stras go Souffelweyersheim, stras go Illkirch-Graffenstaden, stras go Illkirch, stras go Lingolsheim, stras go Ostwald, stras go Kehl, stras go Eckbolsheim, stras go Oberhausbergen, stras go Mittelhausbergen, stras go Niederhausbergen, stras go Mundolsheim, stras go Lampertheim, stras go Vendenheim, stras go Reichstett, stras go Wolfisheim, stras-go Strasbourg, stras-go Schiltigheim, stras-go Bischheim, stras-go Hoenheim, stras-go Hœnheim, stras-go Souffelweyersheim, stras-go Illkirch-Graffenstaden, stras-go Illkirch, stras-go Lingolsheim, stras-go Ostwald, stras-go Kehl, stras-go Eckbolsheim, stras-go Oberhausbergen, stras-go Mittelhausbergen, stras-go Niederhausbergen, stras-go Mundolsheim, stras-go Lampertheim, stras-go Vendenheim, stras-go Reichstett, stras-go Wolfisheim, strass-go Strasbourg, strass-go Schiltigheim, strass-go Bischheim, strass-go Hoenheim, strass-go Hœnheim, strass-go Souffelweyersheim, strass-go Illkirch-Graffenstaden, strass-go Illkirch, strass-go Lingolsheim, strass-go Ostwald, strass-go Kehl, strass-go Eckbolsheim, strass-go Oberhausbergen, strass-go Mittelhausbergen, strass-go Niederhausbergen, strass-go Mundolsheim, strass-go Lampertheim, strass-go Vendenheim, strass-go Reichstett, strass-go Wolfisheim, strass and go Strasbourg, strass and go Schiltigheim, strass and go Bischheim, strass and go Hoenheim, strass and go Hœnheim, strass and go Souffelweyersheim, strass and go Illkirch-Graffenstaden, strass and go Illkirch, strass and go Lingolsheim, strass and go Ostwald, strass and go Kehl, strass and go Eckbolsheim, strass and go Oberhausbergen, strass and go Mittelhausbergen, strass and go Niederhausbergen, strass and go Mundolsheim, strass and go Lampertheim, strass and go Vendenheim, strass and go Reichstett, strass and go Wolfisheim, stras and go Strasbourg, stras and go Schiltigheim, stras and go Bischheim, stras and go Hoenheim, stras and go Hœnheim, stras and go Souffelweyersheim, stras and go Illkirch-Graffenstaden, stras and go Illkirch, stras and go Lingolsheim, stras and go Ostwald, stras and go Kehl, stras and go Eckbolsheim, stras and go Oberhausbergen, stras and go Mittelhausbergen, stras and go Niederhausbergen, stras and go Mundolsheim, stras and go Lampertheim, stras and go Vendenheim, stras and go Reichstett, stras and go Wolfisheim, bus Schiltigheim, bus Bischheim, bus Hoenheim, bus Hœnheim, bus Souffelweyersheim, bus Illkirch-Graffenstaden, bus Illkirch, bus Lingolsheim, bus Ostwald, bus Kehl, bus Eckbolsheim, bus Oberhausbergen, bus Mittelhausbergen, bus Niederhausbergen, bus Mundolsheim, bus Lampertheim, bus Vendenheim, bus Reichstett, bus Wolfisheim, bus Holtzheim, bus Geispolsheim, bus Fegersheim, bus Plobsheim, bus La Wantzenau, bus Eschau, bus Cronenbourg, bus Neudorf, bus Robertsau, bus Esplanade, bus Meinau, bus Koenigshoffen, bus Neuhof, bus Hautepierre, bus Contades, bus Krutenau, bus Petite France, bus Gare de Strasbourg, bus Bas-Rhin, bus Alsace, bus Grand Est, bus 67, bus Eurométropole de Strasbourg, bus Eurométropole, tram Schiltigheim, tram Bischheim, tram Hoenheim, tram Hœnheim, tram Souffelweyersheim, tram Illkirch-Graffenstaden, tram Illkirch, tram Lingolsheim, tram Ostwald, tram Kehl, tram Eckbolsheim, tram Oberhausbergen, tram Mittelhausbergen, tram Niederhausbergen, tram Mundolsheim, tram Lampertheim, tram Vendenheim, tram Reichstett, tram Wolfisheim, tram Holtzheim, tram Geispolsheim, tram Fegersheim, tram Plobsheim, tram La Wantzenau, tram Eschau, tram Cronenbourg, tram Neudorf, tram Robertsau, tram Esplanade, tram Meinau, tram Koenigshoffen, tram Neuhof, tram Hautepierre, tram Contades, tram Krutenau, tram Petite France, tram Gare de Strasbourg, tram Bas-Rhin, tram Alsace, tram Grand Est, tram 67, tram Eurométropole de Strasbourg, tram Eurométropole, tramway Schiltigheim, tramway Bischheim, tramway Hoenheim, tramway Hœnheim, tramway Souffelweyersheim, tramway Illkirch-Graffenstaden, tramway Illkirch, tramway Lingolsheim, tramway Ostwald, tramway Kehl, tramway Eckbolsheim, tramway Oberhausbergen, tramway Mittelhausbergen, tramway Niederhausbergen, tramway Mundolsheim, tramway Lampertheim, tramway Vendenheim, tramway Reichstett, tramway Wolfisheim, tramway Holtzheim, tramway Geispolsheim, tramway Fegersheim, tramway Plobsheim, tramway La Wantzenau, tramway Eschau, tramway Cronenbourg, tramway Neudorf, tramway Robertsau, tramway Esplanade, tramway Meinau, tramway Koenigshoffen, tramway Neuhof, tramway Hautepierre, tramway Contades, tramway Krutenau, tramway Petite France, tramway Gare de Strasbourg, tramway Bas-Rhin, tramway Alsace, tramway Grand Est, tramway 67, tramway Eurométropole de Strasbourg, tramway Eurométropole, horaires bus Schiltigheim, horaires bus Bischheim, horaires bus Hoenheim, horaires bus Hœnheim, horaires bus Souffelweyersheim, horaires bus Illkirch-Graffenstaden, horaires bus Illkirch, horaires bus Lingolsheim, horaires bus Ostwald, horaires bus Kehl, horaires bus Eckbolsheim, horaires bus Oberhausbergen, horaires bus Mittelhausbergen, horaires bus Niederhausbergen, horaires bus Mundolsheim, horaires bus Lampertheim, horaires bus Vendenheim, horaires bus Reichstett, horaires bus Wolfisheim, horaires bus Holtzheim, horaires bus Geispolsheim, horaires bus Fegersheim, horaires bus Plobsheim, horaires bus La Wantzenau, horaires bus Eschau, horaires bus Cronenbourg, horaires bus Neudorf, horaires bus Robertsau, horaires bus Esplanade, horaires bus Meinau, horaires bus Koenigshoffen, horaires bus Neuhof, horaires bus Hautepierre, horaires bus Contades, strass-go moto, strass-go voiture, strass-go stationnement, strasburg, strassbourg, strasbourg transport, transport strasbourg, transports en commun strasbourg, cts strasbourg app, cts app, app cts, appli cts, appli bus strasbourg, appli tram strasbourg, application CTS Strasbourg, bus tram strasbourg, tram bus strasbourg, strasbourg bus app, strasbourg tram app, strasbourg en direct, strasbourg temps réel, strasbourg mobilité, mobilité Alsace, transport Alsace, transport Bas-Rhin, tram Kehl Strasbourg, tram D Kehl, tram E Robertsau, tram F Place d'Islande">
-<meta name="author" content="Brice Jacotet — Alpha OS · Groupe Alpha Nex Strasbourg">
+<meta name="author" content="Brice Jacotet - Alpha OS · Groupe Alpha Nex Strasbourg">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="googlebot" content="index,follow">
 <meta name="application-name" content="Strass Go">
@@ -152,7 +150,7 @@ window.SG_APP_VERSION="117";
 <meta name="distribution" content="global">
 <meta name="coverage" content="Strasbourg, Schiltigheim, Souffelweyersheim, Bas-Rhin, Alsace">
 <meta name="subject" content="Bus, tram, parkings, caméras et mobilité à Strasbourg en temps réel">
-<meta name="DC.title" content="Strass Go — Bus &amp; Tram Strasbourg en Temps Réel">
+<meta name="DC.title" content="Strass Go - Bus &amp; Tram Strasbourg en Temps Réel">
 <meta name="DC.language" content="fr">
 <meta name="DC.creator" content="Brice Jacotet">
 <link rel="canonical" href="https://strassgo.fr/">
@@ -160,27 +158,27 @@ window.SG_APP_VERSION="117";
 <link rel="alternate" hreflang="x-default" href="https://strassgo.fr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Strass Go">
-<meta property="og:title" content="Strass Go — Bus &amp; trams de Strasbourg en direct">
+<meta property="og:title" content="Strass Go - Bus &amp; trams de Strasbourg en direct">
 <meta property="og:description" content="La seule app qui géolocalise en direct le réseau CTS de Strasbourg : prochains passages, carte live, alertes, météo &amp; qualité de l'air. Gratuit, données officielles.">
 <meta property="og:url" content="https://strassgo.fr/">
 <meta property="og:image" content="https://strassgo.fr/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Strass Go — La mobilité connectée à Strasbourg">
+<meta property="og:image:alt" content="Strass Go - La mobilité connectée à Strasbourg">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:image:secure_url" content="https://strassgo.fr/og-preview.png">
-<meta name="twitter:image:alt" content="Strass Go — bus et trams de Strasbourg en direct">
+<meta name="twitter:image:alt" content="Strass Go - bus et trams de Strasbourg en direct">
 <link rel="sitemap" type="application/xml" href="https://strassgo.fr/sitemap.xml">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Strass Go — Strasbourg en direct">
+<meta name="twitter:title" content="Strass Go - Strasbourg en direct">
 <meta name="twitter:description" content="Bus &amp; trams CTS géolocalisés en temps réel. Prochains passages, carte live, alertes. Gratuit.">
 <meta name="twitter:image" content="https://strassgo.fr/og-preview.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://strassgo.fr/#website","url":"https://strassgo.fr/","name":"Strass Go","alternateName":["Strass and Go","StrassGo","Strass Go Strasbourg","Stras Go","Stras-Go","StrasGo","Strasgo","Strass-Go","Stras and Go","Strass App","StrassApp","Strasapp","Stras App","Strasbourg App","App Strass","Strass Go App"],"inLanguage":"fr","description":"Bus et trams CTS de Strasbourg géolocalisés en temps réel : prochains passages, carte live, alertes, parkings-relais, météo et qualité de l'air.","publisher":{"@id":"https://strassgo.fr/#org"}},{"@type":"Organization","@id":"https://strassgo.fr/#org","name":"Alpha OS — Groupe Alpha Nex Strasbourg","url":"https://alpha-korner.com","email":"contact@strassgo.fr","telephone":"+33 3 53 63 03 32","logo":"https://strassgo.fr/icon-512.png","founder":{"@type":"Person","name":"Brice Jacotet"},"address":{"@type":"PostalAddress","streetAddress":"15 route de Hausbergen","addressLocality":"Schiltigheim","postalCode":"67300","addressRegion":"Grand Est","addressCountry":"FR"},"areaServed":{"@type":"AdministrativeArea","name":"Eurométropole de Strasbourg"}},{"@type":["SoftwareApplication","MobileApplication","WebApplication"],"@id":"https://strassgo.fr/#app","name":"Strass Go","url":"https://strassgo.fr/","operatingSystem":"Android, iOS, Web","applicationCategory":"TravelApplication","inLanguage":"fr","browserRequirements":"Requires JavaScript. Requires Geolocation API.","description":"L'application qui géolocalise en direct les bus et trams CTS de Strasbourg : position des véhicules sur carte live, prochains passages en temps réel, alertes d'arrivée, parkings-relais, trafic routier, pistes cyclables, météo et qualité de l'air.","featureList":["Position GPS des bus et trams CTS en temps réel sur carte","Prochains passages en direct à chaque arrêt (lignes tram A, B, C, D, E, F et bus)","Alertes et notifications d'arrivée de bus ou tram","Favoris d'arrêts et de lignes","Trafic routier Strasbourg en direct (Sirac)","Pistes cyclables de l'Eurométropole cartographiées","Météo et qualité de l'air ATMO Grand Est en direct","Mode hors-ligne et installation sur écran d'accueil (PWA)"],"screenshot":"https://strassgo.fr/icon-512.png","image":"https://strassgo.fr/icon-512.png","author":{"@id":"https://strassgo.fr/#org"},"areaServed":[{"@type":"City","name":"Strasbourg"},{"@type":"City","name":"Schiltigheim"},{"@type":"City","name":"Bischheim"},{"@type":"City","name":"Hœnheim"},{"@type":"City","name":"Souffelweyersheim"},{"@type":"City","name":"Illkirch-Graffenstaden"},{"@type":"City","name":"Lingolsheim"},{"@type":"City","name":"Ostwald"},{"@type":"City","name":"Kehl"},{"@type":"City","name":"Eckbolsheim"},{"@type":"City","name":"Oberhausbergen"},{"@type":"City","name":"Mundolsheim"},{"@type":"City","name":"Lampertheim"},{"@type":"City","name":"Vendenheim"},{"@type":"City","name":"Reichstett"},{"@type":"City","name":"Wolfisheim"},{"@type":"City","name":"Holtzheim"},{"@type":"City","name":"Geispolsheim"},{"@type":"City","name":"Fegersheim"},{"@type":"City","name":"Plobsheim"},{"@type":"City","name":"La Wantzenau"},{"@type":"City","name":"Eschau"},{"@type":"City","name":"Mittelhausbergen"},{"@type":"City","name":"Niederhausbergen"},{"@type":"AdministrativeArea","name":"Bas-Rhin"},{"@type":"AdministrativeArea","name":"Alsace"},{"@type":"AdministrativeArea","name":"Eurométropole de Strasbourg"}],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isAccessibleForFree":true,"alternateName":["Strass and Go","StrassGo","Strass Go Strasbourg","Stras Go","Stras-Go","StrasGo","Strasgo","Strass-Go","Stras and Go","Strass App","StrassApp","Strasapp","Stras App","Strasbourg App","App Strass","Strass Go App"],"keywords":"bus Strasbourg, tram Strasbourg, CTS temps réel, horaires bus tram, application transport Strasbourg, Schiltigheim, Souffelweyersheim, Bas-Rhin, Alsace"},{"@type":"FAQPage","@id":"https://strassgo.fr/#faq","mainEntity":[{"@type":"Question","name":"Comment voir le prochain bus ou tram CTS en temps réel à Strasbourg ?","acceptedAnswer":{"@type":"Answer","text":"Ouvrez Strass Go, cherchez votre arrêt ou laissez la géolocalisation trouver les arrêts proches : les prochains passages des trams A, B, C, D, E, F et des bus CTS s'affichent en temps réel, retards inclus, à partir des données officielles SIRI de l'Eurométropole de Strasbourg."}},{"@type":"Question","name":"Peut-on suivre la position des bus et trams de Strasbourg sur une carte en direct ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Strass Go affiche chaque véhicule CTS géolocalisé en direct sur la carte de Strasbourg, calé sur son itinéraire réel. Vous voyez votre bus ou votre tram avancer vers votre arrêt, en temps réel."}},{"@type":"Question","name":"Strass Go est-elle gratuite et sans publicité ?","acceptedAnswer":{"@type":"Answer","text":"Oui, l'application est 100 % gratuite, sans publicité et sans cookies de tracking commercial. Elle fonctionne sur données ouvertes officielles (CTS, Eurométropole de Strasbourg, ATMO Grand Est, Open-Meteo)."}},{"@type":"Question","name":"Faut-il télécharger une application sur Android ou iPhone ?","acceptedAnswer":{"@type":"Answer","text":"Non, aucun téléchargement sur store : Strass Go est une PWA qui s'ouvre dans le navigateur sur Android, iPhone et ordinateur. Vous pouvez l'ajouter à votre écran d'accueil pour une ouverture plein écran instantanée, avec mode hors-ligne."}},{"@type":"Question","name":"Quelles zones de l'Eurométropole de Strasbourg sont couvertes ?","acceptedAnswer":{"@type":"Answer","text":"Tout le réseau CTS : Strasbourg centre, gare centrale, Homme de Fer, Esplanade, Neudorf, Robertsau, Cronenbourg, Hautepierre, Koenigshoffen, ainsi que Schiltigheim, Bischheim, Hoenheim, Illkirch-Graffenstaden, Lingolsheim, Ostwald et jusqu'à Kehl (tram D)."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://strassgo.fr/#website","url":"https://strassgo.fr/","name":"Strass Go","alternateName":["Strass and Go","StrassGo","Strass Go Strasbourg","Stras Go","Stras-Go","StrasGo","Strasgo","Strass-Go","Stras and Go","Strass App","StrassApp","Strasapp","Stras App","Strasbourg App","App Strass","Strass Go App"],"inLanguage":"fr","description":"Bus et trams CTS de Strasbourg géolocalisés en temps réel : prochains passages, carte live, alertes, parkings-relais, météo et qualité de l'air.","publisher":{"@id":"https://strassgo.fr/#org"}},{"@type":"Organization","@id":"https://strassgo.fr/#org","name":"Alpha OS - Groupe Alpha Nex Strasbourg","url":"https://alpha-korner.com","email":"contact@strassgo.fr","telephone":"+33 3 53 63 03 32","logo":"https://strassgo.fr/icon-512.png","founder":{"@type":"Person","name":"Brice Jacotet"},"address":{"@type":"PostalAddress","streetAddress":"15 route de Hausbergen","addressLocality":"Schiltigheim","postalCode":"67300","addressRegion":"Grand Est","addressCountry":"FR"},"areaServed":{"@type":"AdministrativeArea","name":"Eurométropole de Strasbourg"}},{"@type":["SoftwareApplication","MobileApplication","WebApplication"],"@id":"https://strassgo.fr/#app","name":"Strass Go","url":"https://strassgo.fr/","operatingSystem":"Android, iOS, Web","applicationCategory":"TravelApplication","inLanguage":"fr","browserRequirements":"Requires JavaScript. Requires Geolocation API.","description":"L'application qui géolocalise en direct les bus et trams CTS de Strasbourg : position des véhicules sur carte live, prochains passages en temps réel, alertes d'arrivée, parkings-relais, trafic routier, pistes cyclables, météo et qualité de l'air.","featureList":["Position GPS des bus et trams CTS en temps réel sur carte","Prochains passages en direct à chaque arrêt (lignes tram A, B, C, D, E, F et bus)","Alertes et notifications d'arrivée de bus ou tram","Favoris d'arrêts et de lignes","Trafic routier Strasbourg en direct (Sirac)","Pistes cyclables de l'Eurométropole cartographiées","Météo et qualité de l'air ATMO Grand Est en direct","Mode hors-ligne et installation sur écran d'accueil (PWA)"],"screenshot":"https://strassgo.fr/icon-512.png","image":"https://strassgo.fr/icon-512.png","author":{"@id":"https://strassgo.fr/#org"},"areaServed":[{"@type":"City","name":"Strasbourg"},{"@type":"City","name":"Schiltigheim"},{"@type":"City","name":"Bischheim"},{"@type":"City","name":"Hœnheim"},{"@type":"City","name":"Souffelweyersheim"},{"@type":"City","name":"Illkirch-Graffenstaden"},{"@type":"City","name":"Lingolsheim"},{"@type":"City","name":"Ostwald"},{"@type":"City","name":"Kehl"},{"@type":"City","name":"Eckbolsheim"},{"@type":"City","name":"Oberhausbergen"},{"@type":"City","name":"Mundolsheim"},{"@type":"City","name":"Lampertheim"},{"@type":"City","name":"Vendenheim"},{"@type":"City","name":"Reichstett"},{"@type":"City","name":"Wolfisheim"},{"@type":"City","name":"Holtzheim"},{"@type":"City","name":"Geispolsheim"},{"@type":"City","name":"Fegersheim"},{"@type":"City","name":"Plobsheim"},{"@type":"City","name":"La Wantzenau"},{"@type":"City","name":"Eschau"},{"@type":"City","name":"Mittelhausbergen"},{"@type":"City","name":"Niederhausbergen"},{"@type":"AdministrativeArea","name":"Bas-Rhin"},{"@type":"AdministrativeArea","name":"Alsace"},{"@type":"AdministrativeArea","name":"Eurométropole de Strasbourg"}],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isAccessibleForFree":true,"alternateName":["Strass and Go","StrassGo","Strass Go Strasbourg","Stras Go","Stras-Go","StrasGo","Strasgo","Strass-Go","Stras and Go","Strass App","StrassApp","Strasapp","Stras App","Strasbourg App","App Strass","Strass Go App"],"keywords":"bus Strasbourg, tram Strasbourg, CTS temps réel, horaires bus tram, application transport Strasbourg, Schiltigheim, Souffelweyersheim, Bas-Rhin, Alsace"},{"@type":"FAQPage","@id":"https://strassgo.fr/#faq","mainEntity":[{"@type":"Question","name":"Comment voir le prochain bus ou tram CTS en temps réel à Strasbourg ?","acceptedAnswer":{"@type":"Answer","text":"Ouvrez Strass Go, cherchez votre arrêt ou laissez la géolocalisation trouver les arrêts proches : les prochains passages des trams A, B, C, D, E, F et des bus CTS s'affichent en temps réel, retards inclus, à partir des données officielles SIRI de l'Eurométropole de Strasbourg."}},{"@type":"Question","name":"Peut-on suivre la position des bus et trams de Strasbourg sur une carte en direct ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Strass Go affiche chaque véhicule CTS géolocalisé en direct sur la carte de Strasbourg, calé sur son itinéraire réel. Vous voyez votre bus ou votre tram avancer vers votre arrêt, en temps réel."}},{"@type":"Question","name":"Strass Go est-elle gratuite et sans publicité ?","acceptedAnswer":{"@type":"Answer","text":"Oui, l'application est 100 % gratuite, sans publicité et sans cookies de tracking commercial. Elle fonctionne sur données ouvertes officielles (CTS, Eurométropole de Strasbourg, ATMO Grand Est, Open-Meteo)."}},{"@type":"Question","name":"Faut-il télécharger une application sur Android ou iPhone ?","acceptedAnswer":{"@type":"Answer","text":"Non, aucun téléchargement sur store : Strass Go est une PWA qui s'ouvre dans le navigateur sur Android, iPhone et ordinateur. Vous pouvez l'ajouter à votre écran d'accueil pour une ouverture plein écran instantanée, avec mode hors-ligne."}},{"@type":"Question","name":"Quelles zones de l'Eurométropole de Strasbourg sont couvertes ?","acceptedAnswer":{"@type":"Answer","text":"Tout le réseau CTS : Strasbourg centre, gare centrale, Homme de Fer, Esplanade, Neudorf, Robertsau, Cronenbourg, Hautepierre, Koenigshoffen, ainsi que Schiltigheim, Bischheim, Hoenheim, Illkirch-Graffenstaden, Lingolsheim, Ostwald et jusqu'à Kehl (tram D)."}}]}]}
 </script>
 
-<!-- ⚙️  CONFIG — LIGNE A MODIFIER AVEC TON URL CLOUDFLARE WORKER -->
+<!-- ⚙️  CONFIG - LIGNE A MODIFIER AVEC TON URL CLOUDFLARE WORKER -->
 <script>
 const PROXY = "https://cts-proxy.strassweb67.workers.dev";
 // ex: "https://cts-proxy.bricejct.workers.dev"
@@ -219,7 +217,7 @@ const PROXY = "https://cts-proxy.strassweb67.workers.dev";
   --shadow:0 24px 64px rgba(0,0,0,.62);
   --shadow-sm:0 8px 28px rgba(0,0,0,.42);
   --f:'Inter',system-ui,-apple-system,sans-serif; --fd:'Sora',system-ui,sans-serif; --fm:'JetBrains Mono',monospace;
-  /* Trams officiel CTS — source : identité réseau (NE PAS MODIFIER) */
+  /* Trams officiel CTS - source : identité réseau (NE PAS MODIFIER) */
   --tramA:#E2001A; --tramB:#009FE3; --tramC:#F39200;
   --tramD:#50AF31; --tramE:#A04199; --tramF:#E5007D;
   --bus:#8a8f98;
@@ -322,7 +320,7 @@ body{font-family:var(--f);color:var(--text);position:fixed;top:0;left:0;right:0;
 .hh-scene{border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .home-hint{padding:12px 6px 2px;font-size:12.5px;color:var(--muted);line-height:1.55}
 .home-hint b{color:#e2a5aa}
-/* surfaces & rayons homogènes — VERRE DÉPOLI iOS sur fond noir Uber */
+/* surfaces & rayons homogènes - VERRE DÉPOLI iOS sur fond noir Uber */
 .home-search{border-radius:24px;padding:18px;background:var(--card);border-color:var(--card-bd);
   backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%)}
 .home-search .search-inp{padding:15px 16px 15px 46px;font-size:15px;border-radius:16px;background:rgba(255,255,255,.05)}
@@ -783,10 +781,10 @@ body{font-family:var(--f);color:var(--text);position:fixed;top:0;left:0;right:0;
 .land-rocket{font-size:20px}
 
 /* ════════════════════════════════════════════════════════════════
-   ✦ UPGRADE ACCUEIL — bouton premium · titre animé · preuve sociale
+   ✦ UPGRADE ACCUEIL - bouton premium · titre animé · preuve sociale
    @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
    ════════════════════════════════════════════════════════════════ */
-/* ── Bouton premium (Uiverse · MuhammadHasann/mean-bird-62) — namespacé .uvbtn ── */
+/* ── Bouton premium (Uiverse · MuhammadHasann/mean-bird-62) - namespacé .uvbtn ── */
 .uvbtn{--uv-black:hsla(0,0%,12%,1);--uv-radius:9999px;--uv-t:.3s ease-in-out;
   cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:.55rem;transform-origin:center;
   padding:1rem 2.15rem;background:transparent;border:none;border-radius:var(--uv-radius);
@@ -906,7 +904,7 @@ body{font-family:var(--f);color:var(--text);position:fixed;top:0;left:0;right:0;
 .feat .fic{font-size:24px;line-height:1;margin-bottom:4px}
 .feat b{font-family:var(--fd);font-weight:800;font-size:14px;color:#fff}
 .feat span{font-size:11.5px;color:rgba(255,255,255,.66);line-height:1.4}
-/* ═══════════ ÉCOSYSTÈME — « Tout Strasbourg en direct » (refonte accueil) ═══════════ */
+/* ═══════════ ÉCOSYSTÈME - « Tout Strasbourg en direct » (refonte accueil) ═══════════ */
 .land-eco{position:relative;z-index:2;align-self:center;width:calc(100% - 36px);max-width:640px;margin:6px 18px 20px}
 .eco-head{text-align:center;margin:0 4px 18px}
 .eco-kick{display:inline-flex;align-items:center;gap:7px;font-family:var(--fm);font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);background:rgba(217,13,36,.08);border:1px solid rgba(217,13,36,.22);padding:5px 12px;border-radius:999px}
@@ -1185,7 +1183,7 @@ body{font-family:var(--f);color:var(--text);position:fixed;top:0;left:0;right:0;
 .pm-foot{font-size:11.5px;color:var(--dim);line-height:1.5}
 
 /* ═══════════════════════════════════════════════════════════════
-   ✦ REFONTE ACCUEIL « STITCH »  —  @ By Brice Jct · Alpha OS
+   ✦ REFONTE ACCUEIL « STITCH »  -  @ By Brice Jct · Alpha OS
    (design only · aucun id/handler/logique modifié)
    ═══════════════════════════════════════════════════════════════ */
 @keyframes neonspin{to{transform:rotate(360deg)}}
@@ -1506,7 +1504,7 @@ body.light .gptbar-title{color:#10131a}
 .hxb-txt{padding:6px 16px 0 !important;font-size:10.8px !important;line-height:1.5 !important;text-align:center !important}
 .hxb-foot{flex-direction:column !important;justify-content:center !important;gap:3px !important;border-top:none !important;padding:9px 14px 12px !important;font-size:9.5px !important}
 /* ════════════════════════════════════════════════════════════════
-   ✦ MENU SANDWICH + PAGES EXPLICATIVES — single-file overlays
+   ✦ MENU SANDWICH + PAGES EXPLICATIVES - single-file overlays
    @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
    ════════════════════════════════════════════════════════════════ */
 .lnav-right{position:relative;z-index:1;display:flex;align-items:center;gap:9px;flex:0 0 auto}
@@ -1523,7 +1521,7 @@ body.sg-open .lnav-burger span:nth-child(2){opacity:0}
 body.sg-open .lnav-burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
 @media(max-width:379px){.lnav-live{display:none}}
 
-/* ══════ MENU BURGER — CARTE FLOTTANTE PREMIUM ══════ */
+/* ══════ MENU BURGER - CARTE FLOTTANTE PREMIUM ══════ */
 .sg-menu{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;
   justify-content:flex-start;padding:calc(max(env(safe-area-inset-top,0px),52px) + 8px) 14px 14px;
   opacity:0;visibility:hidden;pointer-events:none;
@@ -1815,7 +1813,7 @@ body.light .acc-inp input[type=date]::-webkit-calendar-picker-indicator{filter:n
 #view-favs .topbar,#view-info .topbar,#view-search .topbar{background:#0a0c11 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border-bottom:1px solid rgba(255,255,255,.12)}
 #view-favs .topbar h1,#view-info .topbar h1,#view-search .topbar h1,#view-favs .topbar h2,#view-info .topbar h2,#view-search .topbar h2{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 
-/* ════════ MODE CLAIR — Accueil · Recherche · Favoris · Paramètres (jamais la Carte ni le splash) ════════ */
+/* ════════ MODE CLAIR - Accueil · Recherche · Favoris · Paramètres (jamais la Carte ni le splash) ════════ */
 body.light #view-home,body.light #view-search,body.light #view-favs,body.light #view-info{
   --bg:#e9edf5;--bg2:#ffffff;--bg3:#f1f4fa;
   --glass:rgba(255,255,255,.74);--glass2:rgba(255,255,255,.86);
@@ -1866,7 +1864,7 @@ body.light .hx-logo.chrome::before{content:"";position:absolute;inset:-5px -12px
   background:linear-gradient(180deg,#16191f,#0a0c11);box-shadow:0 10px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06)}
 
 /* ═══════════ ESPACE ADMIN (caché · @ Brice) ═══════════ */
-/* — Page connexion admin (console + avertissements) — */
+/* - Page connexion admin (console + avertissements) - */
 .adm-login{position:fixed;inset:0;z-index:6000;display:none;background:#05080f;overflow:hidden;animation:admFade .3s ease}
 .adm-login.open{display:block}
 .adm-login::before{content:"";position:absolute;inset:0;pointer-events:none;
@@ -1924,7 +1922,7 @@ body.light .hx-logo.chrome::before{content:"";position:absolute;inset:-5px -12px
 #hxb-admin{cursor:pointer}
 #sg-foot-admin{cursor:pointer;-webkit-user-select:none;user-select:none}
 
-/* ════════ TÉLÉMÉTRIE — carte de consentement (style site, verre dépoli) ════════ */
+/* ════════ TÉLÉMÉTRIE - carte de consentement (style site, verre dépoli) ════════ */
 .sgc-bg{position:fixed;inset:0;z-index:6400;display:none;align-items:flex-end;justify-content:center;
   background:rgba(4,6,12,.62);backdrop-filter:blur(9px) saturate(120%);-webkit-backdrop-filter:blur(9px) saturate(120%)}
 .sgc-bg.show{display:flex;animation:sgcFade .3s ease}
@@ -1957,7 +1955,7 @@ body.light .hx-logo.chrome::before{content:"";position:absolute;inset:-5px -12px
 @keyframes sgcFade{from{opacity:0}to{opacity:1}}
 @keyframes sgcUp{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
 
-/* ═══════════ ADMIN v89 — refonte (noir · jaune · animations) ═══════════ */
+/* ═══════════ ADMIN v89 - refonte (noir · jaune · animations) ═══════════ */
 .adm,.sgcust,.adm-dlg{--y:#ffe600;--y2:#ffb800;--bk:#050505;--cd:#0e0e0e;--ln:rgba(255,255,255,.09);--gr:#27e86a;--rd:#ff4658;--mt:#8c8c92;
   font-family:var(--f);color:#fff;-webkit-tap-highlight-color:transparent}
 .adm *,.sgcust *,.adm-dlg *{box-sizing:border-box}
@@ -2105,7 +2103,7 @@ body.adm-open .toast{z-index:6600}
 @media (max-width:370px){.adm-stats{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){.adm *,.sgcust *,.adm-dlg *{animation-duration:.01ms!important;animation-delay:0s!important}}
 
-/* ═══ v89b — format compact (type ChatGPT) + palette jaune/bleu du logo ═══ */
+/* ═══ v89b - format compact (type ChatGPT) + palette jaune/bleu du logo ═══ */
 .adm,.sgcust,.adm-dlg{--y:#ffd84a;--y2:#f2b800;--bl:#2aa8f0;--bl2:#1b6fc2;--bk:#070d1a;--cd:#0d1628;--ln:rgba(120,170,255,.14);--mt:#8b97ad;font-size:14px}
 .adm,.sgcust{background:radial-gradient(800px 380px at 50% -12%,rgba(42,168,240,.16),transparent 62%),radial-gradient(600px 300px at 100% 100%,rgba(255,216,74,.06),transparent 60%),var(--bk)}
 .adm-head,.sgcust-head{padding:max(10px,env(safe-area-inset-top)) 12px 10px;gap:10px;background:rgba(7,13,26,.92);border-bottom:1px solid var(--ln)}
@@ -2207,7 +2205,7 @@ body.adm-sel .adm-scroll{padding-bottom:84px}
 
 </style>
 <script id="sg-netlog">
-/* ══ v96 — JOURNAL DES REQUÊTES SUPABASE (intercepteur fetch transparent) ══
+/* ══ v96 - JOURNAL DES REQUÊTES SUPABASE (intercepteur fetch transparent) ══
    - Ne modifie ni la requête ni la réponse : mesure seulement méthode / table / statut / durée.
    - Mémoire de session pour tout le monde ; persistance locale UNIQUEMENT sur l'appareil admin (flag sg_adm_dev).
    - Aucune donnée envoyée nulle part. @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg */
@@ -2304,7 +2302,7 @@ body.adm-sel .adm-scroll{padding-bottom:84px}
 </style>
 
 <style id="sgu-brand-css">
-/* ══════════ PALETTE STRASS&GO — Blanc · Encre · Rouge Strasbourg · Grès de la cathédrale ══════════ */
+/* ══════════ PALETTE STRASS&GO - Blanc · Encre · Rouge Strasbourg · Grès de la cathédrale ══════════ */
 #sgu .h-row>i,#sgu .h-q i,#sgu .u-shh>i,#sgu .u-sr i{background:var(--gres)!important;box-shadow:inset 0 0 0 1px rgba(200,16,46,.06)}
 #sgu .h-q.on i{background:var(--ink)!important}
 #sgu .h-live{background:var(--ink)} #sgu .h-live::before{background:#2FD27D}
@@ -2609,7 +2607,7 @@ body.adm-sel .adm-scroll{padding-bottom:84px}
 <link id="sgu-fonts" rel="stylesheet" href="assets/app/sgu-fonts.f371d12078.css">
 <style id="sgu-fx-css">
 /* ═══════════════════════════════════════════════════════════════════
-   Strass&Go — Système « Pro » v5
+   Strass&Go - Système « Pro » v5
    Composants inspirés de cult-ui, réécrits en CSS/JS natif :
    metal-button · cutout-card · folded-card · logo-carousel ·
    gateway-endpoint · illustration-card-grid · comment-bubble ·
@@ -2628,7 +2626,7 @@ body.adm-sel .adm-scroll{padding-bottom:84px}
 /* ── icônes au trait ───────────────────────────────────────────── */
 .sgi{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-/* ══ BOUTONS — sobres, façon Uber (aplats nets, bord fin, aucune animation tape-à-l'œil) ══ */
+/* ══ BOUTONS - sobres, façon Uber (aplats nets, bord fin, aucune animation tape-à-l'œil) ══ */
 .mtl,#sgl .lx-btn.red,#sgl .lx-signin,#sgl .li-btn,#sgu .u-btn.dark,#sgu .k-bar .u-btn,.fx-mtl{
   --mtl-f:#d0101f;position:relative;background:var(--mtl-f)!important;border:1px solid rgba(255,255,255,.12)!important;color:#fff!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 16px -10px rgba(160,10,22,.7)!important;text-shadow:none!important;animation:none!important;transition:transform .15s ease,background-color .2s ease!important}
@@ -2657,7 +2655,7 @@ body.adm-sel .adm-scroll{padding-bottom:84px}
 .px-h>span[data-f="3"]{font-family:var(--px-li),ui-monospace,monospace}
 .px-h>span.hi{color:var(--fx-acc,#e2001a)}
 
-/* ══ TEXT GIF — texte rempli d'une image animée ══ */
+/* ══ TEXT GIF - texte rempli d'une image animée ══ */
 .tgif{display:inline-block;color:var(--fx-ink,#fff);-webkit-text-fill-color:currentColor;line-height:1;padding-bottom:.06em;background-size:220% auto;background-position:0% 50%}
 .tgif.ok{color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;animation:tgifPan 16s ease-in-out infinite alternate;filter:saturate(1.2) contrast(1.1)}
 @keyframes tgifPan{0%{background-position:0% 30%;background-size:220% auto}100%{background-position:100% 70%;background-size:300% auto}}
@@ -2914,7 +2912,7 @@ body.adm-sel .adm-scroll{padding-bottom:84px}
 .hv-c button .sgi{width:18px;height:18px}
 .hv-c input{flex:1;accent-color:#e2001a}
 
-/* ══ PAGE PUBLIQUE — restylage « Uber » ══ */
+/* ══ PAGE PUBLIQUE - restylage « Uber » ══ */
 #landing .land-glow{display:none!important}
 #landing,#landing .land-scroll,#sgl{background-color:#000!important}
 #sgl{--tex-o:.05}
@@ -2972,7 +2970,7 @@ body.adm-sel .adm-scroll{padding-bottom:84px}
 .fx-pi{position:relative;z-index:1;display:flex;align-items:center}
 @media(min-width:860px){.fx-tpn{grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:32px}}
 
-/* ══ APP — accueil façon Uber ══ */
+/* ══ APP - accueil façon Uber ══ */
 #sgu .ub-sec{margin:8px 0 2px;padding:6px 0 4px;animation:v3Up .5s var(--fx-ease) .05s backwards}
 #sgu .ub-hh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 18px 10px}
 #sgu .ub-hh>span{font-size:22px;font-weight:750;letter-spacing:-.025em;color:var(--ink)}
@@ -3025,7 +3023,7 @@ body.adm-sel .adm-scroll{padding-bottom:84px}
 #sgu .h-ut .ub-cut .sgi{width:17px;height:17px;stroke-width:2.3;transform:rotate(-45deg)}
 #sgu .h-ut:active .ub-cut{transform:scale(.9)}
 
-/* ══ FICHE DE SÉLECTION (bas de carte) — tout lisible, en grand ══ */
+/* ══ FICHE DE SÉLECTION (bas de carte) - tout lisible, en grand ══ */
 #sgu .u-sx .u-selt b{font-size:20px!important;letter-spacing:-.025em}
 #sgu .u-sx .u-selt span{font-size:14px!important}
 #sgu .u-sx .u-v{min-width:56px!important;height:56px!important;border-radius:16px!important}
@@ -3158,7 +3156,7 @@ body.sg-reduce .fx-sec *,body.sg-reduce .mtl{animation:none!important}
 #sgu .u-br .u-grp{display:block}
 
 
-/* ══ ACCUEIL — refonte façon Uber ══ */
+/* ══ ACCUEIL - refonte façon Uber ══ */
 /* bouton jour / nuit */
 #sgu .h-band .h-theme svg{width:21px;height:21px}
 #sgu:not(.dk) .h-theme .h-sun{display:none}
@@ -3255,7 +3253,7 @@ body.sg-reduce .fx-sec *,body.sg-reduce .mtl{animation:none!important}
 #sgu .u-home .h-sec.fxg>.h-row .h-s .u-dot{float:none!important;position:static!important}
 
 
-/* ══ ÉCRANS D'AUTORISATION — pleine page façon Uber ══ */
+/* ══ ÉCRANS D'AUTORISATION - pleine page façon Uber ══ */
 #sgg-portal{padding:0!important;background:#000!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;align-items:stretch!important;justify-content:stretch!important}
 #sgg-portal::before{display:none!important}
 #sgg-portal .sgg-card{max-width:none!important;width:100%!important;height:100%!important;border-radius:0!important;border:0!important;background:#000!important;box-shadow:none!important;display:flex;flex-direction:column;transform:translateY(14px)!important}
@@ -3393,7 +3391,7 @@ body.sg-reduce .fx-sec *,body.sg-reduce .mtl{animation:none!important}
 #sgg-portal .sgg-si .sgi{width:23px!important;height:23px!important}
 @media(prefers-reduced-motion:reduce){#sgg-portal .sgg-mr,#sgg-portal .sgg-pin,#sgg-portal .sgg-me i,#sgg-portal .sgg-roads path.r{animation:none!important}}
 
-/* zoom de page désactivé (double-tap) — les cartes gèrent leur zoom elles-mêmes */
+/* zoom de page désactivé (double-tap) - les cartes gèrent leur zoom elles-mêmes */
 html,body,#sgu,#sgl,#landing{touch-action:manipulation}
 #sgu .u-adm{display:inline-block;margin-top:8px;padding:6px 10px;font-size:11.5px;color:var(--ink3);opacity:.7;-webkit-user-select:none;user-select:none;cursor:default}
 
@@ -3452,7 +3450,7 @@ html,body,#sgu,#sgl,#landing{touch-action:manipulation}
 #sgu .u-rc .u-ref{align-self:flex-start}
 #sgu .u-rc .u-depw{margin:0;border:1px solid var(--bd);border-radius:18px;padding:12px 14px}
 
-/* ══════════ v7 — Accueil allégé, rouges Strass Go, en-têtes de liste ══════════ */
+/* ══════════ v7 - Accueil allégé, rouges Strass Go, en-têtes de liste ══════════ */
 
 /* ── rouge unique (= pastille « infos trafic ») ── */
 #sgu{--sg-red:var(--r)}
@@ -3579,7 +3577,7 @@ html,body,#sgu,#sgl,#landing{touch-action:manipulation}
 #sgu .k-head .k-sin,#sgu.dk .k-head .k-sin{border-radius:999px!important;overflow:hidden;min-height:46px}
 #sgu .k-head .k-sin input{border-radius:0!important;box-shadow:none!important}
 
-/* ════════ v7 · GPS Strass Go — refonte « chauffeur pro » (même langage que l'accueil) ════════
+/* ════════ v7 · GPS Strass Go - refonte « chauffeur pro » (même langage que l'accueil) ════════
    Actif uniquement pendant un itinéraire (body.sgx-gps). Aucune donnée, aucun appel réseau ajouté. */
 body.sgx-gps{--g-bg:#FFFFFF;--g-bg2:#F4F5F7;--g-tx:#0B0B0C;--g-mu:#6B7280;--g-bd:rgba(11,11,12,.08);--g-sh:0 -10px 40px rgba(11,11,12,.16);--gm:#C1121F}
 body.sgx-gps.sgx-dk{--g-bg:#111214;--g-bg2:#1B1D21;--g-tx:#F5F6F8;--g-mu:#9AA0AB;--g-bd:rgba(255,255,255,.08);--g-sh:0 -10px 40px rgba(0,0,0,.6)}
@@ -3717,7 +3715,7 @@ body.sgx-gps .sgnm-confirm-btns button{flex:0 0 auto}
 body.sgx-gps:has(#sgnm-confirm.show) #sgrep-fab,body.sgx-gps:has(#sgx-garr.on) #sgrep-fab{display:none!important}
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   u_v8 — LANDING CLAIRE « Uber » · PAGES DU MENU · ÉCRANS DE 1re CONNEXION
+   u_v8 - LANDING CLAIRE « Uber » · PAGES DU MENU · ÉCRANS DE 1re CONNEXION
    100 % CSS additif : aucune logique, aucun appel réseau, aucun Worker / SQL touché.
    Palette = celle de l'app (#sgu) : blanc, encre #0B0B0C, gris #5B5753, rouge #C8102E en accent.
    @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
@@ -3813,7 +3811,7 @@ body.sgx-gps:has(#sgnm-confirm.show) #sgrep-fab,body.sgx-gps:has(#sgx-garr.on) #
 #landing #sgl .gl-chip{background:#fff!important;color:var(--v8-ink)!important;border:1px solid var(--v8-line)!important;box-shadow:var(--v8-sh)}
 #landing #sgl .gl-pin b{box-shadow:0 8px 20px -8px rgba(11,11,12,.3)}
 
-/* ═════════ FRISE « Timeline » : toutes les options (u_tl.js) — reprise du composant fourni ═════════ */
+/* ═════════ FRISE « Timeline » : toutes les options (u_tl.js) - reprise du composant fourni ═════════ */
 #sgx-tl{--tl-ink:#0B0B0C;--tl-ink2:#404040;--tl-mut:#737373;--tl-n2:#E5E5E5;--tl-n3:#D4D4D4;background:#fff;font-family:inherit;padding:0!important;border-top:1px solid var(--v8-line)}
 #sgx-tl .tl-hd{max-width:1280px;margin:0 auto;padding:80px 16px 0}                 /* max-w-7xl mx-auto py-20 px-4 */
 #sgx-tl .tl-kick{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tl-ink2)}
@@ -3870,7 +3868,7 @@ body.sgx-gps:has(#sgnm-confirm.show) #sgrep-fab,body.sgx-gps:has(#sgx-garr.on) #
 @media(min-width:1024px){#sgx-tl .tl-side{max-width:24rem}#sgx-tl .tl-hd,#sgx-tl .tl-body{padding-left:40px;padding-right:40px}}
 @media(prefers-reduced-motion:reduce){#sgx-tl .tl-opt{opacity:1;transform:none;transition:none}}
 
-/* logos « verre irisé » (inspiré du rendu 3D fourni) — 100 % CSS, zéro image */
+/* logos « verre irisé » (inspiré du rendu 3D fourni) - 100 % CSS, zéro image */
 #sgx-tl .tl-logo{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 120% at 30% 20%,#2a2d3a 0%,#0b0b10 60%,#000 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.06),0 6px 16px -6px rgba(60,40,140,.55),0 2px 4px rgba(0,0,0,.25)}
 #sgx-tl .tl-logo::before{content:"";position:absolute;inset:-40%;z-index:-1;opacity:.55;filter:blur(7px);
@@ -4141,7 +4139,7 @@ body.sgx-gps:has(#sgnm-confirm.show) #sgrep-fab,body.sgx-gps:has(#sgx-garr.on) #
 #sg-menu .sg-signup{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:50px}
 #landing #sgl .lx-hero .cta-note,#landing #sgl .lx-cta .cta-note{display:inline-block;background:rgba(11,11,12,.55);color:#fff!important;text-shadow:none;padding:6px 11px;border-radius:10px;max-width:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
-/* « Se connecter » : lien discret dans la barre du haut (avant authentification) — sobre, pro */
+/* « Se connecter » : lien discret dans la barre du haut (avant authentification) - sobre, pro */
 #landing #sgl .nav-login{border:0;background:transparent;cursor:pointer;font-family:inherit;color:#fff;padding:9px 6px;white-space:nowrap;text-shadow:0 1px 6px rgba(15,42,67,.35)}
 #landing #sgl .nav-login:hover{text-decoration:underline;text-underline-offset:3px}
 #landing #sgl .lx-mini .nav-login{color:#0B0B0C;text-shadow:none;font-size:12.5px;padding:8px 4px}
@@ -5038,7 +5036,7 @@ html.sgp-open #mv-edge{display:none}
 .sgx-brand{position:relative;z-index:1}
 @media(max-width:379px){.sgx-smoke{width:260px;height:260px;margin:-130px 0 0 -130px}}
 
-/* ════════ ÉCRAN 1 — ACCUEIL ════════ */
+/* ════════ ÉCRAN 1 - ACCUEIL ════════ */
 #sgx-intro{justify-content:flex-start}
 .sgx-hero{width:100%;max-width:430px;flex:0 1 auto;margin:6px auto 0;position:relative;isolation:isolate}
 .sgx-hero svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 40px rgba(8,30,80,.6));position:relative;z-index:1}
@@ -5099,7 +5097,7 @@ html.sgp-open #mv-edge{display:none}
 .sgx-dotline i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22)}
 .sgx-dotline i.on{background:#d90d24;box-shadow:0 0 8px #d90d24}
 
-/* ════════ ÉCRAN 2 — FORMULAIRE ════════ */
+/* ════════ ÉCRAN 2 - FORMULAIRE ════════ */
 #sgx-form .sgx-card{width:100%;max-width:430px;margin:8px auto 0;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 2px 10px}
 #sgx-form .sgx-card::-webkit-scrollbar{width:0}
 .sgx-fhead{text-align:center;margin:10px 0 16px}
@@ -5222,7 +5220,7 @@ html.sgp-open #mv-edge{display:none}
 .sgx-diag-body .cur{color:#d90d24;animation:sgxTw 1s steps(1) infinite}
 </style>
 <style>
-/* ══════════ RÉGLAGES — composant « Oxygen » (design importé à l'identique, accent rouge projet) ══════════ */
+/* ══════════ RÉGLAGES - composant « Oxygen » (design importé à l'identique, accent rouge projet) ══════════ */
 #oxyset.oxy-ws{position:relative;width:100%;max-width:430px;margin:2px auto 4px;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:#09090b;color:#fff;padding:18px;box-shadow:0 20px 45px -22px rgba(0,0,0,.6);border:1px solid #1e1f24;font-family:var(--f);animation:oxy-ws-in .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes oxy-ws-in{0%{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
 #oxyset .oxy-ws-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #18181b}
@@ -5304,7 +5302,7 @@ body.sg-reduce #oxyset *{animation:none!important}
 </style>
 <link rel="stylesheet" href="assets/app/style931746.cf79a93dbd.css">
 <style id="sgel-css">
-/* ════════ v85 — LOADER D'ENTRÉE (logo + effet pro) · @ By Brice Jct · Alpha OS ════════ */
+/* ════════ v85 - LOADER D'ENTRÉE (logo + effet pro) · @ By Brice Jct · Alpha OS ════════ */
 #sg-enter-loader{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
   background:radial-gradient(120% 90% at 50% 0%,rgba(217,13,36,.18),transparent 55%),#05060a;
   opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility 0s linear .22s;-webkit-font-smoothing:antialiased}
@@ -5392,7 +5390,7 @@ body.light .sgnav-mode,body.light .sgnav-ov{background:rgba(14,20,40,.04)}
 .sgnav-mk{width:0;height:0}
 .sgnav-mk .dd{position:absolute;transform:translate(-50%,-100%);font-size:26px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
 @media(prefers-reduced-motion:reduce){#sgnav-sheet{transition:none}}
-/* v115 — itinéraires alternatifs (choix avant de démarrer, comme Waze) */
+/* v115 - itinéraires alternatifs (choix avant de démarrer, comme Waze) */
 .sgnav-alts{display:flex;gap:8px;margin:0 0 10px}
 .sgnav-alt{flex:1;border:1.5px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 6px;cursor:pointer;
   background:rgba(255,255,255,.05);color:#cfd6e2;font:800 13px var(--fd);line-height:1.3;text-align:center;-webkit-tap-highlight-color:transparent}
@@ -5476,7 +5474,7 @@ body.light .sgnav-alt.on{border-color:#2a6cff;background:rgba(42,108,255,.1);col
 @media(prefers-reduced-motion:reduce){#sggs.on,.sggs-card{animation:none}}
 </style>
 <style id="sg-adm-fix">
-/* ══ CORRECTIFS ADMIN v90 — en-tête coupé · dézoom · fluidité scroll · carte satellite ══
+/* ══ CORRECTIFS ADMIN v90 - en-tête coupé · dézoom · fluidité scroll · carte satellite ══
    @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg */
 .adm,.sgcust{--adm-zoom:1;--adm-top:max(env(safe-area-inset-top,0px),30px);background:#070d1a!important}
 /* 1) EN-TÊTE : jamais coupé en haut (barre du navigateur / encoche) */
@@ -5507,7 +5505,7 @@ html.adm-open .view,html.adm-open .navbar,html.adm-open #sgl,html.adm-open canva
 </style>
 <link id="hx2-css" rel="stylesheet" href="assets/app/hx2-css.21df8fca68.css">
 <style id="set2-css">
-/* ════════ RÉGLAGES v91 — unification iOS + sous-pages (100% client) ════════ */
+/* ════════ RÉGLAGES v91 - unification iOS + sous-pages (100% client) ════════ */
 /* en-tête propre + bandeau 3D encadré */
 #view-info .topbar{padding:calc(env(safe-area-inset-top,0px) + 10px) 18px 6px}
 #view-info .topbar h1,#view-info .topbar h2{font-size:24px}
@@ -5610,7 +5608,7 @@ body.sg-dim-fx *{box-shadow:none!important}
 <link id="ubh-css" rel="stylesheet" href="assets/app/ubh-css.e4dc7d341e.css">
 <link id="sgh-css" rel="stylesheet" href="assets/app/sgh-css.f7a9ff88f0.css">
 <style id="sgt-css">
-/* ════════ TITRES NÉON « BULLE » v100 — Favoris · Réglages · Recherche ════════
+/* ════════ TITRES NÉON « BULLE » v100 - Favoris · Réglages · Recherche ════════
    Police Unbounded (ronde, moderne) · titre centré · lettres gonflées rendues en WebGL
    (relief, reflets, lumière tournante, halo néon). Repli CSS néon si WebGL indisponible.
    @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg */
@@ -5639,7 +5637,7 @@ body.sg-dim-fx *{box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.sgt-layer{display:none}.sgt-h.sgt-on,.sgt-h.sgt-on .accent,.sgt-h.sgt-on b{color:inherit!important}}
 </style>
 <style id="sgn-css">
-/* v101 — bloc notifications intégré au fond de Favoris (si aucun favori) */
+/* v101 - bloc notifications intégré au fond de Favoris (si aucun favori) */
 .fav-inl{display:none;margin:6px 14px 4px}
 .fav-inl.show{display:block;animation:wcfade .3s ease}
 .fav-inl .favnotif-card{max-width:none;margin:0 auto;padding:16px 16px 16px;border-radius:20px}
@@ -5650,15 +5648,15 @@ body.sg-dim-fx *{box-shadow:none!important}
 .fav-inl .fn-btn{width:100%}
 .fav-inl .fn-hint{font-size:11px;margin:10px 0 0}
 .fav-inl.show ~ .fav-wrap .fav-empty{padding-top:14px}
-/* v101 — message + logo de notification retirés de Favoris (demande Brice) : l'animation 3D du haut reste */
+/* v101 - message + logo de notification retirés de Favoris (demande Brice) : l'animation 3D du haut reste */
 #view-favs .fav-inl,#view-favs .fav-inl.show,#view-favs .fav-notice{display:none!important}
-/* v101 — aucun favori : animation 3D + « Aucun favori » centrés au milieu de la page */
+/* v101 - aucun favori : animation 3D + « Aucun favori » centrés au milieu de la page */
 #view-favs.fav-is-empty #sxm-favs{margin-top:auto}
 #view-favs.fav-is-empty .fav-wrap{flex:0 0 auto;margin-bottom:auto;overflow:visible;padding-bottom:0;background:transparent}
 #view-favs.fav-is-empty .fav-empty{padding:6px 30px 0}
 #view-favs.fav-is-empty::after{content:"";flex:0 0 calc(74px + env(safe-area-inset-bottom,0px))}
 
-/* ════════ BARRE DE NAVIGATION v101 — fine, claire, icônes pleines, Carte au centre ════════
+/* ════════ BARRE DE NAVIGATION v101 - fine, claire, icônes pleines, Carte au centre ════════
    @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg */
 nav#sgnav.navbar{position:fixed;left:5px;right:5px;bottom:max(5px,env(safe-area-inset-bottom,0px));height:58px;z-index:3000;
   display:flex;align-items:stretch;padding:0 6px;border-radius:29px;overflow:visible;
@@ -5712,7 +5710,7 @@ body.sg-manual-lock{overflow:hidden}
 
 <link id="sg-acc-pro" rel="stylesheet" href="assets/app/sg-acc-pro.9c21c1a4cd.css">
 <style id="sg-perm-pro">
-/* Autorisations (position + notifications) — noir profond, finition Next.js / ChatGPT */
+/* Autorisations (position + notifications) - noir profond, finition Next.js / ChatGPT */
 html body #sgg-portal,html body #sg-onb{background:#000!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body #sgg-portal::before{content:""!important;display:block!important;position:absolute;inset:0;pointer-events:none;z-index:0;filter:none!important;opacity:1!important;width:auto!important;height:auto!important;left:0!important;top:0!important;transform:none!important;
   background:radial-gradient(90% 46% at 50% -6%,rgba(226,0,26,.20),transparent 68%),radial-gradient(70% 38% at 108% 104%,rgba(120,100,255,.10),transparent 70%),
@@ -5748,7 +5746,7 @@ html body #sgg-portal .sgg-cta{background:#fff!important;color:#0a0a0a!important
 @media (prefers-reduced-motion:reduce){#sgg-portal .sgg-cta::after,#sgg-portal .sgg-pane *{animation:none!important}}
 </style>
 <style id="nl-pro2">
-/* Landing v3 — titre large, boutons fins, galerie 3D, WebGL */
+/* Landing v3 - titre large, boutons fins, galerie 3D, WebGL */
 #landing #nl .nl-h1{font-size:clamp(36px,12vw,84px);letter-spacing:-.045em;line-height:1;max-width:none!important;width:100%;white-space:nowrap}
 #landing #nl .nl-hero-in{padding-left:33px;padding-right:33px}
 #landing #nl .nl-btn{height:48px;border-radius:14px;font-size:15px;font-weight:600;letter-spacing:-.005em;font-family:Inter,system-ui,sans-serif;max-width:520px;margin-left:auto;margin-right:auto}
@@ -6131,7 +6129,7 @@ html body #sgu .h-acts .h-x:active{background:#1c1c1f!important}
 
 /* boutons live carte (Carte / Arrêts / Météo) */
 html body #sgu .h-lact{justify-content:center!important;flex-wrap:nowrap}
-/* bouton météo dans h-lact — compact, icône + température */
+/* bouton météo dans h-lact - compact, icône + température */
 html body #sgu .h-lact button.h-wbtn{min-width:0;padding:0 10px!important;gap:4px!important}
 html body #sgu .h-lact button.h-wbtn svg{width:16px!important;height:16px!important;flex-shrink:0}
 html body #sgu .h-lact button.h-wbtn span{font-size:12px!important;font-weight:600;letter-spacing:-.3px}
@@ -6187,12 +6185,12 @@ html body #sgu .s-h{text-transform:none!important;letter-spacing:.01em!important
 }
 
 /* ============================================================
-   sg-dark-bg — Fond noir profond #07070a view-home post-auth
+   sg-dark-bg - Fond noir profond #07070a view-home post-auth
    + Navbar landing iOS glass accentuée
    Auteur : Claude · Session Strass&Go
    ============================================================ */
 
-/* 1+2. Fond noir profond #07070a — modes clair ET sombre.
+/* 1+2. Fond noir profond #07070a - modes clair ET sombre.
    ID doublé (#view-home#view-home) = spécificité 2,x,x : bat
    body.light #view-home (1,1,1, ligne ~2176) et .home-scroll.hx2 (var(--bg)) */
 body #view-home#view-home,
@@ -6224,7 +6222,7 @@ body:not(.light) #view-home .ubh-modes-label {
   background: transparent !important;
 }
 
-/* 4. Navbar landing iOS — état repos : glassmorphism net */
+/* 4. Navbar landing iOS - état repos : glassmorphism net */
 /* Sélecteur identique à l'existant → ordre de cascade gagne */
 #landing #nl .nl-top,
 #landing #nl-top {
@@ -6235,7 +6233,7 @@ body:not(.light) #view-home .ubh-modes-label {
   box-shadow: 0 8px 32px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08) !important;
 }
 
-/* 5. Navbar landing iOS — état scrollé : verre sombre profond */
+/* 5. Navbar landing iOS - état scrollé : verre sombre profond */
 #landing #nl .nl-top.on,
 #landing #nl-top.on {
   background: rgba(7,7,10,.78) !important;
@@ -6292,7 +6290,7 @@ body:not(.light) #view-home .ubh-modes-label {
   color: #fff !important;
 }
 
-/* === FAB map #sgrep-fab — pilule large (largeur navbar, arrondi pilule, safe area iOS) === */
+/* === FAB map #sgrep-fab - pilule large (largeur navbar, arrondi pilule, safe area iOS) === */
 #sgu #sgu #sgrep-fab {
   width: calc(100% - 24px) !important;
   left: 12px !important;
@@ -6318,7 +6316,7 @@ body:not(.light) #view-home .ubh-modes-label {
 body.sgx-gps #sgu #sgrep-fab {
   bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
 }
-/* Pseudo-élément texte "Carte" optionnel — utilise ::after si aucun span présent */
+/* Pseudo-élément texte "Carte" optionnel - utilise ::after si aucun span présent */
 #sgu #sgu #sgrep-fab::after {
   content: "Carte" !important;
   font-size: 14px !important;
@@ -6327,6 +6325,8 @@ body.sgx-gps #sgu #sgrep-fab {
   color: rgba(0,0,0,.85) !important;
 }
 </style>
+<link rel="stylesheet" href="assets/app/desktop-notice.css">
+<link rel="stylesheet" href="assets/app/home-sections.css">
 </head>
 <body>
 <script src="assets/app/desktop-notice.js"></script>
@@ -6372,7 +6372,7 @@ body.sgx-gps #sgu #sgrep-fab {
 
 <noscript>
   <div style="max-width:680px;margin:40px auto;padding:24px;font-family:system-ui,sans-serif;color:#f5f5f7;background:#0b0c11;border:1px solid rgba(255,255,255,.12);border-radius:16px">
-    <h2 style="font-size:22px;margin:0 0 10px">Strass Go — Bus &amp; trams CTS de Strasbourg en temps réel</h2>
+    <h2 style="font-size:22px;margin:0 0 10px">Strass Go - Bus &amp; trams CTS de Strasbourg en temps réel</h2>
     <p>Strass Go géolocalise en direct les bus et trams du réseau CTS de l'Eurométropole de Strasbourg : position des véhicules sur carte live, prochains passages en temps réel aux arrêts (trams A, B, C, D, E, F et lignes de bus), alertes d'arrivée, parkings-relais P+R, trafic routier, pistes cyclables, météo et qualité de l'air ATMO Grand Est.</p>
     <p>Application web gratuite, sans publicité, développée avec les données officielles de l'Eurométropole de Strasbourg et de la CTS. Disponible à Strasbourg, Schiltigheim, Bischheim, Hœnheim, Souffelweyersheim, Illkirch-Graffenstaden, Lingolsheim, Ostwald, Eckbolsheim, Oberhausbergen, Mundolsheim, Lampertheim, Vendenheim, Reichstett, Wolfisheim, Holtzheim, Geispolsheim, Fegersheim, Plobsheim, La Wantzenau, Eschau et Kehl, dans tout le Bas-Rhin et l'Alsace.</p>
     <p>Strass Go s'écrit aussi StrassGo, Stras Go, Stras-Go, StrasGo ou Strass-Go ; certains la cherchent sous les noms Strass App, StrassApp, Strasapp ou « Strasbourg App ». C'est la même application de bus et tram CTS en temps réel.</p>
@@ -6405,7 +6405,7 @@ body.sgx-gps #sgu #sgrep-fab {
     <div class="nl-hero-in">
       <span class="nl-badge nl-in"><i class="nl-dot" aria-hidden="true"></i>N°1 à Strasbourg · en temps réel</span>
       <h1 class="nl-h1 nl-in" id="nl-h1">Toute votre ville,<br><span class="nl-hl"><span>en direct.</span><i aria-hidden="true"></i></span></h1>
-      <p class="nl-sub nl-in">Les <b>bus &amp; trams CTS géolocalisés au mètre près</b>, <b>1&nbsp;154 caméras live</b>, les <b>péages</b> et les <b>places de parking en direct</b> — tout Strasbourg dans une seule app. <span class="nl-uniq">L'app de mobilité de Strasbourg</span></p>
+      <p class="nl-sub nl-in">Les <b>bus &amp; trams CTS géolocalisés au mètre près</b>, <b>1&nbsp;154 caméras live</b>, les <b>péages</b> et les <b>places de parking en direct</b> - tout Strasbourg dans une seule app. <span class="nl-uniq">L'app de mobilité de Strasbourg</span></p>
 
       <div class="nl-cta nl-in">
         <button id="cta-discover" class="nl-btn nl-btn-red" type="button" data-cta1="1" data-sg-page="compte" data-sg-tab="signup"><span>Commencer gratuitement</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
@@ -6418,8 +6418,8 @@ body.sgx-gps #sgu #sgrep-fab {
 
       <div class="nl-partners nl-in" role="group" aria-label="Sources officielles">
         <span class="cap">Données<br>officielles<br>de</span>
-        <img id="nl-i-cts" class="cts" src="assets/img/1396cebf80.png" alt="CTS — Compagnie des Transports Strasbourgeois" width="74" height="46" loading="lazy" decoding="async">
-        <img id="nl-i-sxb" class="sxb" src="assets/img/c6519eb1dd.png" alt="Strasbourg.eu — Eurométropole" width="132" height="35" loading="lazy" decoding="async">
+        <img id="nl-i-cts" class="cts" src="assets/img/1396cebf80.png" alt="CTS - Compagnie des Transports Strasbourgeois" width="74" height="46" loading="lazy" decoding="async">
+        <img id="nl-i-sxb" class="sxb" src="assets/img/c6519eb1dd.png" alt="Strasbourg.eu - Eurométropole" width="132" height="35" loading="lazy" decoding="async">
         <img id="nl-i-ak" class="ak" src="assets/img/d23293d362.png" alt="Alpha Korner" width="100" height="21" loading="lazy" decoding="async">
       </div>
     </div>
@@ -6497,7 +6497,7 @@ body.sgx-gps #sgu #sgrep-fab {
       <h2 id="nl-h-val">Tout ce que fait <span class="r">Strass Go</span></h2>
     </div>
     <ul class="nl-checks">
-      <li class="nl-rv"><span class="ck" aria-hidden="true">✓</span><div><b>Prochains passages</b><span>Temps réel SIRI à n'importe lequel des 1&nbsp;300+ arrêts — Homme de Fer, Gare, Étoile, Esplanade…</span></div></li>
+      <li class="nl-rv"><span class="ck" aria-hidden="true">✓</span><div><b>Prochains passages</b><span>Temps réel SIRI à n'importe lequel des 1&nbsp;300+ arrêts - Homme de Fer, Gare, Étoile, Esplanade…</span></div></li>
       <li class="nl-rv"><span class="ck" aria-hidden="true">✓</span><div><b>Suivi sur la carte</b><span>Suivez votre bus avancer sur la vraie route et repérez les arrêts les plus proches de vous.</span></div></li>
       <li class="nl-rv"><span class="ck" aria-hidden="true">✓</span><div><b>Favoris &amp; alertes</b><span>Soyez prévenu quand votre bus approche, même app fermée. Favoris illimités en Premium.</span></div></li>
       <li class="nl-rv"><span class="ck" aria-hidden="true">✓</span><div><b>Parkings en temps réel</b><span>Places libres dans les parkings et parkings-relais de l'Eurométropole.</span></div></li>
@@ -6545,7 +6545,7 @@ body.sgx-gps #sgu #sgrep-fab {
       </div>
     </div>
     <ul class="nl-slider" id="nl-slider">
-      <li><span class="n">1</span><h3>Les données officielles arrivent</h3><p>CTS (SIRI), Eurométropole, caméras, prix des carburants — en continu.</p></li>
+      <li><span class="n">1</span><h3>Les données officielles arrivent</h3><p>CTS (SIRI), Eurométropole, caméras, prix des carburants - en continu.</p></li>
       <li><span class="n">2</span><h3>Strass Go les fusionne</h3><p>Tout est calé sur la vraie route et regroupé sur une seule carte.</p></li>
       <li><span class="n">3</span><h3>Vous recevez l'info au bon moment</h3><p>Carte live, prochains passages, alertes « votre bus arrive ».</p></li>
       <li><span class="n"><svg class="nl-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/></svg></span><h3>CTS · SIRI</h3><p>Bus &amp; trams à la seconde, sur tout le réseau.</p></li>
@@ -6591,7 +6591,7 @@ body.sgx-gps #sgu #sgrep-fab {
         </div>
         <div class="nl-price nl-price-premium">
           <div class="nl-price-badge gold">Premium</div>
-          <div class="nl-price-amount"><span class="nl-price-num small">6,99</span><span class="nl-price-currency small">&euro;</span><span class="nl-price-per">&nbsp;/&nbsp;mois</span></div>
+          <div class="nl-price-amount"><span class="nl-price-num small">6,90</span><span class="nl-price-currency small">&euro;</span><span class="nl-price-per">&nbsp;/&nbsp;mois</span></div>
           <div class="nl-promo">Lancement <b>-57&nbsp;%</b> <s>15,90&euro;</s> &middot; 48&nbsp;h</div>
           <ul class="nl-plist">
             <li><svg class="nl-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h12v10H3z"/><path d="m15 11 6-3v8l-6-3"/></svg>1&nbsp;154 cam&eacute;ras en direct</li>
@@ -6661,7 +6661,7 @@ body.sgx-gps #sgu #sgrep-fab {
 
   </div>
 <script id="nl-js">
-/* Strass Go — page d'accueil (avant authentification) : révélations, compteurs, slider, toast, retour haut. @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg */
+/* Strass Go - page d'accueil (avant authentification) : révélations, compteurs, slider, toast, retour haut. @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg */
 (function(){"use strict";
 var root=document.getElementById("nl"); if(!root) return;
 var scroller=document.querySelector("#landing .land-scroll")||window;
@@ -6733,7 +6733,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
     <div class="cgu-body" id="cgu-body">
       <article class="cgu-art">
 
-        <div class="cgu-intro-badge">📄 CGU &amp; Politique de confidentialité — Strass Go v116<h3 hidden>Conditions générales d'utilisation et politique de confidentialité</h3></div>
+        <div class="cgu-intro-badge">📄 CGU &amp; Politique de confidentialité - Strass Go v116<h3 hidden>Conditions générales d'utilisation et politique de confidentialité</h3></div>
 
         <p><b>Lisez ce document en entier.</b> Il est long volontairement : il définit précisément vos droits, vos obligations et les nôtres. En utilisant Strass Go, vous acceptez l'intégralité de ce qui suit.</p>
 
@@ -6746,10 +6746,10 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
           15 route de Hausbergen, 67300 Schiltigheim, France<br>
           SIRET / RCS : en cours d'enregistrement<br>
           Directeur de la publication : <b>Brice Jacotet</b><br>
-          Site officiel : <b>strassgo.fr</b> — nom de domaine <b>appartenant à l'éditeur</b> (Groupe Alpha Nex Strasbourg / Alpha OS / Alpha Korner)<br>
+          Site officiel : <b>strassgo.fr</b> - nom de domaine <b>appartenant à l'éditeur</b> (Groupe Alpha Nex Strasbourg / Alpha OS / Alpha Korner)<br>
           Contact légal : <a href="mailto:contact@strassgo.fr" style="color:var(--cyan)">contact@strassgo.fr</a><br>
           Téléphone : <a href="tel:+33353630332" style="color:var(--cyan)">03.53.63.03.32</a><br><br>
-          <b>Hébergement :</b> Alpha Korner — Groupe Alpha Nex, fondé par Brice Jacotet. L'Application est hébergée sur <b>nos propres serveurs sécurisés</b>, situés à l'adresse de notre société (15 route de Hausbergen, 67300 Schiltigheim), et protégés par <b>Cloudflare Workers</b> afin de masquer et de protéger nos adresses IP et notre infrastructure.
+          <b>Hébergement :</b> Alpha Korner - Groupe Alpha Nex, fondé par Brice Jacotet. L'Application est hébergée sur <b>nos propres serveurs sécurisés</b>, situés à l'adresse de notre société (15 route de Hausbergen, 67300 Schiltigheim), et protégés par <b>Cloudflare Workers</b> afin de masquer et de protéger nos adresses IP et notre infrastructure.
         </div>
 
         <!-- ═══ 2. OBJET ═══ -->
@@ -6777,7 +6777,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
         <!-- ═══ 5. ABONNEMENT ═══ -->
         <h4>5. Abonnement, Tarification &amp; Paiement</h4>
 
-        <p><b>5.1 — Niveaux d'accès</b></p>
+        <p><b>5.1 - Niveaux d'accès</b></p>
         <p>Strass Go propose les niveaux d'accès suivants :</p>
         <ul>
           <li><b>Gratuit (Free)</b> : accès limité à certaines fonctionnalités de base, sans engagement.</li>
@@ -6785,24 +6785,24 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
         </ul>
         <p>Les tarifs sont affichés en euros toutes taxes comprises (TTC). L'éditeur peut modifier les tarifs avec un préavis d'au moins <b>30 jours</b> par notification dans l'Application. L'abonnement en cours au moment de la modification reste au tarif initial jusqu'à sa prochaine date de renouvellement ; l'utilisateur peut alors résilier sans frais.</p>
 
-        <p><b>5.2 — Facturation récurrente (MRR)</b></p>
-        <p>L'Abonnement Premium est un abonnement à <b>renouvellement automatique mensuel</b> (ci-après « MRR — Monthly Recurring Revenue »). En souscrivant, vous autorisez expressément le débit automatique et mensuel de <b>6,90 € TTC</b> sur votre moyen de paiement enregistré, à chaque date anniversaire de votre souscription, et ce jusqu'à résiliation de votre part.</p>
+        <p><b>5.2 - Facturation récurrente (MRR)</b></p>
+        <p>L'Abonnement Premium est un abonnement à <b>renouvellement automatique mensuel</b> (ci-après « MRR - Monthly Recurring Revenue »). En souscrivant, vous autorisez expressément le débit automatique et mensuel de <b>6,90 € TTC</b> sur votre moyen de paiement enregistré, à chaque date anniversaire de votre souscription, et ce jusqu'à résiliation de votre part.</p>
         <p>Le renouvellement intervient le même jour du mois que la souscription initiale. Si ce jour n'existe pas le mois concerné (ex : 31 dans un mois de 30 jours), le débit intervient le dernier jour du mois. Vous recevrez un rappel de renouvellement par email au moins <b>7 jours avant</b> chaque débit.</p>
 
-        <p><b>5.3 — Traitement des paiements</b></p>
+        <p><b>5.3 - Traitement des paiements</b></p>
         <p>Les paiements sont traités via des prestataires de paiement agréés conformes PCI-DSS (Stripe ou équivalent). <b>Strass Go ne stocke à aucun moment vos données de carte bancaire.</b> Seul le prestataire de paiement conserve les informations nécessaires au renouvellement automatique.</p>
         <p>En cas d'échec de paiement (carte expirée, fonds insuffisants, etc.), trois tentatives de débit espacées de 24 h seront effectuées ; sans régularisation, votre accès Premium sera suspendu après <b>72 heures</b>. Les sommes dues restent exigibles.</p>
 
-        <p><b>5.4 — Résiliation de l'abonnement</b></p>
-        <p>Vous pouvez résilier votre Abonnement Premium à tout moment, sans frais, depuis votre espace personnel, ou par email à contact@strassgo.fr avec l'objet « RÉSILIATION — [votre adresse email] ».</p>
+        <p><b>5.4 - Résiliation de l'abonnement</b></p>
+        <p>Vous pouvez résilier votre Abonnement Premium à tout moment, sans frais, depuis votre espace personnel, ou par email à contact@strassgo.fr avec l'objet « RÉSILIATION - [votre adresse email] ».</p>
         <p>La résiliation prend effet à la <b>fin de la période mensuelle en cours</b> déjà réglée. Aucun remboursement au prorata n'est effectué pour les jours restants, sauf erreur de facturation de notre part, ou si l'éditeur met fin à votre abonnement sans faute de votre part (article 9.4), ou supprime une fonctionnalité essentielle du Premium (article 3).</p>
         <p>À compter de la résiliation effective, votre compte repasse en mode Gratuit. Vos données sont conservées 12 mois après résiliation, puis supprimées ou anonymisées.</p>
 
-        <p><b>5.5 — Droit de rétractation</b></p>
-        <p>Conformément aux articles L221-18 et suivants du Code de la consommation, le consommateur dispose d'un droit de rétractation de <b>14 jours calendaires</b> à compter de la souscription, sans avoir à justifier de motifs. Pour l'exercer, écrivez à contact@strassgo.fr avec l'objet « RÉTRACTATION — [votre adresse email] ».</p>
+        <p><b>5.5 - Droit de rétractation</b></p>
+        <p>Conformément aux articles L221-18 et suivants du Code de la consommation, le consommateur dispose d'un droit de rétractation de <b>14 jours calendaires</b> à compter de la souscription, sans avoir à justifier de motifs. Pour l'exercer, écrivez à contact@strassgo.fr avec l'objet « RÉTRACTATION - [votre adresse email] ».</p>
         <p>Si vous demandez expressément l'exécution immédiate du service Premium avant la fin du délai, vous reconnaissez que, conformément à l'article L221-28 du Code de la consommation, vous ne pourrez plus vous rétracter une fois le service pleinement exécuté ; si vous vous rétractez avant, vous ne payez que la part du service déjà fournie au prorata.</p>
 
-        <p><b>5.6 — Remboursements et litiges de facturation</b></p>
+        <p><b>5.6 - Remboursements et litiges de facturation</b></p>
         <p>Toute demande de remboursement pour erreur de facturation (double débit, débit après résiliation confirmée, etc.) doit être adressée à contact@strassgo.fr dans un délai de <b>30 jours</b> suivant le débit contesté, avec une preuve (relevé bancaire). Les remboursements accordés sont effectués sous <b>14 jours</b> sur le moyen de paiement d'origine.</p>
         <p>Tout <b>chargeback abusif</b> (contestation bancaire d'un paiement légitime sans contact préalable avec l'éditeur) autorise l'éditeur à suspendre immédiatement l'accès, à réclamer les sommes dues, les frais bancaires engagés et à engager les procédures de recouvrement.</p>
 
@@ -6816,7 +6816,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
         </ul>
         <p>L'accès à ces données s'effectue dans le cadre des <b>conventions et licences</b> conclus avec leurs émetteurs.</p>
         <div class="cgu-warn">
-          <b>⚠️ Infrastructure interconnectée — CTS &amp; Eurométropole de Strasbourg</b><br>
+          <b>⚠️ Infrastructure interconnectée - CTS &amp; Eurométropole de Strasbourg</b><br>
           Les systèmes de Strass Go sont techniquement interconnectés avec ceux de la <b>CTS Strasbourg</b> et de <b>l'Eurométropole de Strasbourg</b>. Toute tentative d'intrusion, d'altération, de déni de service ou d'accès non autorisé à l'Application peut simultanément constituer une atteinte aux systèmes informatiques de ces institutions concernées et exposer son auteur à des poursuites de leur part, en plus des nôtres.
         </div>
         <p><b>Sécurité.</b> L'éditeur met en œuvre des mesures techniques et organisationnelles raisonnables (chiffrement des échanges HTTPS, contrôle d'accès, journalisation, protection réseau, sauvegardes, cloisonnement) pour protéger l'Application et les données. Cette obligation est une <b>obligation de moyens</b> : aucun système n'étant infaillible, l'éditeur ne peut garantir l'absence totale d'incident. En cas de violation de données personnelles, l'éditeur procède aux notifications prévues par les articles 33 et 34 du RGPD.</p>
@@ -6826,13 +6826,13 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
         <!-- ═══ 7. RESPONSABILITÉ PÉNALE ═══ -->
         <h4>7. Responsabilité Pénale &amp; Sanctions Judiciaires</h4>
         <div class="cgu-warn">
-          <b>🔴 AVERTISSEMENT LÉGAL — Loi Godfrain (articles 323-1 à 323-8 du Code pénal)</b><br><br>
+          <b>🔴 AVERTISSEMENT LÉGAL - Loi Godfrain (articles 323-1 à 323-8 du Code pénal)</b><br><br>
           Tout accès ou maintien frauduleux dans un système de traitement automatisé de données, toute tentative d'intrusion, d'entrave, d'altération, de suppression, de modification ou d'extraction frauduleuse de données constitue une infraction pénale au regard de la <b>loi n°88-19 du 5 janvier 1988 dite « loi Godfrain »</b>, passible notamment de :<br><br>
-          — <b>3 ans d'emprisonnement et 100 000 € d'amende</b> pour l'accès ou le maintien frauduleux (art. 323-1 al. 1) ;<br>
-          — <b>5 ans d'emprisonnement et 150 000 € d'amende</b> si en résulte la suppression ou la modification de données ou l'altération du fonctionnement du système (art. 323-1 al. 2) ;<br>
-          — <b>5 ans d'emprisonnement et 150 000 € d'amende</b> pour l'entrave au fonctionnement du système (art. 323-2) et pour l'introduction, l'extraction, la modification ou la suppression frauduleuse de données (art. 323-3) ;<br>
-          — <b>jusqu'à 7 ans d'emprisonnement et 300 000 € d'amende</b> lorsque l'infraction vise un système de traitement de données à caractère personnel mis en œuvre par l'État ;<br>
-          — <b>10 ans d'emprisonnement et 300 000 € d'amende</b> lorsque les faits sont commis en bande organisée (art. 323-4-1).<br><br>
+          - <b>3 ans d'emprisonnement et 100 000 € d'amende</b> pour l'accès ou le maintien frauduleux (art. 323-1 al. 1) ;<br>
+          - <b>5 ans d'emprisonnement et 150 000 € d'amende</b> si en résulte la suppression ou la modification de données ou l'altération du fonctionnement du système (art. 323-1 al. 2) ;<br>
+          - <b>5 ans d'emprisonnement et 150 000 € d'amende</b> pour l'entrave au fonctionnement du système (art. 323-2) et pour l'introduction, l'extraction, la modification ou la suppression frauduleuse de données (art. 323-3) ;<br>
+          - <b>jusqu'à 7 ans d'emprisonnement et 300 000 € d'amende</b> lorsque l'infraction vise un système de traitement de données à caractère personnel mis en œuvre par l'État ;<br>
+          - <b>10 ans d'emprisonnement et 300 000 € d'amende</b> lorsque les faits sont commis en bande organisée (art. 323-4-1).<br><br>
           Les personnes morales encourent une amende pouvant atteindre le quintuple (art. 131-38 C.P.). Des peines complémentaires (interdictions, confiscation, publicité de la décision) peuvent être prononcées.
         </div>
         <p>En cas de violation avérée ou tentée, <b>Groupe Alpha Nex Strasbourg (Alpha Korner)</b> se réserve le droit, sans mise en demeure préalable, de :</p>
@@ -6865,8 +6865,8 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
 
         <!-- ═══ 9. POUVOIR DE L'ÉDITEUR ═══ -->
         <h4>9. Droit de Suspendre, Bloquer, Restreindre &amp; Résilier</h4>
-        <p><b>9.1 — Principe.</b> Strass Go est une application privée, exploitée par l'éditeur sous sa seule responsabilité. L'éditeur dispose du droit de <b>refuser l'accès, restreindre, suspendre, bloquer ou supprimer</b> tout compte, tout appareil, toute adresse IP et tout contenu, <b>à tout moment</b>, en tout ou partie, temporairement ou définitivement.</p>
-        <p><b>9.2 — Motifs.</b> Ce droit s'exerce notamment, sans que cette liste soit limitative :</p>
+        <p><b>9.1 - Principe.</b> Strass Go est une application privée, exploitée par l'éditeur sous sa seule responsabilité. L'éditeur dispose du droit de <b>refuser l'accès, restreindre, suspendre, bloquer ou supprimer</b> tout compte, tout appareil, toute adresse IP et tout contenu, <b>à tout moment</b>, en tout ou partie, temporairement ou définitivement.</p>
+        <p><b>9.2 - Motifs.</b> Ce droit s'exerce notamment, sans que cette liste soit limitative :</p>
         <ul>
           <li>en cas de violation des présentes CGU (article 8) ;</li>
           <li>en cas d'activité frauduleuse, de tentative d'intrusion ou d'atteinte aux systèmes (article 7) ;</li>
@@ -6877,9 +6877,9 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
           <li>sur demande d'une autorité, d'un fournisseur de données ou en application de la loi ;</li>
           <li>et, plus généralement, <b>pour tout autre motif légitime</b> tenant à la sécurité, à la qualité du service, à l'ordre public, à la protection de la communauté, à des raisons techniques, économiques, contractuelles ou d'organisation, appréciées souverainement par l'éditeur.</li>
         </ul>
-        <p><b>9.3 — Procédure.</b> L'éditeur n'est pas tenu de motiver ni de notifier préalablement sa décision lorsque la sécurité, l'urgence ou la gravité des faits le justifie. Dans les autres cas, il peut, à sa convenance, informer l'utilisateur par email. Une suspension ou un blocage ne constitue <b>jamais</b> un manquement de l'éditeur et n'ouvre droit à aucune indemnité, dans les limites permises par la loi.</p>
-        <p><b>9.4 — Conséquences financières.</b> En cas de résiliation ou de blocage pour <b>faute de l'utilisateur</b>, aucun remboursement n'est dû et les sommes impayées restent exigibles. En cas de résiliation décidée par l'éditeur <b>sans faute</b> de l'utilisateur, l'abonnement Premium payé pour la période non écoulée est remboursé au prorata. En cas d'arrêt définitif du service, l'éditeur respecte un préavis minimum de <b>30 jours</b> et rembourse au prorata les abonnements en cours.</p>
-        <p><b>9.5 — Contournement.</b> Il est interdit de recréer un compte ou d'utiliser un autre appareil ou une autre identité pour contourner un blocage. Tout contournement constitue une violation grave des CGU.</p>
+        <p><b>9.3 - Procédure.</b> L'éditeur n'est pas tenu de motiver ni de notifier préalablement sa décision lorsque la sécurité, l'urgence ou la gravité des faits le justifie. Dans les autres cas, il peut, à sa convenance, informer l'utilisateur par email. Une suspension ou un blocage ne constitue <b>jamais</b> un manquement de l'éditeur et n'ouvre droit à aucune indemnité, dans les limites permises par la loi.</p>
+        <p><b>9.4 - Conséquences financières.</b> En cas de résiliation ou de blocage pour <b>faute de l'utilisateur</b>, aucun remboursement n'est dû et les sommes impayées restent exigibles. En cas de résiliation décidée par l'éditeur <b>sans faute</b> de l'utilisateur, l'abonnement Premium payé pour la période non écoulée est remboursé au prorata. En cas d'arrêt définitif du service, l'éditeur respecte un préavis minimum de <b>30 jours</b> et rembourse au prorata les abonnements en cours.</p>
+        <p><b>9.5 - Contournement.</b> Il est interdit de recréer un compte ou d'utiliser un autre appareil ou une autre identité pour contourner un blocage. Tout contournement constitue une violation grave des CGU.</p>
 
         <!-- ═══ 10. CONTENUS ═══ -->
         <h4>10. Contenus &amp; Signalements des Utilisateurs</h4>
@@ -6913,7 +6913,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
         </ul>
         <p><b>Finalités et bases légales :</b> exécution du contrat (fourniture du service, gestion du compte et des abonnements) ; intérêt légitime (sécurité, prévention de la fraude, défense de nos droits, amélioration du service) ; obligation légale (comptabilité, réquisitions) ; consentement (géolocalisation, notifications, communications commerciales).</p>
         <p>Conformément au <b>Règlement (UE) 2016/679 (RGPD)</b> et à la loi Informatique et Libertés, vous disposez des droits d'<b>accès</b>, de <b>rectification</b>, d'<b>effacement</b>, de <b>portabilité</b>, d'<b>opposition</b>, de <b>limitation</b> et de définir des directives post-mortem. Vous pouvez retirer votre consentement à tout moment.</p>
-        <p>Pour exercer ces droits : <a href="mailto:contact@strassgo.fr" style="color:var(--cyan)">contact@strassgo.fr</a> — réponse sous 30 jours. Une pièce justificative d'identité peut être demandée en cas de doute raisonnable. En cas de litige non résolu, vous pouvez saisir la <b>CNIL</b>.</p>
+        <p>Pour exercer ces droits : <a href="mailto:contact@strassgo.fr" style="color:var(--cyan)">contact@strassgo.fr</a> - réponse sous 30 jours. Une pièce justificative d'identité peut être demandée en cas de doute raisonnable. En cas de litige non résolu, vous pouvez saisir la <b>CNIL</b>.</p>
         <p>Les données sont hébergées sur l'<b>infrastructure sécurisée de l'éditeur</b>. Elles ne sont <b>jamais vendues</b>. Elles peuvent être communiquées uniquement à des prestataires techniques strictement nécessaires (paiement, protection réseau, envoi d'emails), liés par contrat et tenus à la confidentialité, avec des garanties appropriées en cas de transfert hors de l'Union européenne, ainsi qu'aux autorités sur réquisition légale. Durée de conservation : 2 ans après la dernière activité du compte, sauf obligation légale plus longue (10 ans pour les pièces comptables).</p>
 
         <!-- ═══ 13. MINEURS ═══ -->
@@ -6980,7 +6980,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
 
         <hr class="cgu-sep">
         <p style="font-size:11px;color:rgba(255,255,255,.35);text-align:center">
-          Version 3.0 — Strass Go v116 · Groupe Alpha Nex Strasbourg · Alpha Korner<br>
+          Version 3.0 - Strass Go v116 · Groupe Alpha Nex Strasbourg · Alpha Korner<br>
           Fondateur : Brice Jacotet · 15 route de Hausbergen, 67300 Schiltigheim<br>
           strassgo.fr · contact@strassgo.fr · 03.53.63.03.32<br>
           Dernière mise à jour : 10 novembre 2026
@@ -7104,12 +7104,12 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
       <section class="sgp" data-page="solution">
         <span class="sgp-kicker">La solution</span>
         <h2 class="sgp-t1">Tout Strasbourg en mouvement, en temps réel</h2>
-        <p class="sgp-lead">Strass Go est l'application qui géolocalise en direct les bus et trams du réseau CTS de Strasbourg et de l'Eurométropole. Prochains passages, position des véhicules à la seconde, alertes, météo et qualité de l'air — réunis dans une seule app, sur des données 100% officielles.</p>
+        <p class="sgp-lead">Strass Go est l'application qui géolocalise en direct les bus et trams du réseau CTS de Strasbourg et de l'Eurométropole. Prochains passages, position des véhicules à la seconde, alertes, météo et qualité de l'air - réunis dans une seule app, sur des données 100% officielles.</p>
         <div class="sg-card"><h2>📍 Carte live &amp; géolocalisation</h2><p>Visualisez chaque bus et tram en mouvement sur une carte interactive, calé sur la vraie route grâce au moteur de routage. Fini l'attente dans le doute : vous voyez votre véhicule arriver pour de vrai.</p></div>
         <div class="sg-card"><h2>⏱️ Prochains passages &amp; alertes</h2><p>Cherchez un arrêt, consultez les prochains passages en temps réel (retards inclus), ajoutez vos arrêts en favoris et recevez une alerte quand votre bus approche à moins de 2 minutes.</p></div>
         <div class="sg-card"><h2>🌤️ Météo &amp; qualité de l'air</h2><p>Conditions météo et indice de qualité de l'air à Strasbourg en un coup d'œil, pour partir au bon moment.</p></div>
         <div class="sg-card"><h2>📲 Installable &amp; hors-ligne</h2><p>Strass Go s'installe sur Android et iPhone comme une vraie application (PWA), s'ouvre en plein écran et reste rapide même hors-ligne.</p></div>
-        <p>Données officielles <b>CTS</b> &amp; <b>Eurométropole de Strasbourg</b> — SIRI temps réel, GTFS et open data <b>data.strasbourg.eu</b>.</p>
+        <p>Données officielles <b>CTS</b> &amp; <b>Eurométropole de Strasbourg</b> - SIRI temps réel, GTFS et open data <b>data.strasbourg.eu</b>.</p>
       </section>
 
       <!-- TARIFS -->
@@ -7125,7 +7125,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
           </div>
           <div class="sg-tier pop">
             <span class="sg-pop-tag">LE PLUS POPULAIRE</span>
-            <div class="sg-tname">Strass Go +</div><div class="sg-price"><s style="opacity:.5;font-size:.6em">15,90€</s> 6,90€ <small>/ mois</small></div><div class="sg-tdesc">🔥 Lancement -57% · 48 h — tout le direct, sans limite.</div>
+            <div class="sg-tname">Strass Go +</div><div class="sg-price"><s style="opacity:.5;font-size:.6em">15,90€</s> 6,90€ <small>/ mois</small></div><div class="sg-tdesc">🔥 Lancement -57% · 48 h - tout le direct, sans limite.</div>
             <ul><li>Tout le gratuit, sans pub</li><li>Favoris &amp; alertes illimités</li><li>Alerte multi-arrêts &amp; retards</li><li>« Suivre un proche »</li><li>Widget écran d'accueil</li><li>Horaires hors-ligne &amp; historique</li><li>Thèmes &amp; personnalisation</li></ul>
             <button class="sg-tbtn prim" type="button" data-sg-page="compte" data-sg-tab="signup">Passer à +</button>
           </div>
@@ -7143,7 +7143,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
         <span class="sgp-kicker">L'équipe</span>
         <h2 class="sgp-t1">Une app née à Strasbourg</h2>
         <div class="sg-card">
-          <div class="sg-person"><div class="sg-ava">BJ</div><div><div class="sg-pn">Brice Jacotet</div><div class="sg-pr">Fondateur &amp; Ingénieur web — Alpha OS</div></div></div>
+          <div class="sg-person"><div class="sg-ava">BJ</div><div><div class="sg-pn">Brice Jacotet</div><div class="sg-pr">Fondateur &amp; Ingénieur web - Alpha OS</div></div></div>
           <div class="sg-chips"><span class="sg-chip">Strasbourg</span><span class="sg-chip">Ingénierie web</span><span class="sg-chip">PWA &amp; temps réel</span><span class="sg-chip">Synergologie</span></div>
           <p style="margin-top:14px">Développeur et ingénieur web indépendant basé à Strasbourg, Brice conçoit des applications et plateformes SaaS modernes sous la marque <b>Groupe Alpha Nex Strasbourg / Alpha OS</b>. Sa spécialité : des produits web rapides, soignés et pensés pour l'usage réel des habitants et des commerces locaux.</p>
           <p>Strass Go est né d'un constat simple : à Strasbourg, on attendait son bus sans jamais savoir où il était vraiment. Brice a relié les données officielles <b>CTS</b> et de l'<b>Eurométropole</b> pour créer la première app qui géolocalise tout le réseau en direct.</p>
@@ -7164,7 +7164,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
           <div class="sg-crow" style="cursor:default"><span class="sg-ci">📍</span><span class="sg-cl"><span>Adresse</span><b>15 route de Hausbergen, 67300 Schiltigheim</b></span></div>
         </div>
         <div style="display:block;margin-top:14px"><button class="sg-bigbtn" type="button" onclick="location.href='mailto:contact@strassgo.fr?subject=Contact%20Strass%20Go'">✉️&nbsp;&nbsp;Écrire à l'équipe</button></div>
-        <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:16px">Porté par <b style="color:#fff;font-weight:700">Brice Jacotet</b> · Alpha OS — Groupe Alpha Nex Strasbourg</p>
+        <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:16px">Porté par <b style="color:#fff;font-weight:700">Brice Jacotet</b> · Alpha OS - Groupe Alpha Nex Strasbourg</p>
       </section>
 
       <!-- NOUS REJOINDRE -->
@@ -7425,7 +7425,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
             </button>
             <div class="faq-a"><div class="faq-a-inner">
               Touche un <b>arrêt sur la carte</b> ou utilise la <b>Recherche</b> (loupe) pour chercher un arrêt par nom. La fiche qui s'ouvre affiche les prochains passages en <b>temps réel</b>, avec le nom de la ligne et le nombre de minutes avant l'arrivée.
-              <div class="faq-tip">💡 Les données viennent directement de l'API SIRI de la CTS — les horaires sont mis à jour toutes les 30 secondes.</div>
+              <div class="faq-tip">💡 Les données viennent directement de l'API SIRI de la CTS - les horaires sont mis à jour toutes les 30 secondes.</div>
             </div></div>
           </div>
           <div class="faq-item">
@@ -7446,13 +7446,13 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
               <span class="faq-q-arr">▾</span>
             </button>
             <div class="faq-a"><div class="faq-a-inner">
-              <b>Oui</b> — la position de chaque véhicule est mise à jour toutes les <b>15 à 30 secondes</b> grâce à la géolocalisation GPS embarquée de la CTS. Les véhicules se déplacent progressivement entre deux rafraîchissements pour un rendu fluide.
+              <b>Oui</b> - la position de chaque véhicule est mise à jour toutes les <b>15 à 30 secondes</b> grâce à la géolocalisation GPS embarquée de la CTS. Les véhicules se déplacent progressivement entre deux rafraîchissements pour un rendu fluide.
             </div></div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button" onclick="faqToggle(this)">
               <span class="faq-q-ic">⚠️</span>
-              <span class="faq-q-text">Les données CTS ne s'affichent plus — que faire ?</span>
+              <span class="faq-q-text">Les données CTS ne s'affichent plus - que faire ?</span>
               <span class="faq-q-arr">▾</span>
             </button>
             <div class="faq-a"><div class="faq-a-inner">
@@ -7529,7 +7529,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
           <div class="faq-item">
             <button class="faq-q" type="button" onclick="faqToggle(this)">
               <span class="faq-q-ic">🔴</span>
-              <span class="faq-q-text">Une caméra affiche "flux indisponible" — c'est normal ?</span>
+              <span class="faq-q-text">Une caméra affiche "flux indisponible" - c'est normal ?</span>
               <span class="faq-q-arr">▾</span>
             </button>
             <div class="faq-a"><div class="faq-a-inner">
@@ -7543,7 +7543,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
               <span class="faq-q-arr">▾</span>
             </button>
             <div class="faq-a"><div class="faq-a-inner">
-              Dans la section <b>Caméras</b> de la page d'accueil, utilise le <b>filtre par secteur</b> ou la barre de <b>recherche</b> pour chercher un nom de rue ou de quartier. Sur la <b>carte</b>, les caméras sont affichées comme des pictos 📷 — touche-en un pour voir le flux directement.
+              Dans la section <b>Caméras</b> de la page d'accueil, utilise le <b>filtre par secteur</b> ou la barre de <b>recherche</b> pour chercher un nom de rue ou de quartier. Sur la <b>carte</b>, les caméras sont affichées comme des pictos 📷 - touche-en un pour voir le flux directement.
             </div></div>
           </div>
         </div>
@@ -7609,7 +7609,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
               <span class="faq-q-arr">▾</span>
             </button>
             <div class="faq-a"><div class="faq-a-inner">
-              Les engins <b>free-floating</b> (Lime, Dott, etc.) sont affichés sur la carte si leurs données sont disponibles via open data. L'affichage dépend des APIs ouvertes fournies par les opérateurs — certains secteurs peuvent être manquants.
+              Les engins <b>free-floating</b> (Lime, Dott, etc.) sont affichés sur la carte si leurs données sont disponibles via open data. L'affichage dépend des APIs ouvertes fournies par les opérateurs - certains secteurs peuvent être manquants.
             </div></div>
           </div>
         </div>
@@ -7686,7 +7686,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
               <span class="faq-q-arr">▾</span>
             </button>
             <div class="faq-a"><div class="faq-a-inner">
-              Tu peux résilier à tout moment depuis <b>Réglages → Mon compte</b> ou en écrivant à <b>contact@strassgo.fr</b>. La résiliation prend effet à la fin de la période en cours — aucun remboursement au prorata.
+              Tu peux résilier à tout moment depuis <b>Réglages → Mon compte</b> ou en écrivant à <b>contact@strassgo.fr</b>. La résiliation prend effet à la fin de la période en cours - aucun remboursement au prorata.
             </div></div>
           </div>
         </div>
@@ -7715,7 +7715,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
           <div class="faq-item">
             <button class="faq-q" type="button" onclick="faqToggle(this)">
               <span class="faq-q-ic">🔑</span>
-              <span class="faq-q-text">J'ai oublié mon mot de passe — que faire ?</span>
+              <span class="faq-q-text">J'ai oublié mon mot de passe - que faire ?</span>
               <span class="faq-q-arr">▾</span>
             </button>
             <div class="faq-a"><div class="faq-a-inner">
@@ -7762,7 +7762,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
               <span class="faq-q-arr">▾</span>
             </button>
             <div class="faq-a"><div class="faq-a-inner">
-              Strass Go est une <b>PWA (Progressive Web App)</b> — pas de téléchargement App Store / Play Store nécessaire !<br><br>
+              Strass Go est une <b>PWA (Progressive Web App)</b> - pas de téléchargement App Store / Play Store nécessaire !<br><br>
               <b>Android (Chrome) :</b> menu ⋮ → "Installer l'application"<br>
               <b>iPhone (Safari) :</b> bouton Partager ⤴ → "Sur l'écran d'accueil"<br><br>
               L'icône Strass Go apparaît sur ton écran d'accueil, l'app s'ouvre en plein écran et démarre plus vite.
@@ -7785,7 +7785,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
               <span class="faq-q-arr">▾</span>
             </button>
             <div class="faq-a"><div class="faq-a-inner">
-              L'app est optimisée pour la <b>faible consommation</b>. La géolocalisation n'est activée qu'en premier plan par défaut. Pour le suivi de trajet en arrière-plan (Premium), active-le consciemment — il peut impacter davantage la batterie.
+              L'app est optimisée pour la <b>faible consommation</b>. La géolocalisation n'est activée qu'en premier plan par défaut. Pour le suivi de trajet en arrière-plan (Premium), active-le consciemment - il peut impacter davantage la batterie.
             </div></div>
           </div>
           <div class="faq-item">
@@ -7795,7 +7795,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
               <span class="faq-q-arr">▾</span>
             </button>
             <div class="faq-a"><div class="faq-a-inner">
-              Va dans <b>Réglages → Réglages avancés → À propos &amp; données</b>. Tu peux y effacer le cache, forcer la mise à jour et voir la version actuelle. Les mises à jour sont automatiques via le <b>Service Worker</b> — une notification apparaît quand une nouvelle version est disponible.
+              Va dans <b>Réglages → Réglages avancés → À propos &amp; données</b>. Tu peux y effacer le cache, forcer la mise à jour et voir la version actuelle. Les mises à jour sont automatiques via le <b>Service Worker</b> - une notification apparaît quand une nouvelle version est disponible.
             </div></div>
           </div>
         </div>
@@ -7933,7 +7933,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
       <!-- Barre token API CTS (si pas configuré) -->
       <div id="cts-token-bar" class="cts-token-bar" style="display:none">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
-        <span>API CTS — <a href="https://www.cts-strasbourg.eu/fr/open-data/" target="_blank" rel="noopener">Obtenir un token gratuit</a> puis renseigner ci-dessous</span>
+        <span>API CTS - <a href="https://www.cts-strasbourg.eu/fr/open-data/" target="_blank" rel="noopener">Obtenir un token gratuit</a> puis renseigner ci-dessous</span>
       </div>
       <div id="cts-token-form" class="cts-token-form" style="display:none">
         <input id="cts-token-inp" class="cts-token-inp" type="password" placeholder="Coller le token CTS ici…" autocomplete="off">
@@ -7984,7 +7984,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
       <div class="hx-info-block" id="hx-parking-block">
         <div class="hx-info-block-title">
           <span class="hx-ib-ico">🅿️</span>
-          <span class="hx-ib-label">Parkings — Places libres</span>
+          <span class="hx-ib-label">Parkings - Places libres</span>
           <span class="hx-ib-badge" id="hx-park-badge">—</span>
         </div>
         <div id="hx-parking-body">
@@ -7997,7 +7997,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
       <div class="hx-info-block" id="hx-velhop-block">
         <div class="hx-info-block-title">
           <span class="hx-ib-ico">🚲</span>
-          <span class="hx-ib-label">Velhop — Vélos disponibles</span>
+          <span class="hx-ib-label">Velhop - Vélos disponibles</span>
           <span class="hx-ib-badge" id="hx-velo-badge">—</span>
         </div>
         <div id="hx-velhop-body">
@@ -8112,7 +8112,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
   <div class="sxm" id="sxm-info" aria-hidden="true"></div>
   <div class="acc-wrap">
 
-    <!-- ══ RÉGLAGES — panneau « Oxygen » (design importé à l'identique, vrais réglages, 100% client) ══ -->
+    <!-- ══ RÉGLAGES - panneau « Oxygen » (design importé à l'identique, vrais réglages, 100% client) ══ -->
     <div class="oxy-ws" id="oxyset" aria-label="Réglages Strass Go" role="group"></div>
         <!-- Bouton FAQ depuis les Réglages -->
     <button class="faq-settings-btn" type="button" onclick="openFaqPage()">
@@ -8206,7 +8206,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
     <div class="pm-close" id="pm-close">×</div>
     <div class="pm-ico">📲</div>
     <h3>Installer Strass Go</h3>
-    <p class="pm-lead">Ajoutez l'app à votre écran d'accueil : elle s'ouvre en plein écran, démarre plus vite et marche même hors-ligne — comme une vraie appli.</p>
+    <p class="pm-lead">Ajoutez l'app à votre écran d'accueil : elle s'ouvre en plein écran, démarre plus vite et marche même hors-ligne - comme une vraie appli.</p>
     <div class="pm-steps" id="pm-steps"></div>
     <div class="pm-foot">Une fois ajoutée, ouvre <b>Strass Go</b> depuis ton écran d'accueil 🚀</div>
   </div>
@@ -8273,7 +8273,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
       </svg>
     </div>
     <h3 class="fn-title">Activez les notifications</h3>
-    <p class="fn-lead" id="fn-lead">Pour être prévenu·e quand votre bus arrive, activez les notifications. Une demande va s'afficher <b>en haut de votre navigateur</b> — touchez <b>« Autoriser »</b>.</p>
+    <p class="fn-lead" id="fn-lead">Pour être prévenu·e quand votre bus arrive, activez les notifications. Une demande va s'afficher <b>en haut de votre navigateur</b> - touchez <b>« Autoriser »</b>.</p>
     <button class="fn-btn" id="fn-activate">🔔 Activer les notifications</button>
     <p class="fn-hint">Vous serez alerté·e dès qu'un passage est à <b>moins de 2 min</b> de votre arrêt favori. Activez la 🔔 sur un favori pour lancer l'alerte.</p>
   </div>
@@ -8299,7 +8299,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
     </div>
 
     <div class="admlg-term">
-      <div class="admlg-term-bar"><span></span><span></span><span></span><i>console — secure shell</i></div>
+      <div class="admlg-term-bar"><span></span><span></span><span></span><i>console - secure shell</i></div>
       <div class="admlg-term-body" id="admlg-term-body"></div>
     </div>
 
@@ -8367,7 +8367,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
     </div>
     <div class="adm-count" id="adm-count"></div>
     <div class="adm-list" id="adm-list"></div>
-    <div class="adm-note">Liste en temps réel depuis Supabase — les nouveaux comptes s'affichent automatiquement (surlignés). @ Brice Jacotet · Alpha OS · Groupe Alpha Nex</div>
+    <div class="adm-note">Liste en temps réel depuis Supabase - les nouveaux comptes s'affichent automatiquement (surlignés). @ Brice Jacotet · Alpha OS · Groupe Alpha Nex</div>
   </div>
 </div>
 
@@ -8421,7 +8421,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
   <div class="sgcust-scroll" id="sgcust-scroll"></div>
 </div>
 
-<!-- ═══════════ CONSOLE ADMIN v96 — tableau de bord d'accueil (ouvert après le code, AVANT « Adhérents ») ═══════════ -->
+<!-- ═══════════ CONSOLE ADMIN v96 - tableau de bord d'accueil (ouvert après le code, AVANT « Adhérents ») ═══════════ -->
 <div class="sgh" id="sgh" role="dialog" aria-modal="true" aria-label="Console admin Strass Go" aria-hidden="true">
   <div class="sgh-head">
     <button class="sgh-x" id="sgh-x" type="button" aria-label="Quitter la console admin">✕</button>
@@ -8504,7 +8504,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
 <div class="toast" id="toast"></div>
 
 <script id="sg-haptics">
-/* v89 — VIBRATION LÉGÈRE À CHAQUE TOUCHER (toute l'app : accueil, carte, onglets, admin, fenêtres…)
+/* v89 - VIBRATION LÉGÈRE À CHAQUE TOUCHER (toute l'app : accueil, carte, onglets, admin, fenêtres…)
    Détecte un vrai « tap » (court, sans glissement) sur un élément cliquable et déclenche navigator.vibrate().
    Enregistré en premier (capture, passif) : ne gêne et ne modifie aucun autre écouteur de l'app.
    Android/Chrome : oui. iPhone/Safari : vibration web non supportée par le navigateur (rien ne casse). */
@@ -8568,7 +8568,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
 <script src="assets/app/script2913413.6848688980.js"></script>
 
 <!-- ═══════════ MODULE ISOLÉ : PORTAIL D'AUTORISATIONS ═══════════
-     @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg — additif, n'altère aucune logique existante.
+     @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg - additif, n'altère aucune logique existante.
      Flux SÉQUENTIEL & BLOQUANT à chaque connexion :
        1) Géolocalisation → on attend la réponse (oui OU non)
        2) Notifications  → on attend la réponse (oui OU non)
@@ -8579,7 +8579,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
 <script src="assets/app/script3073525.9bf682288d.js"></script>
 
 <!-- ═══════════ MODULE ISOLÉ : fenêtre d'accueil "Salut !" ═══════════
-     @ By Brice Jct · Alpha OS — additif, n'altère aucune logique existante -->
+     @ By Brice Jct · Alpha OS - additif, n'altère aucune logique existante -->
 <script>
 (function(){
   "use strict";
@@ -8628,7 +8628,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
 </script>
 
 <!-- ═══════════ MODULE ISOLÉ : onboarding NOTIFICATIONS ═══════════
-     @ By Brice Jct · Alpha OS — additif. Réutilise ensureNotifPerm()/checkFavAlerts()
+     @ By Brice Jct · Alpha OS - additif. Réutilise ensureNotifPerm()/checkFavAlerts()
      existants (globaux), ne modifie aucune fonction de l'app. -->
 <script>
 (function(){
@@ -8671,7 +8671,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
       lead.innerHTML="Votre navigateur ne gère pas les notifications ici. <b>Installez l'app</b> (Android / iPhone) puis rouvrez-la pour les recevoir.";
       btn.style.display="none";
     } else {
-      lead.innerHTML="Pour être prévenu·e quand votre bus arrive, activez les notifications. Une demande va s'afficher <b>en haut de votre navigateur</b> — touchez <b>« Autoriser »</b>.";
+      lead.innerHTML="Pour être prévenu·e quand votre bus arrive, activez les notifications. Une demande va s'afficher <b>en haut de votre navigateur</b> - touchez <b>« Autoriser »</b>.";
       btn.textContent="🔔 Activer les notifications"; btn.classList.remove("ok"); btn.style.display="";
     }
   }
@@ -8682,14 +8682,14 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
       setVariant();
       if(ok){
         try{ if(typeof checkFavAlerts==="function") checkFavAlerts(); }catch(_){}
-        try{ if(typeof toast==="function") toast("🔔 Notifications activées — vous serez prévenu·e à l'approche du bus"); }catch(_){}
+        try{ if(typeof toast==="function") toast("🔔 Notifications activées - vous serez prévenu·e à l'approche du bus"); }catch(_){}
       }
     });
   }
   function open(){
     setVariant(); bg.classList.add("show");
     // NB : la demande native est lancée dans le GESTE (tap onglet Favoris ou bouton),
-    // jamais via setTimeout — sinon les navigateurs (iOS Safari, Chrome récent) la bloquent.
+    // jamais via setTimeout - sinon les navigateurs (iOS Safari, Chrome récent) la bloquent.
   }
   function close(){ bg.classList.remove("show"); clearTimeout(autoTimer); }
 
@@ -8706,7 +8706,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
   var favTab=document.querySelector('.nbtab[data-view="favs"]');
   if(favTab) favTab.addEventListener("click",function(){ setVariant(); });   // v101 : plus de fenêtre ni de demande automatique
 
-  /* v101 — le contenu de la fenêtre passe DANS le fond de l'onglet Favoris,
+  /* v101 - le contenu de la fenêtre passe DANS le fond de l'onglet Favoris,
      affiché uniquement quand il n'y a aucun favori (retiré automatiquement dès qu'un favori existe) */
   (function(){
     var card=bg.querySelector(".favnotif-card"), fw=document.getElementById("fav-wrap"); if(!card||!fw) return;
@@ -8722,9 +8722,9 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
 </script>
 <!-- ═══════════ MODULE ISOLÉ : FOND GRAINIENT (React Bits → WebGL2 vanilla) ═══════════
      Shader + paramètres strictement identiques à @react-bits/Grainient-JS-CSS.
-     Port WebGL2 natif (zéro dépendance, zéro CDN) — l'animation est portée par le shader,
+     Port WebGL2 natif (zéro dépendance, zéro CDN) - l'animation est portée par le shader,
      donc le rendu est identique à l'original ogl/React.
-     @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg — additif, n'altère aucune logique existante -->
+     @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg - additif, n'altère aucune logique existante -->
 <script>
 (function(){
   "use strict";
@@ -8738,7 +8738,7 @@ if(toast && !reduce){ setInterval(nextMsg,9000); setTimeout(nextMsg,6000); }
     return [parseInt(r[1],16)/255, parseInt(r[2],16)/255, parseInt(r[3],16)/255];
   }
 
-  /* ───── PARAMÈTRES EXACTS — NE PAS MODIFIER ───── */
+  /* ───── PARAMÈTRES EXACTS - NE PAS MODIFIER ───── */
   var P={
     timeSpeed:0.55, colorBalance:0.02, warpStrength:2.25, warpFrequency:10.7,
     warpSpeed:4.5, warpAmplitude:62, blendAngle:126, blendSoftness:0.02,
@@ -8912,13 +8912,13 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
 </script>
 <script src="assets/app/script3100859.144ce4119a.js"></script>
 <!-- ═══════════ MODULE ISOLÉ : TÉLÉMÉTRIE APPAREIL + POSITION + FICHE CLIENT ═══════════
-     @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg — additif, n'altère aucune logique existante.
+     @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg - additif, n'altère aucune logique existante.
      • Carte de consentement (style site) → collecte appareil + géoloc native (DANS le geste), relance si « Plus tard ».
      • Push Supabase (profiles.device / .geo) sur le compte CONNECTÉ + historique des derniers appareils (conservé).
-     • Fiche client plein écran (admin) : Identité / Appareil / Géoloc / Favoris / Historique — maj en direct. -->
+     • Fiche client plein écran (admin) : Identité / Appareil / Géoloc / Favoris / Historique - maj en direct. -->
 <script src="assets/app/script3120952.aa567c6435.js"></script>
 <!-- ═══════════ MODULE ISOLÉ : ONBOARDING PRO (intro notif → permissions → auth) ═══════════
-     @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg — additif, n'altère aucune logique existante.
+     @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg - additif, n'altère aucune logique existante.
      Déclenché par les boutons "Se connecter / Créer mon compte" (data-sg-page="compte").
      Flux : Étape 1 (pourquoi les notifications) → Étape 2 (activer position + notifications,
      ouvre les demandes natives du navigateur) → page d'authentification existante (#sg-page · compte).
@@ -9028,7 +9028,7 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
 <!-- ═══════════════════════════════════════════════════════════════════════════
      MODULE ISOLÉ : SÉLECTEUR DE SOURCES + COUCHES DE DONNÉES LIVE (carte)
      @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
-     Additif — n'altère AUCUNE logique existante. Se greffe sur St.map (Leaflet).
+     Additif - n'altère AUCUNE logique existante. Se greffe sur St.map (Leaflet).
        • Bouton « Sources » dépliable (verre dépoli) pour choisir ce qu'on affiche
        • Réseau CTS (trams/bus/arrêts) + P+R + 8 jeux open-data data.strasbourg.eu
        • Clic sur un élément → fenêtre détail complète (toutes les infos)
@@ -9066,7 +9066,7 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
      MODULE ISOLÉ : PARCOURS D'AUTHENTIFICATION 2 ÉCRANS (accueil immersif + formulaire)
      + CONSOLE DE TEST SUPABASE (espace admin)
      @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
-     — Ne réécrit pas le moteur existant : il le PILOTE (remplit #sg-in-*, clique #sg-auth-btn / #sg-google)
+     - Ne réécrit pas le moteur existant : il le PILOTE (remplit #sg-in-*, clique #sg-auth-btn / #sg-google)
        et MIROITE ses messages. Design original aux couleurs Strass Go (bleu), animé, PWA-friendly.
      ═══════════════════════════════════════════════════════════════════════════ -->
 
@@ -9077,7 +9077,7 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
 <script src="assets/app/script3712109.56723fa47a.js"></script>
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     ÉCRAN D'IDENTIFICATION OFFICIEL — carte « shadcn/blocks.so » (v68)
+     ÉCRAN D'IDENTIFICATION OFFICIEL - carte « shadcn/blocks.so » (v68)
      Composant porté à l'identique (email + mot de passe + œil + Google + pied),
      adapté au projet (marque rouge, thème sombre auto). Sert À LA FOIS de page
      « Se connecter » ET « Créer un compte » (carte unifiée).
@@ -9190,7 +9190,7 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
             <label class="sa-lbl">Confirmer le mot de passe</label>
             <input class="sa-inp" id="sa-pass2" type="password" placeholder="••••••••" autocomplete="new-password">
           </div>
-          <label class="sa-cgu-row" id="sa-cgu-row" for="sa-cgu-check"><input type="checkbox" class="sgx-cgu-cb" id="sa-cgu-check" aria-required="true"><span class="sa-cgu-txt">J'ai lu et j'accepte les <span class="sgx-cgu-lnk" role="link" tabindex="0">conditions générales d'utilisation &amp; politique de confidentialité</span> — obligatoire.</span></label>
+          <label class="sa-cgu-row" id="sa-cgu-row" for="sa-cgu-check"><input type="checkbox" class="sgx-cgu-cb" id="sa-cgu-check" aria-required="true"><span class="sa-cgu-txt">J'ai lu et j'accepte les <span class="sgx-cgu-lnk" role="link" tabindex="0">conditions générales d'utilisation &amp; politique de confidentialité</span> - obligatoire.</span></label>
         
         </div>
 
@@ -9226,7 +9226,7 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
 <script src="assets/app/script3802919.1f9cd2dea2.js"></script>
 
 <script>
-/* ════════ SIGNALEMENTS COMMUNAUTAIRES (Waze-like) — partagés à tous via Supabase ════════
+/* ════════ SIGNALEMENTS COMMUNAUTAIRES (Waze-like) - partagés à tous via Supabase ════════
    Mode voiture : signaler police / accident / danger / bouchon / radar à la position GPS
    précise ; partagé à TOUS les utilisateurs (table publique sg_reports). Les signalements
    récents s'affichent sur la carte pour tout le monde. @ By Brice Jct · Alpha OS */
@@ -9275,7 +9275,7 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
       addMarker({type:type,lat:lat,lon:lon,created_at:new Date().toISOString(),_mine:true});   // affichage immédiat
       fetch(SBU+"/rest/v1/sg_reports",{method:"POST",headers:{"apikey":SBK,"Authorization":"Bearer "+SBK,"Content-Type":"application/json","Prefer":"return=minimal"},
         body:JSON.stringify({type:type,lat:lat,lon:lon,accuracy:acc||null,email:emailOf()})})
-        .then(function(){ toastSafe(TYPES[type].e+" "+TYPES[type].l+" signalé — merci !"); })
+        .then(function(){ toastSafe(TYPES[type].e+" "+TYPES[type].l+" signalé - merci !"); })
         .catch(function(){ toastSafe("Signalement enregistré localement (hors-ligne)"); });
     };
     /* position fraîche haute précision */
@@ -9395,7 +9395,7 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
 <script src="assets/app/script3835949.7e39bd5276.js"></script>
 
 <script id="sg-shield-v87">
-/* ════════ v87 — FICHES : BOUCLIER ANTI « CLIC FANTÔME » + FILET DE SÉCURITÉ MARQUEURS ════════
+/* ════════ v87 - FICHES : BOUCLIER ANTI « CLIC FANTÔME » + FILET DE SÉCURITÉ MARQUEURS ════════
    Problème corrigé : sur mobile, le même toucher qui ouvre une fiche (bus, tram, P+R, vélo, parking, caméra, piscine,
    trafic…) renvoie un 2ᵉ « clic » sur le fond de la fenêtre qui vient de s'ouvrir → elle se refermait aussitôt
    (« il ne se passe rien »). Ici : (1) les fonds de fenêtres ignorent tout clic dans les 650 ms qui suivent
@@ -9441,7 +9441,7 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
     window.addEventListener(ev,shield,true);
   });
 
-  /* (3) v88 — ROUTEUR DE TAPS UNIVERSEL : ne dépend plus du « click » Leaflet / navigateur.
+  /* (3) v88 - ROUTEUR DE TAPS UNIVERSEL : ne dépend plus du « click » Leaflet / navigateur.
      pointerdown/touchstart → on retient le marqueur sous le doigt ; pointerup/touchend (court, sans glissement)
      → on ouvre la fiche tout de suite. Anti-doublon avec le click natif / Leaflet (400 ms). */
   var st=null;
@@ -9477,7 +9477,7 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
     window.addEventListener("pointerup",up,{capture:true,passive:true});
     window.addEventListener("pointercancel",function(){ st=null; },{capture:true,passive:true});
   }
-  /* repli navigateurs sans pointer events (ou qui n'en envoient pas) — le routeur s'auto-dédoublonne */
+  /* repli navigateurs sans pointer events (ou qui n'en envoient pas) - le routeur s'auto-dédoublonne */
   window.addEventListener("touchstart",down,{capture:true,passive:true});
   window.addEventListener("touchend",up,{capture:true,passive:true});
 
@@ -9552,7 +9552,7 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
       <div class="hx2-out"><div class="n" id="hx2c-th">—<small> km</small></div><div class="k">Théorique</div></div>
       <div class="hx2-out real"><div class="n" id="hx2c-re">—<small> km</small></div><div class="k">Réaliste (−15 %)</div></div>
     </div>
-    <div class="hx2-note">⚡️ Énergie batterie : <b id="hx2c-wh">— Wh</b> (tension × capacité). L'autonomie réelle baisse avec le <b>froid</b>, le <b>poids</b>, le <b>vent</b> et les <b>côtes</b> — garde ~20 % de marge.</div>
+    <div class="hx2-note">⚡️ Énergie batterie : <b id="hx2c-wh">— Wh</b> (tension × capacité). L'autonomie réelle baisse avec le <b>froid</b>, le <b>poids</b>, le <b>vent</b> et les <b>côtes</b> - garde ~20 % de marge.</div>
     <button class="hmm-open" style="width:100%;margin-top:14px;border:1px solid rgba(138,125,255,.3);border-radius:14px;background:rgba(138,125,255,.1);color:#b7aaff;font-weight:700;padding:13px;cursor:pointer" id="hx2c-help">❓ Où trouver ma tension et ma capacité ?</button>
   </div>
 </div>
@@ -9568,9 +9568,9 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
       <div><h3>Tension (V) &amp; capacité (Ah)</h3><p>Où lire les infos de ta trottinette</p></div>
     </div>
     <div class="hx2-help">
-      <div class="hx2-help-row"><span class="n">1</span><div><b>Sous le plateau (deck)</b> — une étiquette batterie indique souvent « 36V 10.4Ah » ou « 10400mAh ».</div></div>
-      <div class="hx2-help-row"><span class="n">2</span><div><b>Sur le chargeur</b> — la sortie « Output 42V » correspond à une batterie <b>36V</b> (42 V = pleine charge). 54,6 V → 48 V · 29,4 V → 24 V.</div></div>
-      <div class="hx2-help-row"><span class="n">3</span><div><b>Manuel / fiche produit</b> — cherche « batterie », « battery », « Wh ». Si tu as les <b>Wh</b>, saute le calcul : Wh ÷ conso = km.</div></div>
+      <div class="hx2-help-row"><span class="n">1</span><div><b>Sous le plateau (deck)</b> - une étiquette batterie indique souvent « 36V 10.4Ah » ou « 10400mAh ».</div></div>
+      <div class="hx2-help-row"><span class="n">2</span><div><b>Sur le chargeur</b> - la sortie « Output 42V » correspond à une batterie <b>36V</b> (42 V = pleine charge). 54,6 V → 48 V · 29,4 V → 24 V.</div></div>
+      <div class="hx2-help-row"><span class="n">3</span><div><b>Manuel / fiche produit</b> - cherche « batterie », « battery », « Wh ». Si tu as les <b>Wh</b>, saute le calcul : Wh ÷ conso = km.</div></div>
       <div class="hx2-help-row"><span class="n">4</span><div><b>mAh → Ah</b> : divise par 1000 (10400 mAh = <b>10,4 Ah</b>).</div></div>
     </div>
     <div class="hx2-help-ex">Exemple Xiaomi M365 : <b>36 V</b> · <b>7,8 Ah</b> → 281 Wh → ~14 km réalistes.<br>Trottinette longue distance : <b>48 V</b> · <b>20 Ah</b> → 960 Wh → ~48 km réalistes.</div>
@@ -9605,7 +9605,7 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
 
 
 <script id="sg-tramfit">
-/* v103 — tram pleine largeur, centré-bas, réduit seulement si collision réelle avec les logos */
+/* v103 - tram pleine largeur, centré-bas, réduit seulement si collision réelle avec les logos */
 (function(){
   function q(s){ return document.querySelector(s); }
   function fit(){
@@ -9717,7 +9717,7 @@ void main(){ vec4 o=vec4(0.0); mainImage(o,gl_FragCoord.xy); fragColor=o; }
 </div>
 <script src="assets/app/script4067918.9b36024264.js"></script>
 
-<!-- ════ CTS LIVE — JavaScript v2 ════ -->
+<!-- ════ CTS LIVE - JavaScript v2 ════ -->
 <script src="assets/app/script4848005.3310d87951.js"></script>
 
 <!-- ════ INFOS CONTEXTUELLES HOME : Météo · Parkings · Velhop ════ -->
@@ -9797,7 +9797,7 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 <script id="sgu-cobe" src="assets/app/sgu-cobe.7d061c3984.js"></script>
 <script id="sgu-fx-js" src="assets/app/sgu-fx-js.ea95693e78.js"></script>
 <script id="sgu-gps-js">
-/* ════════ v7 · GPS Strass Go — habillage unique + retour à l'accueil ════════
+/* ════════ v7 · GPS Strass Go - habillage unique + retour à l'accueil ════════
    Enveloppe les modules GPS existants (SGNAV / SGNAVMODE) sans toucher à leur logique :
    même routage OSRM, même voix, même recalcul. Aucune donnée inventée, aucun appel réseau ajouté.
    @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg */
@@ -10034,6 +10034,7 @@ var sc=document.querySelector("#landing .land-scroll")||window;
 /* titre : ajusté à la largeur disponible (plus large, sans jamais déborder) */
 (function(){var h=nl.querySelector(".nl-h1"); if(!h) return; var raf=0;
   function fit(){raf=0; var box=h.parentElement; if(!box) return; var cs=getComputedStyle(box),w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight); if(w<80) return;
+    if(!h.style.fontSize){ h.style.display="inline-block"; var nw=h.scrollWidth||h.offsetWidth; h.style.display=""; if(nw<=w && nw>=w*.85) return; }
     h.style.fontSize="40px"; h.style.display="inline-block"; var lw=h.scrollWidth||h.offsetWidth; h.style.display=""; if(!lw) return;
     var px=Math.max(34,Math.min(88,40*(w*.97)/lw)); h.style.fontSize=px.toFixed(1)+"px";}
   function q(){if(!raf) raf=requestAnimationFrame(fit);} fit(); window.addEventListener("resize",q,{passive:true}); window.addEventListener("orientationchange",q);
@@ -10097,7 +10098,7 @@ if(document.readyState!=="loading")go();else document.addEventListener("DOMConte
 <script id="sg-phone-js">(function(){function go(){document.querySelectorAll("#nl .nl-phone").forEach(function(p){if(p.querySelector(".ph-isl"))return;["ph-isl","ph-gl","ph-hb","ph-b a","ph-b b","ph-b c"].forEach(function(c){var i=document.createElement("i");i.className=c;i.setAttribute("aria-hidden","true");p.appendChild(i)})})}
 if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go)})();</script>
 <script>
-/* v-motion : parallaxe du hero, halo qui suit le doigt/souris, boutons magnétiques (desktop) — additif, protégé par try/catch */
+/* v-motion : parallaxe du hero, halo qui suit le doigt/souris, boutons magnétiques (desktop) - additif, protégé par try/catch */
 (function(){ "use strict"; try{
  var nl=document.getElementById("nl"); if(!nl) return;
  if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -10116,7 +10117,7 @@ if(document.readyState!=="loading")go();else document.addEventListener("DOMConte
 }catch(e){ try{ console.warn("[Strass Go] motion",e); }catch(_){} } })();
 </script>
 <script id="sg-reports-live">
-/* ══════════ SIGNALEMENTS PARTAGÉS SANS TABLE — Supabase Realtime (broadcast) ══════════
+/* ══════════ SIGNALEMENTS PARTAGÉS SANS TABLE - Supabase Realtime (broadcast) ══════════
    La base reste telle quelle (pas de SQL). Les appels de l'app vers /rest/v1/sg_reports
    sont servis ici :
    · POST → diffusé en direct à tous les appareils connectés (canal « sg-reports »),

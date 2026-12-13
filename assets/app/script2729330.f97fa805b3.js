@@ -1,5 +1,5 @@
 
-/* ════════ LANDING v84 — ciel WebGL · verre liquide · vue caméra · effets scroll ════════
+/* ════════ LANDING v84 - ciel WebGL · verre liquide · vue caméra · effets scroll ════════
    Ciel : shader de nuages (port vanilla du composant « cloud-shader », sans React/CDN).
    Verre liquide : carte de déplacement (loi de Snell) → feDisplacementMap en backdrop-filter (PC Chromium).
    @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg */

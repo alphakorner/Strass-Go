@@ -175,7 +175,7 @@
     var card=sheet.querySelector('.sgnav-mode[data-m="'+mode+'"]');
     var trip=$("sgnav-trip"); if(trip) trip.innerHTML='<div style="padding:16px 0;text-align:center;color:var(--muted);font-size:12.5px">Calcul de l\'itinéraire…</div>';
     applyOverlays(mode);
-    /* v115 : itinéraires alternatifs — l'utilisateur choisit AVANT de démarrer, comme Waze */
+    /* v115 : itinéraires alternatifs - l'utilisateur choisit AVANT de démarrer, comme Waze */
     routeAll(mode, from, dest).then(function(rs){
       altRts=rs; altIx=0; showAlt();
     }).catch(function(){
@@ -197,7 +197,7 @@
     var coords=(rt.geometry&&rt.geometry.coordinates||[]).map(function(c){ return [c[1],c[0]]; });
     var col=(mode==="voiture")?"#2a6cff":(mode==="bus")?"#E2001A":(mode==="pied")?"#8a8f99":"#1fd99a";
     try{
-      /* v115 : alternatives en gris pointillé SOUS le tracé principal — un tap dessus bascule l'itinéraire */
+      /* v115 : alternatives en gris pointillé SOUS le tracé principal - un tap dessus bascule l'itinéraire */
       (alts||[]).forEach(function(r2,i){
         if(i===ix) return;
         var cs=(r2.geometry&&r2.geometry.coordinates||[]).map(function(c){ return [c[1],c[0]]; });
@@ -229,7 +229,7 @@
     var trip=$("sgnav-trip"); if(!trip) return;
     sec=sec||rt.duration;
     var steps=(rt.legs&&rt.legs[0]&&rt.legs[0].steps)||[];
-    var note = (mode==="bus") ? '<div class="sgnav-trip-note">⚠️ Temps estimé — le réseau CTS live est affiché sur la carte, rejoins l\'arrêt le plus proche.</div>'
+    var note = (mode==="bus") ? '<div class="sgnav-trip-note">⚠️ Temps estimé - le réseau CTS live est affiché sur la carte, rejoins l\'arrêt le plus proche.</div>'
              : (mode==="trott") ? '<div class="sgnav-trip-note">🛴 Itinéraire cyclable (adapté trottinette).</div>' : '';
     var ovHtml=overlayChips(mode);
     /* v115 : choix d'itinéraire (le + rapide sélectionné d'office, les autres à un tap) */

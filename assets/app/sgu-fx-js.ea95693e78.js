@@ -1,6 +1,6 @@
 
 /* ═══════════════════════════════════════════════════════════════════
-   Strass&Go — Système « Pro » v5 · JS natif, sans dépendance
+   Strass&Go - Système « Pro » v5 · JS natif, sans dépendance
    Composants inspirés de cult-ui (licence MIT), réécrits sans React :
    metal-button (CSS) · cutout-card · folded-card · logo-carousel ·
    gateway-endpoint · illustration-card-grid · comment-bubble ·
@@ -77,7 +77,7 @@ var P={
 function ic(k,cl){ return '<svg class="sgi'+(cl?" "+cl:"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(P[k]||P.pin)+'</svg>'; }
 W.SGIcon=ic;
 
-/* ══ texture de grain (bg-image-texture) — générée localement ══ */
+/* ══ texture de grain (bg-image-texture) - générée localement ══ */
 var TEX="";
 function makeTex(){
   try{ var c=doc.createElement("canvas"); c.width=c.height=140; var x=c.getContext("2d"), d=x.createImageData(140,140), i, v;
@@ -130,7 +130,7 @@ function textGif(el){
   var test=new Image(); test.onload=function(){ el.classList.add("ok"); }; test.src=src;
 }
 
-/* ══ ROLLING NUMBER (ressort) — uniquement sur des valeurs réelles affichées par l'app ══ */
+/* ══ ROLLING NUMBER (ressort) - uniquement sur des valeurs réelles affichées par l'app ══ */
 var RN={sel:'#h-ls,#sgu .ub-v b,#sgu .h-utv b,#sgu .u-sxn b,#sgu [data-s] b,#sgu .u-v,[data-roll]',cache:{},busy:new WeakMap()};
 var NUMRX=/\d{1,3}(?:[   ]\d{3})+|\d+/g;
 function parseN(s){ return +String(s).replace(/[   ]/g,""); }
@@ -579,7 +579,7 @@ function watchEmpty(){
 }
 
 function liveIcons(){ var w=$("u-live2"); if(!w) return; $$(".u-lv",w).forEach(function(b){ var i=b.querySelector(".u-lvi"); if(i&&!i.querySelector(".sgi")) i.insertAdjacentHTML("beforeend",ic(b.getAttribute("data-lv")==="bus"?"bus":"tram")); }); }
-/* ══ Zoom désactivé partout (double-tap et pincement) — les cartes gardent leur propre zoom ══ */
+/* ══ Zoom désactivé partout (double-tap et pincement) - les cartes gardent leur propre zoom ══ */
 function noZoom(){
   var inMap=function(e){ return e.target&&e.target.closest&&e.target.closest(".leaflet-container,canvas,.gl-wrap,.h-3d"); };
   ["gesturestart","gesturechange","gestureend"].forEach(function(ev){ doc.addEventListener(ev,function(e){ if(!inMap(e)) e.preventDefault(); },{passive:false}); });

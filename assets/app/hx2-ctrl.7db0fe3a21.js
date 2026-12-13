@@ -227,7 +227,7 @@ function init(){
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 window.SGHOME={ setMode:setMode, mode:function(){ return cur; } };
 
-/* v97 — flèches « descendre » : visibles tout en haut, disparaissent dès qu'on descend, reviennent en haut */
+/* v97 - flèches « descendre » : visibles tout en haut, disparaissent dès qu'on descend, reviennent en haut */
 (function(){
   var sc=document.querySelector("#view-home .home-scroll"), mv=document.getElementById("ubh-more"); if(!sc||!mv) return;
   var tk=false;
@@ -237,7 +237,7 @@ window.SGHOME={ setMode:setMode, mode:function(){ return cur; } };
   mv.addEventListener("click",function(){ try{ sc.scrollBy({top:Math.round(sc.clientHeight*0.62),behavior:"smooth"}); }catch(e){ sc.scrollTop+=Math.round(sc.clientHeight*0.62); } });
   upd(); setTimeout(upd,1200); setTimeout(upd,3500);
 })();
-/* v97 — badge CTS : « Connecté » / « Hors ligne » selon le réseau réel de l'appareil */
+/* v97 - badge CTS : « Connecté » / « Hors ligne » selon le réseau réel de l'appareil */
 (function(){
   var b=document.getElementById("ubh-cts"), t=document.getElementById("ubh-cts-st"); if(!b||!t) return;
   function upd(){ var on=navigator.onLine!==false; b.classList.toggle("off",!on); t.textContent=on?"Connecté":"Hors ligne"; }

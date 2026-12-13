@@ -1,6 +1,6 @@
 
 /* ════════════════════════════════════════════════════════════════
-   RECHERCHE v2 — barre universelle (adresse · arrêt · ligne · essence · magasin · établissement)
+   RECHERCHE v2 - barre universelle (adresse · arrêt · ligne · essence · magasin · établissement)
    + scène three.js « radar de recherche » (pins 3D, trams/bus sur leurs lignes, ondes radar)
    ════════════════════════════════════════════════════════════════ */
 (function(){
@@ -9,7 +9,7 @@ var $=function(id){return document.getElementById(id);};
 var hero=$("sx-hero"), host=$("sx-3d"), inp=$("sx-inp"), res=$("sx-res"), chipsEl=$("sx-chips"), barEl=document.querySelector(".sx-bar");
 if(!hero||!inp||!res) return;
 
-/* ───────────── SCÈNE THREE.JS v90 — diorama « Strasbourg en direct » ─────────────
+/* ───────────── SCÈNE THREE.JS v90 - diorama « Strasbourg en direct » ─────────────
    Remplace l'ancien « radar » (dont la boucle d'animation plantait → canvas vide).
    Mini-ville flottante façon illustrations Uber : cathédrale Notre-Dame de Strasbourg (monument vedette), maison + épingle d'adresse,
    route avec tram / bus / voitures, contrôle de police (voiture Police nationale), radar, caméra live,
@@ -535,7 +535,7 @@ function makeScene(T){
 function loadThree(){
   if(window.THREE){ boot3(); return; }
   var s=document.createElement("script"); s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-  s.onload=boot3; s.onerror=function(){ console.warn("[SX] three.js indisponible — repli SVG"); sxFailed=true; hero.classList.add("fb"); }; document.head.appendChild(s);
+  s.onload=boot3; s.onerror=function(){ console.warn("[SX] three.js indisponible - repli SVG"); sxFailed=true; hero.classList.add("fb"); }; document.head.appendChild(s);
 }
 function boot3(){
   if(scene3||sxFailed||!window.THREE) return;
@@ -718,7 +718,7 @@ function settle(n){ S3.st(n?"found":"none"); setTimeout(function(){ S3.st("idle"
 
 function run(){
   var q=inp.value.trim(), nq=norm(q), my=++tok, rp=refPoint();
-  /* — rien de saisi — */
+  /* - rien de saisi - */
   if(nq.length<2){
     S3.st("idle");
     if(cat==="line"){ var ls=allLines(); return render([{h:HEAD.line,list:ls.slice(0,60).map(lineItem)}],msg("Réseau en chargement…","Les lignes apparaissent dès que les arrêts CTS sont chargés.")); }
@@ -733,7 +733,7 @@ function run(){
       "Adresse, arrêt de bus ou de tram, numéro de ligne, station essence, magasin, établissement… tout est cherché sur la carte.",
       ["Homme de Fer","Ligne B","Tram C","Auchan","Gare Centrale","Total"]));
   }
-  /* — avec texte — */
+  /* - avec texte - */
   S3.st("search");
   var local=[], remote=[], pending=0, any=false;
   var wantLine=(cat==="all"||cat==="line"), wantStop=(cat==="all"||cat==="stop"), wantAddr=(cat==="all"||cat==="addr"), wantPoi=(cat!=="line"&&cat!=="stop"&&cat!=="addr");

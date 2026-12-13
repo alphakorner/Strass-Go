@@ -85,7 +85,7 @@ function getJSON(url,ms){
     .then(function(r){ clearTimeout(tm); if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
     .catch(function(e){ clearTimeout(tm); throw (e&&e.name==="AbortError")?new Error("Délai dépassé, le service ne répond pas"):(e&&/Failed to fetch|NetworkError|Load failed/i.test(e.message||"")?new Error("Connexion impossible au service"):e); });
 }
-/* Méta du jeu de données (champs + titre + nombre) — re-demandée à chaque session d'ouverture, jamais persistée */
+/* Méta du jeu de données (champs + titre + nombre) - re-demandée à chaque session d'ouverture, jamais persistée */
 var META={};
 function dsBase(id){ var s=svById(id); return (s&&s.base)||ODS; }
 function meta(id){
@@ -203,7 +203,7 @@ function airq(){
 }
 function aqiCat(v){ if(v<=20) return ["Très bon","#0F9D58","😊"]; if(v<=40) return ["Bon","#5BA514","🙂"]; if(v<=60) return ["Moyen","#D97706","😐"]; if(v<=80) return ["Dégradé","#EA580C","😷"]; if(v<=100) return ["Mauvais","#C8102E","😨"]; return ["Très mauvais","#7A0A1C","☠️"]; }
 
-/* ══════════ CTS (Worker existant, via l'objet Api de l'app — rien de modifié) ══════════ */
+/* ══════════ CTS (Worker existant, via l'objet Api de l'app - rien de modifié) ══════════ */
 function ctsMessages(){
   if(typeof Api==="undefined"||!Api.get) return Promise.reject(new Error("API CTS indisponible"));
   return Api.get("/siri/2.0/general-message").then(function(d){
@@ -649,7 +649,7 @@ function nearUI(){ var on=!!(ui.near&&POS), t=$("u-loct"); if(t) t.textContent=o
 function toggleNear(){
   if(ui.near){ ui.near=false; ui.nearOff=true; nearUI(); toast("Résultats autour du centre de Strasbourg"); refreshNearViews(); return; }
   ui.nearOff=false; toast("Localisation…");
-  locate(true).then(function(p){ if(!p){ toast("Position indisponible — activez la localisation"); return; } ui.near=true; nearUI(); toast("Résultats autour de vous"); refreshNearViews(); });
+  locate(true).then(function(p){ if(!p){ toast("Position indisponible - activez la localisation"); return; } ui.near=true; nearUI(); toast("Résultats autour de vous"); refreshNearViews(); });
 }
 function refreshNearViews(){ if(ui.pg==="fav") openFavs(); if(ui.pk){ ui.pk.center=refPoint(); loadPk(false); } if(ui.det&&!ui.det.media&&!ui.det.keys){ ui.det.center=refPoint(); loadDet(false); } renderHome(); }
 function refPoint(){ return (ui.near&&POS)?POS:CENTER; }
@@ -1443,7 +1443,7 @@ function fnd(m,rec,rx,test){ var f=fieldsOf(m); for(var i=0;i<f.length;i++){ var
 function splitAddr(a){ a=String(a||"").trim(); var mm=/^(\d+\s?(?:bis|ter|[a-z])?)\b[\s,]+(.+)$/i.exec(a); return mm?{num:mm[1],street:mm[2]}:{num:"",street:a}; }
 function tc(s){ s=String(s||""); return s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s'-])(\S)/g,function(a,b,c){ return b+c.toUpperCase(); }).replace(/\b(De|Du|Des|La|Le|Les|Et|D'|L')\b/g,function(w){ return w.toLowerCase(); }):s; }
 function shapeCenter(sh){ try{ var b=L.geoJSON(sh).getBounds(); if(b.isValid()){ var c=b.getCenter(); return {lat:c.lat,lon:c.lng}; } }catch(_){} return null; }
-/* surface géodésique d'un polygone (m²) — calculée sur le tracé reçu */
+/* surface géodésique d'un polygone (m²) - calculée sur le tracé reçu */
 function ringArea(r){ var R=6378137, a=0; if(r.length<3) return 0; for(var i=0;i<r.length;i++){ var p1=r[i], p2=r[(i+1)%r.length]; a+=(p2[0]-p1[0])*Math.PI/180*(2+Math.sin(p1[1]*Math.PI/180)+Math.sin(p2[1]*Math.PI/180)); } return Math.abs(a*R*R/2); }
 function geoArea(sh){ var g=sh&&(sh.geometry||sh); if(!g) return null; var polys=g.type==="Polygon"?[g.coordinates]:(g.type==="MultiPolygon"?g.coordinates:null); if(!polys) return null;
   var s=0; polys.forEach(function(p){ p.forEach(function(r,k){ s+=k?-ringArea(r):ringArea(r); }); }); return s; }
@@ -2058,7 +2058,7 @@ function followToggle(){
   if(ui.follow){ ui.follow=false; followUI(); toast("Suivi de position arrêté"); return; }
   var b=$("u-dme"); if(b) b.classList.add("busy");
   locate(true).then(function(p){ if(b) b.classList.remove("busy");
-    if(!p){ toast("Position indisponible — activez la localisation"); return; }
+    if(!p){ toast("Position indisponible - activez la localisation"); return; }
     POS=p; if(!ui.near){ ui.near=true; ui.nearOff=false; nearUI(); }
     ui.follow=true; followUI(); haptic();
     var D=ui.det; if(!D||!ui.map) return;
@@ -2250,7 +2250,7 @@ function rcMeter(I){
   if(h.seg) return '<div class="u-rcs '+(h.lv||"")+'">'+[1,2,3].map(function(k){ return '<i'+(k<=h.seg?' class="on"':'')+'></i>'; }).join("")+'</div>';
   return "";
 }
-/* ══════════ SIGNALEMENTS COMMUNAUTAIRES — style Uber, partagés à tous ══════════
+/* ══════════ SIGNALEMENTS COMMUNAUTAIRES - style Uber, partagés à tous ══════════
    Réutilise la table publique existante « sg_reports » (déjà utilisée par la v117),
    via l'URL et la clé publique déjà présentes dans l'app : aucune modification
    de la base. Un nouveau type refusé par la base est renvoyé sous le type
@@ -2554,7 +2554,7 @@ function mapLinks(o){
           ["🚗","Waze","https://waze.com/ul?ll="+la+","+lo+"&navigate=yes"],
           ["🍎","Plans (Apple)","https://maps.apple.com/?daddr="+la+","+lo+"&q="+nm+"&dirflg="+(tm==="driving"?"d":tm==="transit"?"r":tm==="bicycling"?"b":"w")]];
 }
-/* « Y aller » : le GPS de Strass Go (aperçu du trajet, choix du mode, puis guidage vocal) — plus d'envoi vers une app externe */
+/* « Y aller » : le GPS de Strass Go (aperçu du trajet, choix du mode, puis guidage vocal) - plus d'envoi vers une app externe */
 function navTo(o){
   if(!o||!o.g){ toast("Position non disponible pour ce lieu"); return; }
   var d={lat:+o.g.lat,lon:+o.g.lon,label:(o.gen&&o.street?o.street:o.t)||"Destination"};
@@ -2574,7 +2574,7 @@ function mapsSheet(o){
 function closeAs(){ if(!ui.as) return; ui.as=false; $("u-asc").classList.remove("on"); setTimeout(function(){ if(!ui.as) $("u-asc").classList.remove("flt"); },260); }
 function share(o){
   if(!o.g) return; var url="https://www.google.com/maps/search/?api=1&query="+o.g.lat.toFixed(6)+","+o.g.lon.toFixed(6), t=(o.gen&&o.street?o.street:o.t)||"";
-  if(navigator.share){ navigator.share({title:t,text:t+(addrLine(o)?" — "+addrLine(o):""),url:url}).catch(function(){}); }
+  if(navigator.share){ navigator.share({title:t,text:t+(addrLine(o)?" - "+addrLine(o):""),url:url}).catch(function(){}); }
   else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ toast("Lien copié"); },function(){}); }
 }
 
@@ -2654,7 +2654,7 @@ function detCts(){
 /* ── branchements ── */
 
 /* ═════════════════════════════════════════════════════════════════════════
-   v3 · NOUVEAU MENU PRINCIPAL — accueil façon Uber (vert → rouge Strasbourg)
+   v3 · NOUVEAU MENU PRINCIPAL - accueil façon Uber (vert → rouge Strasbourg)
    · s'ouvre tout seul après la connexion ; l'onglet « Accueil » de l'app y ramène
    · carte « en direct » : la ville en 3D (imagerie satellite + vrais tracés + trams en direct)
    · onglets Services · Dashboard (jauges en direct) · Favoris
@@ -2941,7 +2941,7 @@ function heroKick(){ if(!HERO.rd) return; if(heroOK()){ if(!HERO.run){ HERO.run=
 function heroStop(){ if(HERO.raf) cancelAnimationFrame(HERO.raf); HERO.raf=0; HERO.run=false; }
 function heroResize(){ var H=HERO; if(!H.rd||!H.host) return; var w=Math.max(200,H.host.clientWidth||360), h=Math.max(120,H.host.clientHeight||180); H.rd.setSize(w,h,false); H.cam.aspect=w/h; H.cam.updateProjectionMatrix(); }
 
-/* ══════════ ICÔNES 3D (three.js, rendues une fois en images) — style « Uber » ══════════ */
+/* ══════════ ICÔNES 3D (three.js, rendues une fois en images) - style « Uber » ══════════ */
 var ICO={}, ICOK={"_carte":"map","duree-dattente-aux-mairies-en-temps-reel":"mairie","occupation-parkings-temps-reel":"parking","velhop_gbfs":"bike","_cts":"tram","sirac_flux_trafic":"light","_cams":"cam",
   "prix-des-carburants-en-france-flux-instantane-v2":"fuel","viabilite-hivernale-etat-de-traitement-du-reseau-routier":"snow","_meteo":"sun","_air":"leaf","deci_pei":"hydrant","equipement_sport":"ball","parcelles_cadastrales":"plot",
   "point_apport_volontaire":"bin","patrimoine_arbore":"tree","autopartage_gbfs":"car","_apod":"planet","_epic":"planet","_spacex":"planet","_park":"parking","alertes-de-circulation":"warn","frequentation-en-temps-reel-des-piscines":"pool","frequentation-en-temps-reel-patinoire-iceberg":"snow","_pr":"parking","_stops":"stop","_live":"tram","stationnement-velo":"bike","amg_cycl_bnac":"bike"};
@@ -3208,7 +3208,7 @@ function pkLoad(){
     if(c&&c.f&&c.f.length){ PK.feat=c.f; PK.stale=true; return PK.feat; } throw e; });
   return PK.loaded; }
 /* résumé pour l'accueil */
-/* paiement : applis agréées par la Ville (EasyPark, Indigo Neo) — lien vers la fiche officielle de l'appli selon le téléphone (bouton « Ouvrir » si déjà installée) */
+/* paiement : applis agréées par la Ville (EasyPark, Indigo Neo) - lien vers la fiche officielle de l'appli selon le téléphone (bouton « Ouvrir » si déjà installée) */
 var PKPAY={ep:{n:"EasyPark",and:"https://play.google.com/store/apps/details?id=net.easypark.android",ios:"https://apps.apple.com/fr/app/easypark/id449594317",web:"https://www.easypark.com/fr-fr"},
            in:{n:"Indigo Neo",and:"https://play.google.com/store/apps/details?id=com.opngo.live",ios:"https://apps.apple.com/fr/app/id1109398417",web:"https://www.indigoneo.fr/"}};
 function pkOS(){ var u=navigator.userAgent||""; if(/android/i.test(u)) return "and"; if(/iphone|ipad|ipod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)) return "ios"; return "web"; }

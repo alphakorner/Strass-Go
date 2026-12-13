@@ -1,4 +1,4 @@
-# Strass Go — https://strassgo.fr
+# Strass Go - https://strassgo.fr
 User-agent: *
 Allow: /
 

@@ -108,7 +108,7 @@
     try{ if(mapReady()){ St.navFollow=false; setTimeout(function(){ St.map.invalidateSize(); },520); } }catch(e){}
     try{ if(window.SGREPORTS) window.SGREPORTS.setNav(false); }catch(e){}
     try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
-    /* v115 : on quitte = la carte redevient vierge — tracé bleu, alternatives, marqueur 📍,
+    /* v115 : on quitte = la carte redevient vierge - tracé bleu, alternatives, marqueur 📍,
        overlays du mode et champ de recherche sont retirés (plus de trajet « fantôme ») */
     try{ if(window.SGNAV && SGNAV.close) SGNAV.close(); }catch(e){}
     curRt=null; destLL=null; offCnt=0; rerouting=false;

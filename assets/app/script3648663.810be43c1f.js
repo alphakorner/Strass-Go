@@ -22,7 +22,7 @@
     host.innerHTML=html;
   }
 
-  /* ════════ HERO SVG — scène transport nocturne (création originale) ════════ */
+  /* ════════ HERO SVG - scène transport nocturne (création originale) ════════ */
   var HERO='<div class="glow"></div><svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration réseau de transport la nuit">'
     +'<defs>'
     +'<linearGradient id="sgxSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2350"/><stop offset="1" stop-color="#060e22"/></linearGradient>'
@@ -91,12 +91,12 @@
           +'<button class="sgx-pill primary" type="button" id="sgx-go-signup">Créer un compte</button>'
           +'<button class="sgx-pill ghost" type="button" id="sgx-go-login">Se connecter</button>'
         +'</div>'
-        +'<div class="sgx-trust"><span>🇫🇷 <b>Unique en France</b> — tout-en-un · 🔒 Chiffré</span><a class="sgx-credit" href="https://www.alpha-korner.com" target="_blank" rel="noopener">@ By Brice Jct · alpha-korner.com</a></div>'
+        +'<div class="sgx-trust"><span>🇫🇷 <b>Unique en France</b> - tout-en-un · 🔒 Chiffré</span><a class="sgx-credit" href="https://www.alpha-korner.com" target="_blank" rel="noopener">@ By Brice Jct · alpha-korner.com</a></div>'
         +'<div class="sgx-dotline"><i class="on"></i><i></i></div>'
       +'</div>'
     +'</section>'
     /* ÉCRAN 2 */
-    /* ÉCRAN 2 — AUTORISATIONS (une page, même style que l'app) */
+    /* ÉCRAN 2 - AUTORISATIONS (une page, même style que l'app) */
     +'<section class="sgx-screen" id="sgx-perms">'
       +'<div class="sgx-top"><button class="sgx-back" type="button" id="sgx-perms-back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Retour</button><span class="sgx-lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg>FR</span></div>'
       +'<div class="sgx-pwrap">'
@@ -108,14 +108,14 @@
         +'<h2 class="sgx-fh1" style="margin:10px 0 6px">Active la position<br>&amp; les notifications</h2>'
         +'<p class="sgx-fsub">Pour profiter <b>pleinement</b> de l\'app : voir les bus &amp; arrêts autour de vous et être prévenu·e à l\'approche. Ton navigateur va te le demander.</p>'
         +'<div class="sgx-plist">'
-          +'<div class="sgx-pli"><span class="e">📍</span><span><b>Position</b> — les bus &amp; arrêts autour de toi, en direct.</span></div>'
-          +'<div class="sgx-pli"><span class="e">🔔</span><span><b>Notifications</b> — alerté·e quand ton bus approche.</span></div>'
-          +'<div class="sgx-pli"><span class="e">🔒</span><span>Tu gardes le contrôle — refus possible à tout moment.</span></div>'
+          +'<div class="sgx-pli"><span class="e">📍</span><span><b>Position</b> - les bus &amp; arrêts autour de toi, en direct.</span></div>'
+          +'<div class="sgx-pli"><span class="e">🔔</span><span><b>Notifications</b> - alerté·e quand ton bus approche.</span></div>'
+          +'<div class="sgx-pli"><span class="e">🔒</span><span>Tu gardes le contrôle - refus possible à tout moment.</span></div>'
         +'</div>'
       +'</div>'
       +'<button class="sgx-pill primary" type="button" id="sgx-allow">🔔&nbsp;&nbsp;Autoriser</button>'
     +'</section>'
-    /* ÉCRAN 3 — FORMULAIRE */
+    /* ÉCRAN 3 - FORMULAIRE */
     +'<section class="sgx-screen" id="sgx-form">'
       +'<div class="sgx-top"><button class="sgx-back" type="button" id="sgx-back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Retour</button><span class="sgx-lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg>FR</span></div>'
       +'<div class="sgx-card">'
@@ -139,7 +139,7 @@
           +'<button class="sgx-soc" type="button" id="sgx-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google</button>'
           +'<button class="sgx-soc" type="button" id="sgx-apple"><svg class="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c-.02-2.07 1.69-3.06 1.77-3.11-.96-1.41-2.46-1.6-3-1.62-1.28-.13-2.5.75-3.15.75-.65 0-1.66-.73-2.73-.71-1.41.02-2.71.82-3.43 2.08-1.46 2.53-.37 6.28 1.05 8.34.69 1.01 1.52 2.14 2.6 2.1 1.04-.04 1.44-.67 2.7-.67 1.26 0 1.61.67 2.71.65 1.12-.02 1.83-1.03 2.52-2.04.79-1.17 1.12-2.3 1.14-2.36-.03-.01-2.18-.84-2.2-3.31zM15.02 5.5c.57-.7.96-1.66.85-2.62-.83.03-1.83.55-2.42 1.24-.53.61-.99 1.6-.87 2.54.92.07 1.87-.47 2.44-1.16z"/></svg>Apple</button>'
         +'</div>'
-        +'<div class="sgx-cgu-row" id="sgx-terms" data-only="signup"><input type="checkbox" class="sgx-cgu-cb" id="sgx-cgu-check"/><span class="sgx-cgu-txt">J\'ai lu et j\'accepte les <span class="sgx-cgu-lnk" id="sgx-open-cgu">conditions générales d\'utilisation &amp; politique de confidentialité</span> — obligatoire.</span></div>'
+        +'<div class="sgx-cgu-row" id="sgx-terms" data-only="signup"><input type="checkbox" class="sgx-cgu-cb" id="sgx-cgu-check"/><span class="sgx-cgu-txt">J\'ai lu et j\'accepte les <span class="sgx-cgu-lnk" id="sgx-open-cgu">conditions générales d\'utilisation &amp; politique de confidentialité</span> - obligatoire.</span></div>'
         +'<button class="sgx-switch" type="button" id="sgx-switch" data-go="login">Déjà un compte ? <b>Se connecter</b></button>'
       +'</div>'
     +'</section>';
@@ -223,7 +223,7 @@
       if($("sgx-cgu-check") && !$("sgx-cgu-check").checked){ setMsg("Merci de lire et d'accepter les CGU pour créer votre compte.","err"); return; }
     }
 
-    // AUTHENTIFICATION DIRECTE (Supabase) — plus aucun pilotage du moteur caché
+    // AUTHENTIFICATION DIRECTE (Supabase) - plus aucun pilotage du moteur caché
     busy(true);
     clearTimeout(submit._t);
     submit._t=setTimeout(function(){ try{ busy(false); }catch(e){} }, 12000);   // ultime filet anti-spinner
@@ -246,12 +246,12 @@
   /* CONNEXION : cherche le compte (Supabase) → vérifie le mot de passe → entre. Sinon, message clair. */
   async function sgxLogin(email, pass){
     var r;
-    try{ r=await Promise.race([ window.sgFindProfile(email), new Promise(function(res){ setTimeout(function(){ res({ok:false,err:"délai dépassé — vérifiez votre connexion"}); }, 8000); }) ]); }
+    try{ r=await Promise.race([ window.sgFindProfile(email), new Promise(function(res){ setTimeout(function(){ res({ok:false,err:"délai dépassé - vérifiez votre connexion"}); }, 8000); }) ]); }
     catch(e){ r={ok:false,err:sgxErr(e)}; }
     if(!r || !r.ok){ busy(false); setMsg("Connexion impossible : "+((r&&r.err)||"réessaie"),"err"); return; }
-    if(!r.row){ busy(false); setMsg("Cet email n'est pas reconnu — crée un compte 👇","err"); var em=email; setTimeout(function(){ applyMode("signup"); var e1=$("sgx-email"); if(e1) e1.value=em; },1400); return; }
+    if(!r.row){ busy(false); setMsg("Cet email n'est pas reconnu - crée un compte 👇","err"); var em=email; setTimeout(function(){ applyMode("signup"); var e1=$("sgx-email"); if(e1) e1.value=em; },1400); return; }
     var row=r.row;
-    if(!row.password_hash){ busy(false); applyMode("signup"); var e2=$("sgx-email"); if(e2) e2.value=email; setMsg("Ce compte n'a pas de mot de passe — crée-le pour l'activer 👇","info"); return; }
+    if(!row.password_hash){ busy(false); applyMode("signup"); var e2=$("sgx-email"); if(e2) e2.value=email; setMsg("Ce compte n'a pas de mot de passe - crée-le pour l'activer 👇","info"); return; }
     var h=null; try{ h=await window.sgHashPass(pass, row.password_salt||""); }catch(e){}
     if(h!==row.password_hash){ busy(false); setMsg("Mot de passe incorrect.","err"); return; }
     try{ if(window.sgHydrateRow) window.sgHydrateRow(row); }catch(e){}
@@ -268,10 +268,10 @@
     var ex;
     try{ ex=await Promise.race([ window.sgFindProfile(email), new Promise(function(res){ setTimeout(function(){ res({ok:false,timeout:true}); }, 7000); }) ]); }
     catch(e){ ex={ok:false,err:sgxErr(e)}; }
-    if(ex && !ex.timeout && ex.ok && ex.row && ex.row.password_hash){ busy(false); applyMode("login"); var e3=$("sgx-email"); if(e3) e3.value=email; setMsg("Un compte existe déjà avec cet e-mail — connectez-vous 👇","info"); var pw=$("sgx-pass"); if(pw) setTimeout(function(){ try{pw.focus();}catch(_){} },80); return; }
+    if(ex && !ex.timeout && ex.ok && ex.row && ex.row.password_hash){ busy(false); applyMode("login"); var e3=$("sgx-email"); if(e3) e3.value=email; setMsg("Un compte existe déjà avec cet e-mail - connectez-vous 👇","info"); var pw=$("sgx-pass"); if(pw) setTimeout(function(){ try{pw.focus();}catch(_){} },80); return; }
     var salt, hash;
     try{ salt=window.sgSalt(); hash=await window.sgHashPass(pass, salt); }
-    catch(e){ busy(false); setMsg("Erreur interne — réessaie.","err"); return; }
+    catch(e){ busy(false); setMsg("Erreur interne - réessaie.","err"); return; }
     var u={ first:first, last:last, birth:birth, email:email, phone:phone, city:city, provider:"email", prefs:{dark:true,geo:true,notif:true,autosave:true} };
     var up;
     try{ up=await Promise.race([ window.sgSbUpsert(u,{password_hash:hash,password_salt:salt}), new Promise(function(res){ setTimeout(function(){ res({ok:false,err:"délai dépassé"}); }, 9000); }) ]); }
@@ -328,9 +328,9 @@
   // Google → délègue au placeholder du moteur (entre dans l'app) ; Apple → bientôt
   // Google : DÉSACTIVÉ (pas de vrai compte) → message + reste sur l'écran pour créer un compte par email
   $("sgx-google").addEventListener("click", function(){
-    if(window.sgGoogleSoon) window.sgGoogleSoon(); else setMsg("Connexion Google bientôt disponible — créez votre compte avec votre e-mail 👇","info");
+    if(window.sgGoogleSoon) window.sgGoogleSoon(); else setMsg("Connexion Google bientôt disponible - créez votre compte avec votre e-mail 👇","info");
   });
-  $("sgx-apple").addEventListener("click", function(){ setMsg("Connexion Apple pas encore disponible — merci de créer un compte avec ton email 👇","info"); });
+  $("sgx-apple").addEventListener("click", function(){ setMsg("Connexion Apple pas encore disponible - merci de créer un compte avec ton email 👇","info"); });
   // Échap
   D.addEventListener("keydown", function(e){ if(e.key==="Escape" && ov.classList.contains("show")){ if(form.classList.contains("on")) toIntro(); else closeOverlay(); } });
 
@@ -350,7 +350,7 @@
       openOverlay(tab); return; }
     return (typeof _show==="function") ? _show.apply(this,arguments) : undefined;
   };
-  // 2) l'entrée dans l'app est désormais gérée par sgxEnterApp() (appelée après une auth réussie) — plus de wrap fragile de window.sgEnterApp
+  // 2) l'entrée dans l'app est désormais gérée par sgxEnterApp() (appelée après une auth réussie) - plus de wrap fragile de window.sgEnterApp
 
   // 3) point d'entrée manuel
   window.sgxAuth={ open:openOverlay, close:closeOverlay, form:toForm };
@@ -367,7 +367,7 @@
   if(!dressOnb()){ var _od=setInterval(function(){ if(dressOnb()) clearInterval(_od); }, 700); setTimeout(function(){ clearInterval(_od); }, 20000); }
 
   /* ═══════════════════════════════════════════════════════════════════════
-     CONSOLE DE TEST SUPABASE (espace admin) — test réel + lecture des compteurs
+     CONSOLE DE TEST SUPABASE (espace admin) - test réel + lecture des compteurs
      ═══════════════════════════════════════════════════════════════════════ */
   function sbClient(){ try{ if(typeof window.sbReady==="function"){ var c=window.sbReady(); if(c) return c; } }catch(_){}
     if(window.sgSB) return window.sgSB;
@@ -380,7 +380,7 @@
     bar.appendChild(btn);
     // panneau console juste après la barre
     var panel=E("div"); panel.id="sgx-diag";
-    panel.innerHTML='<div class="sgx-diag-bar"><span class="dots"><i></i><i></i><i></i></span><b>supabase — diagnostic</b><span class="st run" id="sgx-diag-st">PRÊT</span></div><div class="sgx-diag-body" id="sgx-diag-body"></div>';
+    panel.innerHTML='<div class="sgx-diag-bar"><span class="dots"><i></i><i></i><i></i></span><b>supabase - diagnostic</b><span class="st run" id="sgx-diag-st">PRÊT</span></div><div class="sgx-diag-body" id="sgx-diag-body"></div>';
     bar.parentNode.insertBefore(panel, bar.nextSibling);
     btn.addEventListener("click", function(){ panel.classList.add("show"); runDiag(); });
     return true;
@@ -448,8 +448,8 @@
     });
 
     dline("d","· session géo-IP journalisée");
-    if(okAll){ dline("g","✓ DIAGNOSTIC TERMINÉ — base opérationnelle ✅"); dstate("OK","ok"); }
-    else { dline("w","! DIAGNOSTIC TERMINÉ — anomalies détectées (voir ci-dessus)"); dstate("ANOMALIE","ko"); }
+    if(okAll){ dline("g","✓ DIAGNOSTIC TERMINÉ - base opérationnelle ✅"); dstate("OK","ok"); }
+    else { dline("w","! DIAGNOSTIC TERMINÉ - anomalies détectées (voir ci-dessus)"); dstate("ANOMALIE","ko"); }
     diagBusy=false;
   }
 

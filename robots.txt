@@ -1,4 +1,4 @@
-# Strass Go — https://strassgo.fr
+# Strass Go - https://strassgo.fr
 # Guide pour les assistants IA : https://strassgo.fr/llms.txt
 # Les groupes spécifiques ignorent le groupe *, donc la règle .old. est répétée dans chacun.
 

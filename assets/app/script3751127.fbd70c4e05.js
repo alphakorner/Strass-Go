@@ -1,5 +1,5 @@
 
-/* ════════ MOTEUR sgauth2 — Pro Edition ════════ */
+/* ════════ MOTEUR sgauth2 - Pro Edition ════════ */
 /* Détection navigateurs intégrés (Instagram, Snapchat, Facebook, TikTok) */
 var isWebView=(function(){
   var ua=navigator.userAgent||"";
@@ -217,12 +217,12 @@ if(isWebView){
       setMsg("Ce compte n'a pas encore de mot de passe. Clique sur ← Retour puis « Créer un compte ».","err");
       return;
     }
-    /* 2c) PAS DE COMPTE → CRÉER (uniquement si mode signup) — garde-fou : CGU obligatoires */
+    /* 2c) PAS DE COMPTE → CRÉER (uniquement si mode signup) - garde-fou : CGU obligatoires */
   if(!($("sa-cgu-check")&&$("sa-cgu-check").checked)){ busy(false); setMsg("Merci de lire et d'accepter les CGU pour créer votre compte.","err"); return; }
     if(pass.length<6){ busy(false); $("sa-pass").setAttribute("aria-invalid","true"); $("sa-err-pw").setAttribute("data-show","true"); return; }
     var salt,hash;
     try{ salt=window.sgSalt(); hash=await window.sgHashPass(pass,salt); }
-    catch(e){ busy(false); setMsg("Erreur interne — réessaie.","err"); return; }
+    catch(e){ busy(false); setMsg("Erreur interne - réessaie.","err"); return; }
     var sfirst2=(saMode==="signup")?($("sa-first")||{value:""}).value.trim():email.split("@")[0]||"";
     var slast2=(saMode==="signup")?($("sa-last")||{value:""}).value.trim():"";
     var sbirth2=(saMode==="signup")?($("sa-birth")||{value:""}).value.trim():"";
