@@ -1,0 +1,81 @@
+
+/* ═══ SYSTÈME VERRE « barre de nav » appliqué à toute la landing : liseré 1 px, relief intérieur, filet spéculaire ═══ */
+#landing #nl{--g-bg:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 46%,rgba(10,10,14,.5));--g-bd:rgba(255,255,255,.18);--g-sh:0 16px 38px -14px rgba(0,0,0,.85),0 2px 0 rgba(255,255,255,.2) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 0 0 1px rgba(0,0,0,.4);--g-spec:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent)}
+#landing #nl .nl-badge,#landing #nl .nl-uniq,#landing #nl .nl-partners,#landing #nl .nl-man,#landing #nl .nl-map,#landing #nl .nl-checks li,#landing #nl .nl-slider li,#landing #nl .nl-price,#landing #nl .li-card,#landing #nl .nl-kick,#landing #nl .nl-arw,#landing #nl .nl-chip,#landing #nl .nl-secure,#landing #nl .nl-cgu{background:var(--g-spec) 50% 0/calc(100% - 36px) 1px no-repeat,var(--g-bg)!important;border:1px solid var(--g-bd)!important;box-shadow:var(--g-sh)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+#landing #nl .nl-kick{display:inline-flex!important;align-items:center;gap:8px;padding:6px 13px!important;border-radius:999px!important;font-size:10.5px!important;letter-spacing:.16em!important;font-weight:700;text-transform:uppercase;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 8px 20px -10px #000!important}
+#landing #nl .nl-kick.gold{color:#ffd65a!important}
+#landing #nl .nl-badge,#landing #nl .nl-uniq{border-radius:999px!important}
+/* titres de section */
+#landing #nl .nl-head{text-align:center}
+#landing #nl .nl-head h2,#landing #nl h2{letter-spacing:-.045em!important;line-height:1.04!important;font-weight:800!important;text-wrap:balance}
+#landing #nl .nl-head p{color:rgba(255,255,255,.64)!important;max-width:36ch;margin-inline:auto;text-wrap:balance;line-height:1.5}
+#landing #nl .nl-sec{position:relative}
+#landing #nl .nl-sec+.nl-sec::before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent)}
+/* cartes verre génériques */
+#landing #nl .nl-man,#landing #nl .nl-map,#landing #nl .nl-price,#landing #nl .li-card{border-radius:28px!important}
+#landing #nl .nl-checks{display:grid;gap:10px;list-style:none;padding:0}
+#landing #nl .nl-checks li{display:flex;gap:13px;align-items:flex-start;padding:14px 15px!important;border-radius:20px!important}
+#landing #nl .nl-checks .ck{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(180deg,#ff4157,#b8001a);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 6px 14px -4px rgba(226,0,26,.8)}
+#landing #nl .nl-checks b{display:block;font-size:15px;color:#fff;margin-bottom:2px;letter-spacing:-.01em}
+#landing #nl .nl-checks span:not(.ck){font-size:13px;line-height:1.45;color:rgba(255,255,255,.62)}
+/* étapes « comment ça marche » */
+#landing #nl .nl-slider li{padding:18px 16px!important;border-radius:24px!important}
+#landing #nl .nl-slider .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:12px;font-weight:800;font-size:15px;margin-bottom:12px;color:#fff;background:linear-gradient(180deg,#ff4157,#b8001a);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 18px -6px rgba(226,0,26,.85)}
+#landing #nl .nl-slider h3{font-size:clamp(16px,4.4vw,18px)!important;letter-spacing:-.02em;margin:0 0 6px!important;line-height:1.2!important}
+#landing #nl .nl-slider p{font-size:13px!important;line-height:1.45!important;color:rgba(255,255,255,.62)!important}
+#landing #nl .nl-arw{width:40px!important;height:40px!important;border-radius:14px!important;padding:0!important}
+/* cartes image (thèmes, guides, bandeau) : liseré relief par-dessus la photo */
+#landing #nl .nl-themes a,#landing #nl .nl-guides a,#landing #nl .nl-strip figure{position:relative;border-radius:24px!important;overflow:hidden;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 18px 40px -16px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.45)!important}
+#landing #nl .nl-themes a::after,#landing #nl .nl-guides a::after,#landing #nl .nl-strip figure::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;box-shadow:0 1.5px 0 rgba(255,255,255,.4) inset,0 0 0 1px rgba(255,255,255,.08) inset,0 -1px 0 rgba(0,0,0,.4) inset}
+#landing #nl .nl-themes .tt{position:absolute!important;left:8px!important;right:8px!important;bottom:8px!important;padding:9px 11px!important;border-radius:16px;background:var(--g-spec) 50% 0/calc(100% - 24px) 1px no-repeat,linear-gradient(180deg,rgba(255,255,255,.16),rgba(10,10,14,.6));border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:5}
+#landing #nl .nl-guides a{background:var(--g-spec) 50% 0/calc(100% - 36px) 1px no-repeat,var(--g-bg)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#landing #nl .nl-guides .g b{letter-spacing:-.01em}
+#landing #nl .nl-strip figcaption{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(10,10,14,.6))}
+/* partenaires, carte live */
+#landing #nl .nl-partners{border-radius:20px!important;padding:12px 14px!important}
+#landing #nl .nl-map-head{padding:12px 14px}
+#landing #nl .nl-map #lmini{border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+/* premium */
+#landing #nl .nl-price{position:relative;overflow:hidden;padding:24px 18px!important;border-color:rgba(255,214,90,.3)!important}
+#landing #nl .nl-price::before{content:"";position:absolute;inset:-30% -10% auto;height:60%;background:radial-gradient(closest-side,rgba(255,200,70,.22),transparent);pointer-events:none}
+#landing #nl .nl-price>*{position:relative}
+/* === PRIX 2 COLONNES === */
+#landing #nl .nl-price-wrap{padding:0 18px 24px!important;background:none!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#landing #nl .nl-price-row{display:flex;gap:16px;align-items:stretch;flex-wrap:wrap}
+#landing #nl .nl-price-free,#landing #nl .nl-price-premium{flex:1 1 calc(50% - 8px);min-width:260px;display:flex;flex-direction:column;gap:12px;padding:24px 18px!important}
+#landing #nl .nl-price-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);align-self:flex-start}
+#landing #nl .nl-price-badge.gold{background:rgba(255,200,70,.18);color:#ffd65a}
+#landing #nl .nl-price-amount{display:flex;align-items:baseline;gap:2px;line-height:1}
+#landing #nl .nl-price-num{font-size:4.2rem;font-weight:800;letter-spacing:-.04em;color:#fff}
+#landing #nl .nl-price-num.small{font-size:2.6rem}
+#landing #nl .nl-price-currency{font-size:2rem;font-weight:700;color:#fff;margin-left:2px}
+#landing #nl .nl-price-currency.small{font-size:1.4rem}
+#landing #nl .nl-price-per{font-size:.9rem;color:rgba(255,255,255,.55);margin-left:4px}
+#landing #nl .nl-price-sub{font-size:.8rem;color:rgba(255,255,255,.5);margin:0}
+#landing #nl .nl-price-free .nl-btn,#landing #nl .nl-price-premium .nl-btn{margin-top:auto}
+#landing #nl .nl-btn.ghost{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important}
+#landing #nl .nl-btn.ghost:hover{background:rgba(255,255,255,.18)!important}
+@media(max-width:540px){#landing #nl .nl-price-row{flex-direction:column}#landing #nl .nl-price-num{font-size:3.2rem}#landing #nl .nl-price-num.small{font-size:2.2rem}}
+/* boutons : mêmes reflets que la barre */
+#landing #nl .nl-btn{position:relative;overflow:hidden;font-weight:600;letter-spacing:.005em;transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .2s}
+#landing #nl .nl-btn:active{transform:scale(.97)}
+#landing #nl .nl-btn-red,#landing #nl .nl-btn.red{background:linear-gradient(180deg,#ff4a5f,#d1001b 52%,#a60014)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 2px 0 rgba(255,255,255,.4) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 16px 34px -12px rgba(226,0,26,.9),0 0 0 1px rgba(0,0,0,.4)!important;color:#fff!important}
+#landing #nl .nl-btn-white{background:linear-gradient(180deg,#ffffff,#e4e5ea)!important;color:#0b0b0e!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 2px 0 #fff inset,0 -1px 0 rgba(0,0,0,.12) inset,0 14px 30px -14px rgba(255,255,255,.45),0 0 0 1px rgba(0,0,0,.35)!important}
+#landing #nl .nl-btn.ghost{background:var(--g-spec) 50% 0/calc(100% - 28px) 1px no-repeat,var(--g-bg)!important;border:1px solid var(--g-bd)!important;box-shadow:var(--g-sh)!important;color:#fff!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#landing #nl .li-btn{background:linear-gradient(180deg,#ff4a5f,#c4001a)!important;box-shadow:0 1px 0 rgba(255,255,255,.4) inset!important;border-radius:12px!important}
+/* ═══ vrais téléphones ═══ */
+#landing #nl .nl-fan{height:clamp(360px,106vw,560px)!important}
+#landing #nl .nl-phone.p1,#landing #nl .nl-phone.p3{width:clamp(112px,34vw,185px)!important}
+#landing #nl .nl-phone.p2{width:clamp(140px,43vw,232px)!important;margin-left:calc(clamp(140px,43vw,232px)/-2)!important}
+#landing #nl .nl-phone{--bz:clamp(4px,1.25vw,6px);--R:clamp(28px,8.4vw,46px);aspect-ratio:9/18.4!important;padding:3px!important;border-radius:var(--R)!important;background:linear-gradient(145deg,#d3d6e0 0%,#767986 13%,#1a1b21 36%,#09090c 56%,#4a4d59 82%,#c3c6d2 100%)!important;box-shadow:0 50px 80px -28px #000,0 0 0 1px rgba(0,0,0,.85),0 0 0 2px rgba(255,255,255,.09),0 1.5px 1px rgba(255,255,255,.7) inset,0 -1px 1px rgba(0,0,0,.6) inset!important}
+#landing #nl .nl-phone::before,#landing #nl .nl-phone::after,#landing #nl .nl-phone .scr::before,#landing #nl .nl-phone .scr::after{display:none!important}
+#landing #nl .nl-phone .scr{border:var(--bz) solid #030305!important;border-radius:calc(var(--R) - 3px)!important;box-shadow:none!important;background:#000;box-sizing:border-box}
+#landing #nl .nl-phone .scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+#landing #nl .nl-phone .ph-isl{position:absolute;top:calc(var(--bz) + 6px);left:50%;width:27%;height:clamp(13px,3.8vw,19px);margin-left:-13.5%;border-radius:99px;background:#000;z-index:5;box-shadow:0 0 0 1px rgba(255,255,255,.05)}
+#landing #nl .nl-phone .ph-isl::after{content:"";position:absolute;right:14%;top:50%;width:26%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#34406b,#06070b 62%)}
+#landing #nl .nl-phone .ph-gl{position:absolute;inset:3px;border-radius:calc(var(--R) - 3px);pointer-events:none;z-index:6;background:linear-gradient(115deg,rgba(255,255,255,.17),rgba(255,255,255,.04) 22%,transparent 40%,transparent 74%,rgba(255,255,255,.07))}
+#landing #nl .nl-phone .ph-hb{position:absolute;left:50%;bottom:calc(var(--bz) + 6px);width:33%;height:4px;margin-left:-16.5%;border-radius:4px;background:#fff;mix-blend-mode:difference;z-index:5;opacity:.9}
+#landing #nl .nl-phone .ph-b{position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#2f313b,#b4b7c3);z-index:-1}
+#landing #nl .nl-phone .ph-b.a{right:-3px;top:27%;height:13%}
+#landing #nl .nl-phone .ph-b.b{left:-3px;top:17%;height:5%}
+#landing #nl .nl-phone .ph-b.c{left:-3px;top:25%;height:9%}

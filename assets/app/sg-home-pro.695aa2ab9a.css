@@ -1,0 +1,267 @@
+
+/* ══════════════════════════════════════════════════════════════════════
+   Strass Go · HOME PRO — design premium page d'accueil post-auth v1
+   Glassmorphism, micro-animations, hover tactile, gradient texte.
+   Scopé 100% sous body:not(.light) #view-home pour zéro impact ailleurs.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── variables locales premium ── */
+body:not(.light) #view-home{
+  --sgp-ease:cubic-bezier(.22,1,.36,1);
+  --sgp-ease2:cubic-bezier(.32,.72,0,1);
+  --sgp-glass:rgba(255,255,255,.045);
+  --sgp-glass2:rgba(255,255,255,.08);
+  --sgp-bd:rgba(255,255,255,.10);
+  --sgp-bd2:rgba(255,255,255,.18);
+  --sgp-sh:0 8px 32px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.06) inset;
+  --sgp-sh2:0 16px 48px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.10) inset;
+  --sgp-red:#e2001a;
+  --sgp-red-glow:rgba(226,0,26,.35)
+}
+
+/* ── header UBH : glassmorphism ── */
+body:not(.light) #view-home .ubh-top{
+  background:rgba(0,0,0,.55)!important;
+  backdrop-filter:blur(28px) saturate(200%)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(200%)!important;
+  border-bottom:1px solid rgba(255,255,255,.07)!important;
+  box-shadow:0 2px 24px rgba(0,0,0,.4)!important
+}
+
+/* ── logo STRASS GO : gradient rouge → blanc ── */
+body:not(.light) #view-home .hx-logo.ubh-logo{
+  background:linear-gradient(135deg,#ff3b4f 0%,var(--sgp-red) 50%,#fff 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  filter:drop-shadow(0 0 12px var(--sgp-red-glow))!important;
+  letter-spacing:-.03em!important
+}
+
+/* ── CTS live badge : glassmorphism subtil ── */
+body:not(.light) #view-home .hx-cts{
+  background:rgba(255,255,255,.06)!important;
+  backdrop-filter:blur(16px) saturate(160%)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(160%)!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 2px 12px rgba(0,0,0,.3)!important;
+  border-radius:999px!important;
+  transition:transform .2s var(--sgp-ease),box-shadow .2s!important
+}
+body:not(.light) #view-home .hx-cts:hover{
+  transform:scale(1.04)!important;
+  box-shadow:0 4px 20px rgba(0,0,0,.45)!important
+}
+
+/* ── EKG animation : pulse rouge Strasbourg ── */
+body:not(.light) #view-home .ekg-run{
+  stroke:var(--sgp-red)!important;
+  filter:drop-shadow(0 0 4px rgba(226,0,26,.8))!important
+}
+
+/* ── greeting + titre : typographie premium ── */
+body:not(.light) #view-home .ubh-hello{
+  font-size:14px!important;
+  font-weight:600!important;
+  letter-spacing:.08em!important;
+  text-transform:uppercase!important;
+  color:rgba(255,255,255,.45)!important;
+  animation:sgp-fade-up .6s var(--sgp-ease) both
+}
+body:not(.light) #view-home .ubh-title{
+  font-size:clamp(28px,8vw,38px)!important;
+  font-weight:900!important;
+  letter-spacing:-.04em!important;
+  line-height:1.08!important;
+  background:linear-gradient(135deg,#ffffff 0%,rgba(255,255,255,.88) 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  filter:drop-shadow(0 2px 24px rgba(0,0,0,.5))!important;
+  animation:sgp-fade-up .65s .08s var(--sgp-ease) both
+}
+
+/* ── barre de recherche : glassmorphism + ring focus ── */
+body:not(.light) #view-home .ubh-search{
+  background:rgba(255,255,255,.06)!important;
+  backdrop-filter:blur(20px) saturate(180%)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(180%)!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 4px 24px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.08) inset!important;
+  border-radius:18px!important;
+  transition:box-shadow .22s var(--sgp-ease),border-color .22s,transform .18s var(--sgp-ease)!important
+}
+body:not(.light) #view-home .ubh-search:focus-within{
+  border-color:rgba(255,255,255,.28)!important;
+  box-shadow:0 6px 32px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.12),0 1px 0 rgba(255,255,255,.12) inset!important;
+  transform:translateY(-1px)!important
+}
+
+/* ── chips / filtres : pilules glassmorphism ── */
+body:not(.light) #view-home .ubh-chip,
+body:not(.light) #view-home .cts-filter-btn{
+  background:rgba(255,255,255,.07)!important;
+  backdrop-filter:blur(12px)!important;
+  -webkit-backdrop-filter:blur(12px)!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.3)!important;
+  transition:transform .18s var(--sgp-ease),background .18s,box-shadow .18s!important
+}
+body:not(.light) #view-home .ubh-chip:hover,
+body:not(.light) #view-home .cts-filter-btn:hover{
+  transform:translateY(-2px) scale(1.03)!important;
+  background:rgba(255,255,255,.12)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.45)!important
+}
+body:not(.light) #view-home .ubh-chip:active,
+body:not(.light) #view-home .cts-filter-btn:active{transform:scale(.95)!important}
+
+/* ── tiles transport : glassmorphism + hover lift ── */
+body:not(.light) #view-home .ubh-tile{
+  background:rgba(255,255,255,.045)!important;
+  backdrop-filter:blur(20px) saturate(160%)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(160%)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  box-shadow:0 4px 24px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.07) inset!important;
+  border-radius:18px!important;
+  transition:transform .25s var(--sgp-ease),box-shadow .25s var(--sgp-ease),border-color .2s!important
+}
+body:not(.light) #view-home .ubh-tile:hover{
+  transform:translateY(-3px) scale(1.015)!important;
+  box-shadow:0 12px 40px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.12) inset!important;
+  border-color:rgba(255,255,255,.18)!important
+}
+body:not(.light) #view-home .ubh-tile:active{transform:scale(.97)!important}
+
+/* ── picto transport actif : halo rouge ── */
+body:not(.light) #view-home .ubh-mode.on .ubh-mode-ic,
+body:not(.light) #view-home .ubh-mode[aria-selected="true"] .ubh-mode-ic{
+  box-shadow:0 0 0 1px rgba(226,0,26,.5),0 4px 16px rgba(226,0,26,.25)!important
+}
+
+/* ── CTA Services Strasbourg : glassmorphism + bordure rouge top ── */
+body:not(.light) #view-home .sgu-home .sgu-cta{
+  background:rgba(255,255,255,.045)!important;
+  backdrop-filter:blur(24px) saturate(160%)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(160%)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  border-top:2px solid rgba(226,0,26,.6)!important;
+  box-shadow:0 4px 32px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.07) inset!important;
+  border-radius:20px!important;
+  transition:transform .25s var(--sgp-ease),box-shadow .25s!important
+}
+body:not(.light) #view-home .sgu-home .sgu-cta:hover{
+  transform:translateY(-3px) scale(1.012)!important;
+  box-shadow:0 14px 44px rgba(0,0,0,.65),0 4px 16px rgba(226,0,26,.12) inset!important
+}
+body:not(.light) #view-home .sgu-home .sgu-cta:active{transform:scale(.97)!important}
+
+/* ── icône rouge dans le CTA ── */
+body:not(.light) #view-home .sgu-home .sgu-cta-ic{
+  background:linear-gradient(135deg,#f0102c 0%,var(--sgp-red) 60%,#9e0010 100%)!important;
+  box-shadow:0 6px 20px rgba(226,0,26,.5)!important;
+  transition:transform .2s var(--sgp-ease),box-shadow .2s!important
+}
+body:not(.light) #view-home .sgu-home .sgu-cta:hover .sgu-cta-ic{
+  transform:scale(1.08) rotate(-3deg)!important;
+  box-shadow:0 10px 28px rgba(226,0,26,.65)!important
+}
+
+/* ── résultats home : entrée en cascade ── */
+body:not(.light) #view-home .home-result{
+  background:rgba(255,255,255,.045)!important;
+  backdrop-filter:blur(16px) saturate(140%)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(140%)!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  box-shadow:0 3px 16px rgba(0,0,0,.4)!important;
+  border-radius:14px!important;
+  transition:transform .22s var(--sgp-ease),box-shadow .22s,border-color .2s!important;
+  animation:sgp-fade-up .5s var(--sgp-ease) both
+}
+body:not(.light) #view-home .home-result:hover{
+  transform:translateY(-2px)!important;
+  border-color:rgba(255,255,255,.16)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.55)!important
+}
+
+/* ── sections titres h2 : accent rouge fin ── */
+body:not(.light) #view-home .ubh-sec-h h2::after{
+  content:''!important;
+  display:block!important;
+  width:28px!important;
+  height:2px!important;
+  background:var(--sgp-red)!important;
+  margin-top:5px!important;
+  border-radius:2px!important;
+  opacity:.8!important
+}
+
+/* ── hx-parking-block : glassmorphism + accent rouge ── */
+body:not(.light) #view-home #hx-parking-block,
+body:not(.light) #view-home .hx-pk-wrap{
+  background:rgba(255,255,255,.042)!important;
+  backdrop-filter:blur(20px) saturate(160%)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(160%)!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  box-shadow:0 4px 24px rgba(0,0,0,.45)!important;
+  border-radius:18px!important
+}
+body:not(.light) #view-home .hx-pk-item,
+body:not(.light) #view-home .hx-pk-row{
+  background:rgba(255,255,255,.035)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  border-radius:12px!important;
+  transition:transform .2s var(--sgp-ease),background .2s!important
+}
+body:not(.light) #view-home .hx-pk-item:hover,
+body:not(.light) #view-home .hx-pk-row:hover{
+  transform:translateX(2px)!important;
+  background:rgba(255,255,255,.07)!important
+}
+body:not(.light) #view-home .hx-pk-avail,
+body:not(.light) #view-home [class*="pk-dispo"]{
+  color:rgba(100,220,120,.9)!important;
+  text-shadow:0 0 10px rgba(100,220,120,.35)!important
+}
+body:not(.light) #view-home .hx-pk-name{
+  font-weight:700!important;
+  letter-spacing:-.02em!important
+}
+
+/* ── micro-animations entrée ── */
+@keyframes sgp-fade-up{
+  from{opacity:0;transform:translate3d(0,16px,0)}
+  to{opacity:1;transform:none}
+}
+@keyframes sgp-scale-in{
+  from{opacity:0;transform:scale(.92)}
+  to{opacity:1;transform:none}
+}
+
+/* ── entrées écran home en cascade ── */
+body:not(.light) #view-home.view.active .ubh-top{
+  animation:sgp-fade-up .4s var(--sgp-ease) both
+}
+body:not(.light) #view-home.view.active .ubh-hero{
+  animation:sgp-fade-up .45s .05s var(--sgp-ease) both
+}
+body:not(.light) #view-home.view.active .ubh-search{
+  animation:sgp-fade-up .5s .10s var(--sgp-ease) both
+}
+body:not(.light) #view-home.view.active .ubh-modes{
+  animation:sgp-fade-up .5s .15s var(--sgp-ease) both
+}
+body:not(.light) #view-home.view.active .ubh-sec{
+  animation:sgp-fade-up .5s .20s var(--sgp-ease) both
+}
+body:not(.light) #view-home.view.active #hx-parking-block,
+body:not(.light) #view-home.view.active .sgu-cta{
+  animation:sgp-fade-up .55s .25s var(--sgp-ease) both
+}
+
+/* ── 3D hero WebGL : vignette autour ── */
+body:not(.light) #view-home #sxm-home{
+  mask-image:radial-gradient(ellipse 85% 80% at 50% 50%,black 60%,transparent 100%)!important;
+  -webkit-mask-image:radial-gradient(ellipse 85% 80% at 50% 50%,black 60%,transparent 100%)!important
+}
+
