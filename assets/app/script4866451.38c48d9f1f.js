@@ -6,7 +6,7 @@
   function escH(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
   /* ══════════════════════════════════════════════
-     MÉTÉO — open-meteo.com (libre, aucun token)
+     MÉTÉO - open-meteo.com (libre, aucun token)
      Coordonnées Strasbourg : 48.5734° N, 7.7521° E
   ══════════════════════════════════════════════ */
   var METEO_URL = "https://api.open-meteo.com/v1/forecast?latitude=48.5734&longitude=7.7521" +
@@ -72,7 +72,7 @@
   }
 
   /* ══════════════════════════════════════════════
-     PARKINGS P+R — data.strasbourg.eu
+     PARKINGS P+R - data.strasbourg.eu
      Mise à jour toutes les 3 min par la ville
   ══════════════════════════════════════════════ */
   /* Même jeu de données et mêmes champs que la carte (nom_parking · libre · total · etat_descriptif…).
@@ -167,7 +167,7 @@
   }
 
   /* ══════════════════════════════════════════════
-     VELHOP — GBFS Nextbike
+     VELHOP - GBFS Nextbike
      Vélos en libre-service Strasbourg
   ══════════════════════════════════════════════ */
   var GBFS_STATUS = "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ae/en/station_status.json";
@@ -237,7 +237,7 @@
 })();
 
 
-/* ══ FAQ PAGE — open / close / accordion ══ */
+/* ══ FAQ PAGE - open / close / accordion ══ */
 function openFaqPage(){
   try{
     var el=document.getElementById('sg-faq-page');

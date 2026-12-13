@@ -97,7 +97,7 @@
           msgs.forEach(function(msg){
             if(!msg) return;
 
-            // Extraire le texte du message — SIRI general-message a plusieurs structures
+            // Extraire le texte du message - SIRI general-message a plusieurs structures
             var txt = "";
 
             // Structure 1 : msg.Content.Message[].MessageText
@@ -108,7 +108,7 @@
               if(Array.isArray(msgArr)){
                 txt = msgArr.map(function(m){
                   return deepStr(m && (m.MessageText || m.messageText || m));
-                }).filter(Boolean).join(" — ");
+                }).filter(Boolean).join(" - ");
               } else if(msgArr){
                 txt = deepStr(msgArr.MessageText || msgArr.messageText || msgArr);
               }
@@ -194,7 +194,7 @@
       if(v["value"]) return String(v["value"]);
       if(v["_"]) return String(v["_"]);
       // Tableau → concaténer
-      if(Array.isArray(v)) return v.map(deepStr).filter(Boolean).join(" — ");
+      if(Array.isArray(v)) return v.map(deepStr).filter(Boolean).join(" - ");
       // Dernier recours : JSON mais filtrer les "[object Object]"
       var s = JSON.stringify(v);
       return (s && s !== "{}") ? "" : ""; // objet inconnu → on l'ignore
@@ -238,7 +238,7 @@
       banner.className += " ok";
       banner.innerHTML =
         '<span class="cts-sb-dot ok"></span>'+
-        '<span class="cts-sb-txt">Trafic normal — aucune perturbation détectée</span>'+
+        '<span class="cts-sb-txt">Trafic normal - aucune perturbation détectée</span>'+
         '<span class="cts-sb-time">'+fmtTime(data.ts)+'</span>';
     } else {
       var icons = { disruption:"🚨", works:"🚧", delay:"⏱", event:"📢", info:"ℹ️" };

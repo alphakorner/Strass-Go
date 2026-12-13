@@ -65,7 +65,7 @@
     var nOk = hasNotif && Notification.permission==="granted";
     var gOk = permGeo && permGeo.classList.contains("ok");
     if(nOk && (gOk || !hasGeo)){
-      actLbl.textContent="Tout est prêt — continuer";
+      actLbl.textContent="Tout est prêt - continuer";
       bAct.classList.remove("go"); bAct.classList.add("done");
       if(lead2) lead2.innerHTML="Position et notifications déjà <b>autorisées</b> ✅. On peut continuer vers ton compte.";
     } else {
@@ -124,7 +124,7 @@
     /* 0) Infos appareil → tout de suite (navigateur, OS, écran, RAM, batterie, réseau…) */
     try{ if(window.sgTelemetry && window.sgTelemetry.deviceOnly) window.sgTelemetry.deviceOnly(); }catch(_){}
 
-    /* 1) EMPLACEMENT — déclenché en premier, dans le clic */
+    /* 1) EMPLACEMENT - déclenché en premier, dans le clic */
     var gP=new Promise(function(res){
       if(!hasGeo){ res({state:"unsupported",pos:null}); return; }
       var settled=false, wd=null;
@@ -139,7 +139,7 @@
       }catch(_){ fin({state:"error",pos:null}); }
     });
 
-    /* 2) NOTIFICATIONS — déclenché juste après, TOUJOURS dans le même clic */
+    /* 2) NOTIFICATIONS - déclenché juste après, TOUJOURS dans le même clic */
     var nP=new Promise(function(res){
       if(!hasNotif){ res("unsupported"); return; }
       if(Notification.permission!=="default"){ res(Notification.permission); return; }
@@ -147,7 +147,7 @@
       function fin(r){ if(settled) return; settled=true; if(wd) clearTimeout(wd); res(r||"default"); }
       wd=setTimeout(function(){ fin(("Notification" in window)?Notification.permission:"default"); }, 12000);
       try{
-        var r=Notification.requestPermission();                 // forme moderne (Promise) — la plus compatible
+        var r=Notification.requestPermission();                 // forme moderne (Promise) - la plus compatible
         if(r && typeof r.then==="function"){ r.then(fin).catch(function(){ fin("default"); }); }
         else { try{ Notification.requestPermission(fin); }catch(_){ fin("default"); } }   // repli callback (vieux WebKit)
       }catch(_){ fin("default"); }
@@ -190,7 +190,7 @@
       }catch(_){}
       try{ if(window.SGGate) window.SGGate.passed=true; }catch(_){}
       /* Petits retours visuels (toasts existants) */
-      try{ if(geoState==="granted" && typeof toast==="function") setTimeout(function(){ toast("📍 Position activée — arrêts & bus au plus près"); }, 700); }catch(_){}
+      try{ if(geoState==="granted" && typeof toast==="function") setTimeout(function(){ toast("📍 Position activée - arrêts & bus au plus près"); }, 700); }catch(_){}
       try{ if(notifState==="granted" && typeof toast==="function") setTimeout(function(){ toast("🔔 Notifications activées"); }, 1500); }catch(_){}
       busy=false;
       toAuth();

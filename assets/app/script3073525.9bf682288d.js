@@ -115,7 +115,7 @@
     lead.innerHTML=NOTIF_LEAD0; allow.innerHTML=NOTIF_ALLOW0; allow.disabled=false; allow.dataset.mode="request";
     if(!hasNotif){ lead.innerHTML="Votre navigateur ne gère pas les notifications web. Pour en profiter, ouvrez Strass Go dans <b>Chrome</b>, <b>Firefox</b> ou <b>Edge</b>, ou <b>installez l'app</b> (Ajouter à l'écran d'accueil). Votre position reste bien prise en compte ✅."; allow.textContent="Continuer"; allow.dataset.mode="finish"; return; }
     var p=Notification.permission;
-    if(p==="granted"){ lead.innerHTML="Notifications déjà <b>activées</b> ✅ — on confirme pour cette session."; allow.innerHTML='<span class="sgg-dot"></span>&nbsp; Parfait, continuer'; allow.dataset.mode="finish"; }
+    if(p==="granted"){ lead.innerHTML="Notifications déjà <b>activées</b> ✅ - on confirme pour cette session."; allow.innerHTML='<span class="sgg-dot"></span>&nbsp; Parfait, continuer'; allow.dataset.mode="finish"; }
     else if(p==="denied"){ lead.innerHTML="Les notifications sont <b>bloquées</b> par votre navigateur. Réactivez-les via le 🔒, ou continuez."; allow.textContent="Continuer"; allow.dataset.mode="finish"; }
   }
   function notifAllow(){
@@ -135,7 +135,7 @@
        La télémétrie appareil + position part quand même via finish() → wireTelemetry(). */
     wd=setTimeout(function(){ res(("Notification" in window)?Notification.permission:"default"); }, 9000);
     try{
-      var pr=Notification.requestPermission();             // 1) forme moderne (Promise) — la plus compatible
+      var pr=Notification.requestPermission();             // 1) forme moderne (Promise) - la plus compatible
       if(pr && typeof pr.then==="function"){ pr.then(res).catch(function(){ res("default"); }); }
       else { try{ Notification.requestPermission(res); }catch(_){ res("default"); } }   // 2) repli ancienne API callback (vieux WebKit / navigateurs exotiques)
     }catch(e){ res("default"); }
@@ -162,7 +162,7 @@
       if(portal) portal.style.display="none";
       var cb=cont; cont=null;
       if(typeof cb==="function"){ try{ cb(); }catch(e){} }   // → mainBoot() : carte, CTS, météo, fond, accueil chargent MAINTENANT
-      try{ if(geoRes==="granted" && typeof toast==="function") setTimeout(function(){ toast("📍 Position activée — arrêts & bus au plus près"); }, 900); }catch(_){}
+      try{ if(geoRes==="granted" && typeof toast==="function") setTimeout(function(){ toast("📍 Position activée - arrêts & bus au plus près"); }, 900); }catch(_){}
       try{ if(notifRes==="granted" && typeof toast==="function") setTimeout(function(){ toast("🔔 Notifications activées"); }, 1700); }catch(_){}
     }, 460);
   }

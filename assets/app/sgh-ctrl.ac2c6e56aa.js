@@ -1,6 +1,6 @@
 
 /* ════════════════════════════════════════════════════════════════════════════
-   CONSOLE ADMIN v96 — tableau de bord d'accueil + En direct + Connexions +
+   CONSOLE ADMIN v96 - tableau de bord d'accueil + En direct + Connexions +
    Mise à jour / journal Supabase + Bloc-notes + Santé système.
    ▸ AUCUNE modification SQL : lecture/écriture dans la table EXISTANTE auth_events,
      présence « en direct » via Realtime Broadcast (aucune table), notes en local.
@@ -65,7 +65,7 @@ function ver(){ return String(window.SG_APP_VERSION||""); }
 function sbUrl(){ try{ return (typeof SB_URL!=="undefined")?SB_URL:""; }catch(e){ return ""; } }
 function sbKey(){ try{ return (typeof SB_KEY!=="undefined")?SB_KEY:""; }catch(e){ return ""; } }
 
-/* ═════════ 1. SIGNAL « EN DIRECT » (tous les appareils) — Realtime Broadcast HTTP, aucune table ═════════
+/* ═════════ 1. SIGNAL « EN DIRECT » (tous les appareils) - Realtime Broadcast HTTP, aucune table ═════════
    Envoie un petit signal pseudonymisé (pas d'email en clair) toutes les 60 s quand l'app est visible. */
 var HB={t0:now(),last:0,view:"",ok:null,st:0,fails:0};
 function ping(ev){
@@ -92,7 +92,7 @@ function hbStart(){
   window.addEventListener("pagehide",function(){ ping("bye"); });
 }
 
-/* ═════════ 2. JOURNAL DES ACCÈS (table EXISTANTE auth_events — aucun SQL) ═════════ */
+/* ═════════ 2. JOURNAL DES ACCÈS (table EXISTANTE auth_events - aucun SQL) ═════════ */
 function evIns(type,email,prov){
   var c=sb(); if(!c) return Promise.resolve(false);
   try{ return Promise.resolve(c.from("auth_events").insert({type:type,email:email?String(email).trim().toLowerCase():null,provider:prov||null})).then(function(r){ return !(r&&r.error); },function(){ return false; }); }catch(e){ return Promise.resolve(false); }
@@ -190,7 +190,7 @@ function renderDash(){
   ev.forEach(function(r){ if(r.type==="login"||r.type==="visit"){ var j=idx[dayKey(r.created_at)]; if(j!=null) days[j].b++; } });
   var mx=Math.max(1,Math.max.apply(null,days.map(function(x){ return Math.max(x.a,x.b); })));
   var bars=$("sgh-bars"); if(bars) bars.innerHTML=days.map(function(x,j){
-    return '<div class="sgh-bar" title="'+esc(x.d.toLocaleDateString("fr-FR"))+' — '+x.a+' inscription(s), '+x.b+' connexion(s)"><i class="a" style="height:'+Math.max(2,Math.round(x.a/mx*100))+'%;animation-delay:'+(j*28)+'ms"></i><i class="b" style="height:'+Math.max(2,Math.round(x.b/mx*100))+'%;animation-delay:'+(j*28+60)+'ms"></i></div>';
+    return '<div class="sgh-bar" title="'+esc(x.d.toLocaleDateString("fr-FR"))+' - '+x.a+' inscription(s), '+x.b+' connexion(s)"><i class="a" style="height:'+Math.max(2,Math.round(x.a/mx*100))+'%;animation-delay:'+(j*28)+'ms"></i><i class="b" style="height:'+Math.max(2,Math.round(x.b/mx*100))+'%;animation-delay:'+(j*28+60)+'ms"></i></div>';
   }).join("");
   var dl=$("sgh-days"); if(dl) dl.innerHTML=days.map(function(x,j){ return '<span>'+((j%2===1||j===13)?x.d.getDate():"")+'</span>'; }).join("");
   /* appareils */
@@ -417,7 +417,7 @@ function pageMaj(){
   h+='<h3 class="sgh-sec sgh-ttl" style="margin-top:2px">Version de l\'app</h3><div class="sgh-card" id="sgh-ver"><div class="sgh-empty"><span class="e">⏳</span>Lecture…</div></div>';
   h+='<h3 class="sgh-sec sgh-ttl">Test Supabase <small>lecture · écriture · temps réel</small></h3><div class="sgh-card"><div style="font-size:12.5px;color:var(--mt);line-height:1.5">Vérifie en conditions réelles que l\'app parle bien à Supabase : lecture des comptes, lecture et écriture du journal, canal temps réel, signal « en direct ». Aucun changement de structure.</div>'
     +'<div class="sgh-btns"><button class="sgh-btn bl" type="button" data-a="sbtest">🧪 Lancer le test</button></div>'
-    +'<div class="sgh-con" id="sgh-sbcon-w" style="display:none"><div class="sgh-con-bar"><i></i><i></i><i></i><b>supabase — test</b></div><div class="sgh-con-body" id="sgh-sbcon"></div></div></div>';
+    +'<div class="sgh-con" id="sgh-sbcon-w" style="display:none"><div class="sgh-con-bar"><i></i><i></i><i></i><b>supabase - test</b></div><div class="sgh-con-body" id="sgh-sbcon"></div></div></div>';
   h+='<h3 class="sgh-sec sgh-ttl">Journal des requêtes <small>cet appareil</small></h3><div class="sgh-card" id="sgh-net"></div>';
   h+='<h3 class="sgh-sec sgh-ttl">Historique serveur <small>auth_events</small></h3><div class="sgh-card" id="sgh-srv"><div class="sgh-empty"><span class="e">⏳</span>Chargement…</div></div>';
   h+='<h3 class="sgh-sec sgh-ttl">Nouveautés v'+esc(ver())+'</h3><div class="sgh-card" style="font-size:12.5px;line-height:1.6;color:#d6deee">'
@@ -440,7 +440,7 @@ function verRender(){
       +'<div class="sgh-kv"><span>Cache</span><b>'+esc(o.caches.join(", ")||"aucun")+'</b></div>'
       +'<div class="sgh-kv"><span>Vérifié à</span><b>'+esc(hm(VERS.at))+'</b></div>'
       +'<div class="sgh-btns"><button class="sgh-btn ln" type="button" data-a="vcheck">🔍 Vérifier</button><button class="sgh-btn bl" type="button" data-a="vtest">🧪 Tester la MAJ</button><button class="sgh-btn" type="button" data-a="vinstall">⚡ Installer maintenant</button></div>'
-      +'<div class="sgh-con" id="sgh-vcon-w" style="display:none"><div class="sgh-con-bar"><i></i><i></i><i></i><b>update — test</b></div><div class="sgh-con-body" id="sgh-vcon"></div></div>'
+      +'<div class="sgh-con" id="sgh-vcon-w" style="display:none"><div class="sgh-con-bar"><i></i><i></i><i></i><b>update - test</b></div><div class="sgh-con-body" id="sgh-vcon"></div></div>'
       +'<p class="sgh-note-i">« Installer maintenant » vide le cache hors-ligne et recharge la dernière version publiée. Le compte, les favoris et les réglages sont conservés.</p>';
   });
 }
@@ -455,7 +455,7 @@ function vTest(){
     return navigator.serviceWorker.getRegistration().then(function(reg){ if(!reg){ C.line("w","! aucun service worker enregistré (normal en local)"); return; }
       C.line("d","· recherche d'une mise à jour du service worker…");
       return reg.update().then(function(){ C.line(reg.installing||reg.waiting?"w":"g",reg.installing?"→ nouvelle version en cours d'installation":(reg.waiting?"→ nouvelle version prête (appliquée au rechargement)":"✓ service worker à jour")); }); }); })
-  .then(function(){ C.line("g","✓ test terminé — aucune modification effectuée"); })
+  .then(function(){ C.line("g","✓ test terminé - aucune modification effectuée"); })
   .catch(function(e){ C.line("r","✗ "+String((e&&e.message)||e)); });
 }
 function vInstall(){

@@ -1,5 +1,5 @@
 
-/* ══ RÉGLAGES Strass Go — panneau « Oxygen » (design importé) · vrais réglages 100% client ══
+/* ══ RÉGLAGES Strass Go - panneau « Oxygen » (design importé) · vrais réglages 100% client ══
    Recherche filtrante live · bloc identité (compte) · groupes de réglages réels.
    Aucune dépendance Supabase/Worker : préférences en localStorage + hooks app existants.
    @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg */
@@ -46,7 +46,7 @@
     var jobs=[];
     try{ if(window.caches&&caches.keys) jobs.push(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); })); }catch(e){}
     try{ if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(x){ return x.unregister(); })); })); }catch(e){}
-    try{ if(typeof toast==="function") toast("🧹 Cache vidé — rechargement…"); }catch(e){}
+    try{ if(typeof toast==="function") toast("🧹 Cache vidé - rechargement…"); }catch(e){}
     if(jobs.length) Promise.all(jobs).then(done, done); else done();
     setTimeout(done, 1200);
   }
@@ -60,7 +60,7 @@
     var bg=document.createElement("div"); bg.id="sggeo-bg"; bg.className="sggeo-bg";
     var cells=Object.keys(lib).map(function(k){ return '<button type="button" class="sggeo-cell'+(k===cur?" on":"")+'" data-k="'+k+'"><span class="sggeo-ic">'+lib[k].svg+'</span><span class="sggeo-lb">'+lib[k].label+'</span></button>'; }).join("");
     bg.innerHTML='<div class="sggeo-card"><div class="sggeo-h"><b>Mon curseur GPS</b><button type="button" class="sggeo-x" id="sggeo-x" aria-label="Fermer">&times;</button></div>'
-      +'<p class="sggeo-sub">Choisis l\'icône de ta position sur la carte — elle pivote avec ton cap, comme un vrai GPS.</p>'
+      +'<p class="sggeo-sub">Choisis l\'icône de ta position sur la carte - elle pivote avec ton cap, comme un vrai GPS.</p>'
       +'<div class="sggeo-grid">'+cells+'</div></div>';
     document.body.appendChild(bg);
     requestAnimationFrame(function(){ bg.classList.add("show"); });
@@ -90,7 +90,7 @@
     ]},
     { title:"Abonnement", items:[
       { id:"prem", icon:I.star, label:"Strass Go Premium", kind:"nav", value:premLabel, accent:premActive,
-        onClick:function(){ if(premActive()){ try{ if(typeof toast==="function") toast("✦ Premium actif — merci !"); }catch(e){} } else { try{ if(window.sgPaywall) window.sgPaywall("les caméras en direct"); }catch(e){} } } }
+        onClick:function(){ if(premActive()){ try{ if(typeof toast==="function") toast("✦ Premium actif - merci !"); }catch(e){} } else { try{ if(window.sgPaywall) window.sgPaywall("les caméras en direct"); }catch(e){} } } }
     ]},
     { title:"Données", items:[
       { id:"clear", icon:I.broom, label:"Vider le cache & recharger", kind:"action", onClick:clearCache },

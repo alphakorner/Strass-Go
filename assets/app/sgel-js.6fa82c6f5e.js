@@ -1,5 +1,5 @@
 
-/* ════════ v85 — ENTRÉE DANS L'APP APRÈS AUTHENTIFICATION ════════
+/* ════════ v85 - ENTRÉE DANS L'APP APRÈS AUTHENTIFICATION ════════
    Bug corrigé : le moteur sgauth2 appelait window.sgEnterAfterAuth / window.sgxEnterApp qui n'étaient JAMAIS exposées
    → repli sur sgShowPage("map") → la landing d'avant connexion restait affichée.
    Désormais : loader logo (0,4 s) → landing masquée → app démarrée si besoin → vue ACCUEIL de l'app. */

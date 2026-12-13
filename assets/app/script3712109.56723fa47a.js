@@ -1,5 +1,5 @@
 
-/* ══ PREMIUM Strass Go — gating + paywall + retour paiement Revolut (100% client) ══ */
+/* ══ PREMIUM Strass Go - gating + paywall + retour paiement Revolut (100% client) ══ */
 (function(){
   "use strict";
   var PAY_API = "https://strassgo-pay.REMPLACE-TON-SOUSDOMAINE.workers.dev"; /* ← METS L'URL DE TON WORKER ICI */
@@ -26,7 +26,7 @@
   window.addEventListener("sg:account-hydrated",function(){ try{ loadLocal(); renderCard(); sync(); }catch(e){} });
   function setUntil(ms){ state.until=ms||0; state.active=state.until>Date.now(); saveLocal(); renderCard(); }
   function daysLeft(){ return Math.max(0, Math.ceil((state.until-Date.now())/86400000)); }
-  /* ── Codes promo (empreintes SHA-256 — les codes ne sont JAMAIS en clair dans le client ; le Worker garde les vrais codes) ── */
+  /* ── Codes promo (empreintes SHA-256 - les codes ne sont JAMAIS en clair dans le client ; le Worker garde les vrais codes) ── */
   var LIFE_UNTIL = Date.UTC(2099,11,31,23,59,59);
   var VIP_HASH = ["4c8f2381fce540971451bf2e8e4d24e27c91e21fc5d88bf7f31f085ef9f7b9ee","b93c6fc16d54e829fb09230ebbd1eef265c0547036251881b97422e6bf3e50c4"];
   var DISC_HASH = { "f40ce4da30461a4063e9c96aa7451c469db07807622cb0b2b304b50f9ced7241": 5 };
@@ -41,12 +41,12 @@
     if(VIP_HASH.indexOf(h)>=0){
       setUntil(LIFE_UNTIL); setPromo({code:code,kind:"vip",ts:Date.now()});
       try{ var em=email(); if(em && !cfgMissing()) fetch(PAY_API+"/redeem",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,code:code})}).catch(function(){}); }catch(e){}
-      codeMsg("✦ Accès VIP activé — gratuit à vie !","ok"); toastSafe("✦ Accès VIP activé — à vie !");
+      codeMsg("✦ Accès VIP activé - gratuit à vie !","ok"); toastSafe("✦ Accès VIP activé - à vie !");
       setTimeout(closePaywall,1000); return;
     }
     if(DISC_HASH[h]){ var pct=DISC_HASH[h];
       setPromo({code:code,kind:"discount",discount:pct,ts:Date.now()});
-      codeMsg("✓ Code -"+pct+"% appliqué — déduit au paiement.","ok"); toastSafe("Code -"+pct+"% appliqué"); renderCard(); return;
+      codeMsg("✓ Code -"+pct+"% appliqué - déduit au paiement.","ok"); toastSafe("Code -"+pct+"% appliqué"); renderCard(); return;
     }
     codeMsg("Code invalide.","err");
   }
@@ -54,7 +54,7 @@
     var p=getPromo(); setPromo(null);
     if(p && p.kind==="vip"){
       try{ var em=email(); if(em && !cfgMissing()) fetch(PAY_API+"/revoke",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em})}).catch(function(){}); }catch(e){}
-      setUntil(0); toastSafe("Accès VIP retiré — compte repassé en gratuit.");
+      setUntil(0); toastSafe("Accès VIP retiré - compte repassé en gratuit.");
     } else { toastSafe("Code retiré."); }
     renderCard();
   }
@@ -74,8 +74,8 @@
       /* order id : param de retour Revolut (_rp_oid / rev_order / order_id) sinon repli sur celui mémorisé au moment du paiement */
       var oid=u.searchParams.get("rev_order")||u.searchParams.get("order_id")||u.searchParams.get("_rp_oid");
       if(!oid){ try{ oid=localStorage.getItem("sg_pay_oid")||null; }catch(e){} }
-      if(oid && !cfgMissing()){ try{ var r=await fetch(PAY_API+"/verify?order="+encodeURIComponent(oid)+(em?("&email="+encodeURIComponent(em)):"")); var j=await r.json(); if(j&&j.premium&&j.until){ setUntil(new Date(j.until).getTime()); try{ localStorage.removeItem("sg_pay_oid"); }catch(e){} toastSafe("✦ Premium activé — merci !"); } }catch(e){} }
-      if(paid && !cfgMissing()){ var n=0,iv=setInterval(async function(){ n++; await sync(); if(state.active){ clearInterval(iv); try{ localStorage.removeItem("sg_pay_oid"); }catch(e){} toastSafe("✦ Premium activé — merci !"); } else if(n>=6) clearInterval(iv); },2500); }
+      if(oid && !cfgMissing()){ try{ var r=await fetch(PAY_API+"/verify?order="+encodeURIComponent(oid)+(em?("&email="+encodeURIComponent(em)):"")); var j=await r.json(); if(j&&j.premium&&j.until){ setUntil(new Date(j.until).getTime()); try{ localStorage.removeItem("sg_pay_oid"); }catch(e){} toastSafe("✦ Premium activé - merci !"); } }catch(e){} }
+      if(paid && !cfgMissing()){ var n=0,iv=setInterval(async function(){ n++; await sync(); if(state.active){ clearInterval(iv); try{ localStorage.removeItem("sg_pay_oid"); }catch(e){} toastSafe("✦ Premium activé - merci !"); } else if(n>=6) clearInterval(iv); },2500); }
       if(oid||paid){ u.searchParams.delete("rev_order"); u.searchParams.delete("order_id"); u.searchParams.delete("_rp_oid"); u.searchParams.delete("paid"); history.replaceState(null,"",u.toString()); }
     }catch(e){}
   }
@@ -148,7 +148,7 @@
     if(!card){ card=document.createElement("div"); card.id="sgprem-card"; card.className="sgprem-card"; host.insertBefore(card, host.firstChild); }
     card.classList.toggle("on", state.active);
     var _p=getPromo(), _safe=_p?String(_p.code||"").replace(/[<>&"]/g,""):"";
-    var promoRow=_p?('<div class="sgprem-promo"><div class="l"><b>'+(_p.kind==="vip"?"✦ Accès VIP — à vie":("Code −"+(_p.discount||5)+"%"))+'</b><span>Code : '+_safe+'</span></div><button type="button" id="sgprem-unpromo">Retirer</button></div>'):"";
+    var promoRow=_p?('<div class="sgprem-promo"><div class="l"><b>'+(_p.kind==="vip"?"✦ Accès VIP - à vie":("Code −"+(_p.discount||5)+"%"))+'</b><span>Code : '+_safe+'</span></div><button type="button" id="sgprem-unpromo">Retirer</button></div>'):"";
     if(state.active){
       if(isLifetime()){
         card.innerHTML='<div class="sgprem-h"><span class="ic">✦</span><b>Premium à vie<span>Accès VIP illimité · aucun paiement</span></b></div>'

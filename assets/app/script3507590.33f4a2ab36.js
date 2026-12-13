@@ -10,7 +10,7 @@
   var ODS_V1   = "https://data.strasbourg.eu/api/records/1.0/search/?dataset=";
 
   var SOURCES = [
-    /* — TRANSPORT — */
+    /* - TRANSPORT - */
     { id:"cts", kind:"native", group:"Transport", label:"Réseau CTS", emoji:"🚊", color:"#d90d24", live:true,
       sub:"Trams, bus & arrêts en temps réel", defOn:true },
     { id:"pr", kind:"native", group:"Transport", label:"Parkings-relais P+R", emoji:"🅿️", color:"#1fd99a", live:false,
@@ -23,7 +23,7 @@
       sub:"Aménagements cyclables (BNAC)", max:400,
       title:/nom|libelle|voie|route|type|amenagement|name/i },
 
-    /* — TRAFIC — */
+    /* - TRAFIC - */
     { id:"sirac_flux_trafic", kind:"ods", group:"Trafic", label:"Trafic SIRAC", emoji:"🚗", color:"#ff5a4d", type:"both", live:true,
       sub:"Flux de circulation en direct", max:400,
       title:/nom|libelle|route|voie|troncon|axe|name|tron/i,
@@ -37,10 +37,10 @@
       title:/nom_parking|nom|libelle|name|parking/i,
       metric:{ value:/libre|dispo|available|restant|free|place_dispo/i, total:/total|capacit|max|nombre_total|capacity/i, label:"places", state:/etat|statut|ouvert|descriptif/i } },
 
-    /* — CAMÉRAS : 1 seul bouton = toutes les webcams (window.SGCAMS), pins colorés par catégorie — */
+    /* - CAMÉRAS : 1 seul bouton = toutes les webcams (window.SGCAMS), pins colorés par catégorie - */
     { id:"cam-all", kind:"cam", group:"Caméras", label:"Toutes les caméras", emoji:"📹", color:"#d90d24", live:true, cat:"__all__", sub:"1 154 webcams live · trafic, villes, montagne, mer, aéroports, gares" },
 
-    /* — LIEUX EN DIRECT — */
+    /* - LIEUX EN DIRECT - */
     { id:"duree-dattente-aux-mairies-en-temps-reel", kind:"ods", group:"Lieux en direct", label:"Attente mairies", emoji:"🏛️", color:"#ff5a4d", type:"point", live:true,
       sub:"Temps d'attente en direct", max:60,
       title:/nom|name|mairie|lieu|libelle|site|equipement/i,
@@ -54,7 +54,7 @@
       title:/nom|name|patinoire|equipement|libelle|lieu/i,
       metric:{ value:/frequentation|occupation|nombre|presence|effectif|personnes/i, total:/capacit|max|jauge/i, pct:/taux|pourcent/i, label:"présents" } },
 
-    /* — STATIONS ESSENCE (prix en direct, TOUTE l'Alsace : Bas-Rhin + Haut-Rhin) — API nationale data.economie.gouv.fr — */
+    /* - STATIONS ESSENCE (prix en direct, TOUTE l'Alsace : Bas-Rhin + Haut-Rhin) - API nationale data.economie.gouv.fr - */
     { id:"prix-des-carburants-en-france-flux-instantane-v2", kind:"ods", group:"Trafic", label:"Stations essence (prix)", emoji:"⛽", color:"#1fb6ff", type:"point", live:true,
       base:"https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/",
       where:'departement in ("Bas-Rhin","Haut-Rhin")',
@@ -102,7 +102,7 @@
     SOURCES.forEach(function(s){ if(s.kind==="ods"||s.kind==="cam") layers[s.id]=L.layerGroup(); });
     try{ buildModeSwitch(); }catch(e){ console.warn("modeswitch",e); }
     var _camRT; try{ St.map.on("moveend zoomend resize", function(){ clearTimeout(_camRT); _camRT=setTimeout(renderActiveCams,160); }); }catch(e){}
-    /* CTS actif par défaut (cœur de l'app) — reflète l'état réel */
+    /* CTS actif par défaut (cœur de l'app) - reflète l'état réel */
     active.cts = !!(St.show && (St.show.tram||St.show.bus||St.show.stops));
     if(SOURCES[0].defOn && !active.cts){ active.cts=true; setNative("cts",true); }
     syncFab(); syncRows();
@@ -309,7 +309,7 @@
       if(!document.body.classList.contains("sg-navigating")) toastSafe(s.emoji+" "+s.label+" : "+recs.length+" éléments");   // pas de toast « N éléments » pendant le guidage
     }).catch(function(err){
       setBusy(s.id,false);
-      setSub(s.id,'<span style="color:#ff8080">indisponible — réessaie</span>');
+      setSub(s.id,'<span style="color:#ff8080">indisponible - réessaie</span>');
       toastSafe("⚠️ "+s.label+" indisponible");
       console.warn("ODS "+s.id,err);
     });
@@ -407,7 +407,7 @@
     return null;
   }
 
-  /* géocodage de repli (Base Adresse Nationale — gratuit, sans clé) pour les lieux sans coordonnées */
+  /* géocodage de repli (Base Adresse Nationale - gratuit, sans clé) pour les lieux sans coordonnées */
   var geoCache={};
   function geocodeFR(q){
     if(geoCache.hasOwnProperty(q)) return Promise.resolve(geoCache[q]);
@@ -586,7 +586,7 @@
     if(s.id==="stations-velhop"){
       o.eyebrow=bikeSVG()+' <b style="color:#1fd99a">Vélhop</b> Strasbourg';
       o.metric=stdMetric();
-      o.body='<div class="sgsrc-note">Station <b>Vélhop</b> en libre-service — nombre de vélos disponibles en temps réel.</div>'+live;
+      o.body='<div class="sgsrc-note">Station <b>Vélhop</b> en libre-service - nombre de vélos disponibles en temps réel.</div>'+live;
       return o;
     }
     if(s.id==="occupation-parkings-temps-reel"){
@@ -701,7 +701,7 @@
   }
   function closeSheet(){ stopSheetLive(); sheet.classList.remove("show"); setTimeout(function(){ sheet.style.display="none"; },380); }
 
-  /* ════════════════ FENÊTRE PARKING — centrale, pro (type ChatGPT) ════════════════
+  /* ════════════════ FENÊTRE PARKING - centrale, pro (type ChatGPT) ════════════════
      Places libres en direct + logo P 3D + voiture sport noire animée + téléphone
      (joint depuis le jeu statique « parkings » via idsurfs) + horaires. @ By Brice Jct · Alpha OS */
   var _pkBuilt=false, _pkCtx=null, _pkTimer=null, _parkInfo=null, _parkInfoP=null;
@@ -797,7 +797,7 @@
       +'.sgpk-close:active{transform:scale(.98);color:#fff}';
     document.head.appendChild(st);
 
-    /* supercar RÉALISTE (profil générique — AUCUN logo, nom ni modèle de marque déposé) */
+    /* supercar RÉALISTE (profil générique - AUCUN logo, nom ni modèle de marque déposé) */
     function sgpkWheel(cx){ var sp=""; for(var a=0;a<10;a++){ sp+='<path d="M0 -2.2 L1.9 -9.3 L-1.9 -9.3 Z" fill="#434a57" transform="rotate('+(a*36)+')"/>'; }
       return '<g transform="translate('+cx+' 84)">'
         +'<circle r="18" fill="#0a0b0d"/><circle r="18" fill="none" stroke="#000" stroke-width="2.2"/>'     /* pneu */
@@ -876,7 +876,7 @@
       document.querySelector("#sgpk .sgpk-metric").style.display="none";
       document.querySelector("#sgpk .sgpk-bar").style.display="none";
       rows.innerHTML="";
-      if(!document.getElementById("sgpk-nd")){ var nd=document.createElement("div"); nd.id="sgpk-nd"; nd.className="sgpk-nodata"; nd.innerHTML="<b>Comptage indisponible</b> — ce parking n'a pas encore d'appareil de comptage automatique."; content.insertBefore(nd, rows); }
+      if(!document.getElementById("sgpk-nd")){ var nd=document.createElement("div"); nd.id="sgpk-nd"; nd.className="sgpk-nodata"; nd.innerHTML="<b>Comptage indisponible</b> - ce parking n'a pas encore d'appareil de comptage automatique."; content.insertBefore(nd, rows); }
     } else {
       var m=document.querySelector("#sgpk .sgpk-metric"); if(m) m.style.display="";
       var bb=document.querySelector("#sgpk .sgpk-bar"); if(bb) bb.style.display="";
@@ -933,7 +933,7 @@
     w.classList.remove("show"); setTimeout(function(){ w.style.display="none"; },320);
   }
 
-  /* ════════ FENÊTRE D'INFO générique PRO (centrée) — toutes les autres fiches (sauf parkings & caméras) ════════
+  /* ════════ FENÊTRE D'INFO générique PRO (centrée) - toutes les autres fiches (sauf parkings & caméras) ════════
      Réutilise le contenu déjà spécifique à chaque source (summarize + sgsrcDetail) dans une carte premium
      avec en-tête thématique coloré. @ By Brice Jct · Alpha OS */
   var _ifBuilt=false, _ifCtx=null, _ifTimer=null;
@@ -1079,11 +1079,11 @@
   }
 
   /* ═══════════════════════════════════════════════════════════════════════
-     MODULE CAMÉRAS — intégré au système de Sources de Strass Go
+     MODULE CAMÉRAS - intégré au système de Sources de Strass Go
      3 types de flux : (1) image JPG auto-refresh · (2) HLS/HTML5 vidéo ·
      (3) iFrame officiel (Skaping/ViewSurf-Joada/YouTube-nocookie).
      Aucune extraction de flux : uniquement embeds & fichiers publics officiels.
-     @ By Brice Jct · Alpha OS — add-on caméras
+     @ By Brice Jct · Alpha OS - add-on caméras
      ═══════════════════════════════════════════════════════════════════════ */
   var SGCAMS = (window.SGCAMS || []);
   var CAMCAP = 320;                 // plafond de pins affichés simultanément (perf)
@@ -1172,15 +1172,15 @@
     }catch(e){}
   }
 
-  /* ════════ LECTEUR — 3 TYPES DE FLUX ════════ */
+  /* ════════ LECTEUR - 3 TYPES DE FLUX ════════ */
   function camFlux(c){
-    if(c.status==="dirmp4")  return { t:2, mp4:c.mp4, poster:c.poster };           // Type 2 — HTML5 vidéo (MP4 public DIR)
-    if(c.status==="hls")     return { t:2, hls:c.hls, poster:c.poster||"" };        // Type 2 — HLS .m3u8 (flux public ouvert)
-    if(c.status==="windy")   return { t:3, src:"https://webcams.windy.com/webcams/public/embed/player/"+c.windy+"/day", img:"https://imgproxy.windy.com/_/full/plain/current/"+c.windy+"/original.jpg?v=2" }; // Type 1 — image
-    if(c.status==="dirjpg")  return { t:1, img:c.img };                             // Type 1 — image JPG
+    if(c.status==="dirmp4")  return { t:2, mp4:c.mp4, poster:c.poster };           // Type 2 - HTML5 vidéo (MP4 public DIR)
+    if(c.status==="hls")     return { t:2, hls:c.hls, poster:c.poster||"" };        // Type 2 - HLS .m3u8 (flux public ouvert)
+    if(c.status==="windy")   return { t:3, src:"https://webcams.windy.com/webcams/public/embed/player/"+c.windy+"/day", img:"https://imgproxy.windy.com/_/full/plain/current/"+c.windy+"/original.jpg?v=2" }; // Type 1 - image
+    if(c.status==="dirjpg")  return { t:1, img:c.img };                             // Type 1 - image JPG
     if(c.status==="viewsurf")return { t:3, src:"https://platforms5.joada.net/embeded/embeded.html?uuid="+c.joada+"&type=live&liveicon=1&vsheader=0&tz=Europe/Paris" }; // Type 3
     if(c.status==="youtube") return { t:3, src:"https://www.youtube-nocookie.com/embed/"+c.yt+"?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" };            // Type 3
-    if(c.status==="skaping") return { t:3, src:c.skaping };                         // Type 3 — iFrame Skaping officiel
+    if(c.status==="skaping") return { t:3, src:c.skaping };                         // Type 3 - iFrame Skaping officiel
     return { t:1, img:"" };
   }
   function typeLabel(t){ return t===1 ? "📷 Image live" : t===2 ? "🎞️ Vidéo live" : "🔴 Flux live"; }
@@ -1252,7 +1252,7 @@
       attachHls(document.getElementById("sgcam-media"), fx.hls);
     }
   }
-  /* HLS .m3u8 (flux publics ouverts) — hls.js chargé à la demande, support natif Safari sinon */
+  /* HLS .m3u8 (flux publics ouverts) - hls.js chargé à la demande, support natif Safari sinon */
   var _hlsLoading=null;
   function attachHls(video, url){
     if(!video || !url) return;
@@ -1344,7 +1344,7 @@
     setAll: function(on){ var s=byId["cam-all"]; if(!s) return false; if(typeof St==="undefined"||!St||!St.map) return false; active["cam-all"]=!!on; if(on){ showCam(s); } else { hideCam(s); } syncFab(); syncRow("cam-all"); updateCounters(); return true; },
     isActive: function(id){ try{ return !!active[id]; }catch(e){ return false; } },
     _loaded: function(){ var l=document.getElementById("sgcam-load"); if(l) l.style.display="none"; },
-    _imgerr: function(im){ var l=document.getElementById("sgcam-load"); if(l){ l.innerHTML='<span style="font-family:var(--fm);font-size:12px;color:#ff8a7a">Image momentanément indisponible — nouvelle tentative…</span>'; } },
+    _imgerr: function(im){ var l=document.getElementById("sgcam-load"); if(l){ l.innerHTML='<span style="font-family:var(--fm);font-size:12px;color:#ff8a7a">Image momentanément indisponible - nouvelle tentative…</span>'; } },
     _verr: function(v){
       /* repli robuste : si la vidéo ne peut pas se lire (codec/navigateur), on bascule sur la vignette JPG auto-rafraîchie */
       try{

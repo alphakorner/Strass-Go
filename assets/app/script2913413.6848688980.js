@@ -1,6 +1,6 @@
 
 /* ═══════════════════════════════════════════════════
-   Strass Go — app logic
+   Strass Go - app logic
    ═══════════════════════════════════════════════════ */
 "use strict";
 
@@ -98,12 +98,12 @@ function mapFallback(){
   });
 }
 function initMap(){
-  if(typeof L==="undefined"){ console.warn("Leaflet indisponible — carte désactivée (réseau)"); mapFallback(); return; }
+  if(typeof L==="undefined"){ console.warn("Leaflet indisponible - carte désactivée (réseau)"); mapFallback(); return; }
   St.map=L.map("map",{zoomControl:false,preferCanvas:true,attributionControl:false,maxZoom:20,
           tap:false,  /* désactive le tap Leaflet qui entre en conflit avec touch natif */
           tapTolerance:30})
           .setView([48.5839,7.7455],13);
-  // Fond PAR DÉFAUT : plan clair coloré style Waze (Esri World Street Map — gratuit, sans clé)
+  // Fond PAR DÉFAUT : plan clair coloré style Waze (Esri World Street Map - gratuit, sans clé)
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{
     maxZoom:20,maxNativeZoom:19,attribution:'Plan &copy; Esri · Données CTS / Eurométropole'
   }).addTo(St.map);
@@ -207,7 +207,7 @@ function sgShowStreet(la,ln){
 }
 /* ════════ BIBLIOTHÈQUE DE CURSEURS GPS (véhicules de PROFIL, look 3D façon Waze) ════════
    Illustrations de côté ombrées (dégradés = volume 3D). Elles restent DROITES et se
-   RETOURNENT selon le sens de déplacement (gauche/droite) — comme un vrai GPS/Waze.
+   RETOURNENT selon le sens de déplacement (gauche/droite) - comme un vrai GPS/Waze.
    Marques (Audi, BMW…) NON reproduites (logos = marques déposées) : silhouettes réalistes. */
 function _carSide(key, top, bot, roof){
   var g='cg_'+key, w='wh_'+key;
@@ -365,9 +365,9 @@ function initUserGeo(){
     if(St._uGeoAsk){ St._uGeoAsk=false;   // l'utilisateur a demandé → on explique l'échec (plus de silence)
       var c=e&&e.code, msg;
       if(typeof window.isSecureContext!=="undefined" && !window.isSecureContext){ msg="Localisation bloquée : ouvre Strass Go depuis le lien web (https), pas un fichier téléchargé."; }
-      else if(c===1){ msg="Localisation refusée — autorise-la pour Strass Go dans les réglages."; }
-      else if(c===3){ msg="Localisation trop longue — réessaie en extérieur."; }
-      else { msg="Position indisponible — vérifie que le GPS est activé."; }
+      else if(c===1){ msg="Localisation refusée - autorise-la pour Strass Go dans les réglages."; }
+      else if(c===3){ msg="Localisation trop longue - réessaie en extérieur."; }
+      else { msg="Position indisponible - vérifie que le GPS est activé."; }
       try{ if(typeof toast==="function") toast(msg); }catch(_){}
     }
     try{ var b=document.getElementById("geo-recenter"); if(b) b.classList.remove("locating"); }catch(_){}
@@ -380,7 +380,7 @@ function initUserGeo(){
     try{ navigator.geolocation.getCurrentPosition(onPos,onErr,{enableHighAccuracy:true,timeout:12000,maximumAge:0}); }catch(_){}
     try{ if(St.uWatch==null) St.uWatch=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,timeout:27000,maximumAge:0}); }catch(_){}
   };
-  /* NB : on NE demande PAS la position au chargement — la demande (fenêtre navigateur) part
+  /* NB : on NE demande PAS la position au chargement - la demande (fenêtre navigateur) part
      via le Portail d'autorisations à l'arrivée APRÈS authentification, ou au clic d'un bouton GPS. */
   // boussole : on PRIORISE l'orientation absolue (vraie, vers le nord) ; repli relatif seulement si l'absolu n'arrive jamais
   if(!(typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission==="function")){
@@ -671,7 +671,7 @@ function smoothStep(cur,tgt,maxM){
 /* TICK 0,5s : suivi temporel lissé.
    - jamais de téléport (vitesse plafonnée à une allure urbaine réaliste)
    - jamais de recul brutal : si la cible s'éloigne du prochain arrêt (prédiction qui glisse
-     entre 2 refresh), le véhicule ATTEND au lieu de reculer — sauf vrai re-routage. */
+     entre 2 refresh), le véhicule ATTEND au lieu de reculer - sauf vrai re-routage. */
 function tickVehicles(){
   if(!St.journeys.length) return;
   const now=Date.now();
@@ -733,7 +733,7 @@ function upsertVeh(j,t,now,rebuild){
 /* Fiche VÉHICULE complète (toutes les infos techniques) */
 function openVehModal(key, jFallback){
   const j=St.jmap.get(key)||jFallback;
-  if(!j){ try{ toast("Infos du véhicule indisponibles pour le moment — réessaie dans quelques secondes"); }catch(_){} return; }
+  if(!j){ try{ toast("Infos du véhicule indisponibles pour le moment - réessaie dans quelques secondes"); }catch(_){} return; }
   St.modalOpenedAt=Date.now(); window.__sgTapAt=St.modalOpenedAt;
   clearInterval(St.modalTimer);
   St.modalVeh=key; St.modalRef=null;
@@ -765,7 +765,7 @@ function openVehModal(key, jFallback){
     + R("Exploitant", esc(j.oper)||"CTS")
     + R("Réf. course", esc(j.jname))
     + R("Suivi temps réel", j.monitored==="false"?"non":"oui")
-    + '<div class="vpest" style="margin:12px 0 0">◆ Position estimée en direct'+(j.mode==="tram"?" · calée sur les rails":"")+' — l\'API CTS ne diffuse pas le GPS véhicule. Horaires & retards = données SIRI réelles.</div>'
+    + '<div class="vpest" style="margin:12px 0 0">◆ Position estimée en direct'+(j.mode==="tram"?" · calée sur les rails":"")+' - l\'API CTS ne diffuse pas le GPS véhicule. Horaires & retards = données SIRI réelles.</div>'
     + '</div>';
   document.getElementById("dep-refresh").style.display="none";
   document.getElementById("modal-bg").classList.add("show");
@@ -908,7 +908,7 @@ async function loadBusNetwork(){
   ];
   let gj=null;
   for(const u of urls){ try{ const r=await fetch(u); if(r.ok){ gj=await r.json(); break; } }catch(e){} }
-  if(!gj||!gj.features){ console.warn("[STRASS] tracé bus indisponible — fallback arrêts"); return; }
+  if(!gj||!gj.features){ console.warn("[STRASS] tracé bus indisponible - fallback arrêts"); return; }
   const pts=[];
   St.lineGeo.forEach((v,k)=>{ if(k.indexOf("B:")===0) St.lineGeo.delete(k); }); St.legCache.clear();
   for(const f of gj.features){
@@ -940,9 +940,9 @@ function sgPRDetail(name, free, cap){
   var body='<div style="display:flex;flex-direction:column;gap:12px">'
     + live
     + block("🅿️ C'est quoi un P+R ?",
-        "Un <b>parking-relais</b> (P+R) te permet de <b>garer ta voiture</b> en périphérie de Strasbourg, puis de rejoindre le centre <b>en tram ou en bus</b> — pour éviter les bouchons et le stationnement en ville.")
+        "Un <b>parking-relais</b> (P+R) te permet de <b>garer ta voiture</b> en périphérie de Strasbourg, puis de rejoindre le centre <b>en tram ou en bus</b> - pour éviter les bouchons et le stationnement en ville.")
     + block("🎟️ Comment ça marche ?",
-        "Avec un <b>ticket P+R</b>, le <b>stationnement</b> de la journée <b>+ un aller-retour</b> sur le réseau CTS sont inclus — pour le conducteur <b>et tous les passagers</b> de la voiture (jusqu'à 7 personnes). Un seul ticket pour toute la voiture. <i>Tarif de quelques euros la journée — vérifie le prix exact en cours sur cts-strasbourg.eu.</i>")
+        "Avec un <b>ticket P+R</b>, le <b>stationnement</b> de la journée <b>+ un aller-retour</b> sur le réseau CTS sont inclus - pour le conducteur <b>et tous les passagers</b> de la voiture (jusqu'à 7 personnes). Un seul ticket pour toute la voiture. <i>Tarif de quelques euros la journée - vérifie le prix exact en cours sur cts-strasbourg.eu.</i>")
     + block("📍 Où les trouver ?",
         "Les P+R sont situés aux <b>terminus de tram</b> autour de la ville (Rotonde, Ducs d'Alsace, Elsau, Baggersee, Krimmeri, Hoenheim Gare…), directement reliés à une ligne. Touche <b>« Voir sur la carte »</b> pour situer celui-ci.")
     + '</div>';
@@ -1075,7 +1075,7 @@ async function fetchModal(s){
   }).join("");
   document.getElementById("dep-refresh").textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
 
-  // Tarifs CTS (indicatifs) — billets utilisables sur cet arrêt
+  // Tarifs CTS (indicatifs) - billets utilisables sur cet arrêt
   const fares=document.createElement("div");
   fares.className="dep-fares";
   fares.innerHTML='<div class="df-h">🎟️ Billets CTS <span>indicatif</span></div>'
@@ -1107,7 +1107,7 @@ function loadUser(){
   const p=u.prefs||{};
   const sw=(id,v)=>{const e=document.getElementById(id); if(e)e.checked=(v!==false);}; // ON par défaut
   sw("pref-geo",p.geo); sw("pref-notif",p.notif); sw("pref-autosave",p.autosave);
-  // SOMBRE par défaut à chaque (re)connexion — le mode clair reste un choix de session
+  // SOMBRE par défaut à chaque (re)connexion - le mode clair reste un choix de session
   const pdk=document.getElementById("pref-dark"); if(pdk) pdk.checked=true;
   document.body.classList.remove("light");
   paintUser(u);
@@ -1126,7 +1126,7 @@ async function saveUser(){
   const u={first:g("acc-first"),last:g("acc-last"),birth:g("acc-birth"),email:g("acc-email"),phone:g("acc-phone"),address:g("acc-address"),city:g("acc-city"),
     prefs:{dark:ck("pref-dark"),geo:ck("pref-geo"),notif:ck("pref-notif"),autosave:ck("pref-autosave")}};
   if(!u.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(u.email)){ toast("Email invalide"); return; }
-  // on conserve l'identité déjà connue localement (provider, google_id) — le mot de passe en base n'est jamais écrasé ici
+  // on conserve l'identité déjà connue localement (provider, google_id) - le mot de passe en base n'est jamais écrasé ici
   try{const prev=JSON.parse(localStorage.getItem("sg_user")||"{}"); u.provider=prev.provider||"email"; if(prev.google_id)u.google_id=prev.google_id; if(prev.email) u.email=String(prev.email).trim().toLowerCase();}catch(e){}   // v85 : on n'enregistre JAMAIS sous un autre email
   try{localStorage.setItem("sg_user",JSON.stringify(u));}catch(e){}
   paintUser(u);
@@ -1140,7 +1140,7 @@ async function saveUser(){
   else toast("💾 Enregistré sur l'appareil · ⚠️ Supabase : "+((res&&res.err)||"non synchronisé"));
 }
 
-/* ── SUPABASE — profils clients + évènements (clé publishable + RLS) ── */
+/* ── SUPABASE - profils clients + évènements (clé publishable + RLS) ── */
 const SB_URL="https://vkxmpehsgkwcrxrndhsq.supabase.co";
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZreG1wZWhzZ2t3Y3J4cm5kaHNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0ODc3OTQsImV4cCI6MjA5NjA2Mzc5NH0.pG_5yOlHjwLEZI-PeNb49U69ZXzdUkRczyS25m2XV8Y";
 function sbReady(){
@@ -1256,7 +1256,7 @@ window.sgHashPass=sgHashPass;
 window.sgSalt=sgSalt;
 window.sgHydrateRow=sgHydrateFromRow;
 window.sgRefreshAccount=sgRefreshAccount;
-/* v85 — ISOLATION : données locales PROPRES À UN CLIENT (jamais partagées d'un compte à l'autre sur le même appareil) */
+/* v85 - ISOLATION : données locales PROPRES À UN CLIENT (jamais partagées d'un compte à l'autre sur le même appareil) */
 function sgWipeLocalAccount(){
   try{ ["sg_user","sc_favs","sg_cam_favs","sg_prem","sg_pay_oid"].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
   try{ St.favs=[]; if(window.updateFavBadge) updateFavBadge(); if(window.renderFavs) renderFavs(); }catch(e){}
@@ -1265,7 +1265,7 @@ function sgWipeLocalAccount(){
 }
 window.sgWipeLocalAccount=sgWipeLocalAccount;
 
-/* ════════ ESPACE ADMIN — comptes clients en temps réel (Supabase) ════════ */
+/* ════════ ESPACE ADMIN - comptes clients en temps réel (Supabase) ════════ */
 var sgAdmin={ users:[], chan:null, poll:null, q:"", f:"all", blocked:{}, pw:{}, notes:{}, vip:{}, sel:{}, selMode:false, sort:"recent", dense:false };
 function sgEl(id){ return document.getElementById(id); }
 function sgEsc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
@@ -1281,7 +1281,7 @@ function sgInitials(u){
   if(f||l) return ((f[0]||"")+(l[0]||"")).toUpperCase();
   var e=(u.email||"").trim(); return e?e[0].toUpperCase():"?";
 }
-/* v89 — état « bloqué » (stocké dans la table existante auth_events : aucun changement SQL) */
+/* v89 - état « bloqué » (stocké dans la table existante auth_events : aucun changement SQL) */
 var SG_BLK_TYPES=["admin_block","admin_unblock"];
 function sgBlkLocal(){ try{ return JSON.parse(localStorage.getItem("sg_blocked_local")||"{}")||{}; }catch(e){ return {}; } }
 function sgBlkLocalSet(email,on){ try{ var m=sgBlkLocal(); if(on) m[email]=1; else delete m[email]; localStorage.setItem("sg_blocked_local",JSON.stringify(m)); }catch(e){} }
@@ -1431,7 +1431,7 @@ function sgAdminStats(){
 function sgDevSummary(u){
   var d=u&&u.device;
   var seen=sgAgo(u.last_login||u.device_at||u.created_at);
-  if(!d||typeof d!=="object") return '<div class="d">📡 Appareil : — '+(seen?('· '+sgEsc(seen)):'')+'</div>';
+  if(!d||typeof d!=="object") return '<div class="d">📡 Appareil : - '+(seen?('· '+sgEsc(seen)):'')+'</div>';
   var os=((d.os||"")+(d.os_version?(" "+d.os_version):"")).trim();
   var parts=[d.type||d.model||"Appareil"]; if(os) parts.push(os);
   if(sgIsOnline(u)) parts.push('<b>● en ligne</b>'); else if(seen) parts.push(seen);
@@ -1607,7 +1607,7 @@ function sgAdminClose(){
   sgAdminUnsubscribe();
   clearInterval(sgAdmin.poll); sgAdmin.poll=null;
 }
-/* — Console animée de la page de connexion admin — */
+/* - Console animée de la page de connexion admin - */
 var sgTerm={timer:null,i:0};
 var SG_TERM_LINES=[
   ["g","secure-shell ················ established"],
@@ -1640,7 +1640,7 @@ function sgTermTick(){
 }
 function sgTermStart(){ var b=sgEl("admlg-term-body"); if(b) b.innerHTML=""; sgTerm.i=0; clearInterval(sgTerm.timer); sgTermTick(); sgTerm.timer=setInterval(sgTermTick,720); }
 function sgTermStop(){ clearInterval(sgTerm.timer); sgTerm.timer=null; }
-/* — Page de connexion admin (remplace la modale) — */
+/* - Page de connexion admin (remplace la modale) - */
 function sgLoginLegal(show){ var w=sgEl("adm-login-legal"); if(w) w.classList.toggle("show",!!show); }
 function sgLoginOpen(){
   if(window.SGHUB&&SGHUB.resume()) return;                 // session admin encore valide (15 min) → console directe
@@ -1656,7 +1656,7 @@ function sgLoginClose(){ var p=sgEl("adm-login"); if(p) p.classList.remove("open
 function sgLoginEnter(){
   var i=sgEl("adm-code"); var v=i?i.value.trim():"";
   if(window.SGHUB){
-    var left=SGHUB.lockLeft(); if(left>0){ toast("⏳ Trop d'essais — réessaie dans "+Math.ceil(left/1000)+" s"); if(i){ i.value=""; } return; }
+    var left=SGHUB.lockLeft(); if(left>0){ toast("⏳ Trop d'essais - réessaie dans "+Math.ceil(left/1000)+" s"); if(i){ i.value=""; } return; }
     var res=SGHUB.check(v);
     if(res==="ok"){ sgLoginClose(); SGHUB.open(); return; }
     if(res==="locked"){ toast("⏳ Accès verrouillé temporairement"); return; }
@@ -1668,7 +1668,7 @@ function sgLoginEnter(){
 }
 function sgAdminInit(){
   var trig=sgEl("hxb-admin"); if(trig) trig.addEventListener("click", sgLoginOpen);                       // @ Brice (1 clic)
-  var mf=sgEl("sg-foot-admin"); if(mf) mf.addEventListener("dblclick", sgLoginOpen);                       // @ Brice (menu · le « g » de Strasbourg) — double-clic
+  var mf=sgEl("sg-foot-admin"); if(mf) mf.addEventListener("dblclick", sgLoginOpen);                       // @ Brice (menu · le « g » de Strasbourg) - double-clic
   var lx=sgEl("admlg-x");       if(lx) lx.addEventListener("click", sgLoginClose);
   var lgo=sgEl("adm-login-go"); if(lgo) lgo.addEventListener("click", sgLoginEnter);
   var lok=sgEl("adm-login-ok"); if(lok) lok.addEventListener("click", sgLoginEnter);
@@ -1725,7 +1725,7 @@ function sgAdminInit(){
     if(act==="delete"){
       if(!await sgConfirm({icon:"🗑️",title:"Supprimer "+lab+" ?",html:"Suppression <b>définitive</b> des comptes sélectionnés. Irréversible.",ok:"Supprimer définitivement"})) return;
       var okn=0, last=""; for(var i=0;i<rows.length;i++){ var r=await sgDeleteProfile(rows[i].email); if(r.ok) okn++; else last=r.err; }
-      sgAdmin.sel={}; sgAdmin.selMode=false; sgAdminRender(); toast(okn===n?("🗑️ "+okn+" compte(s) supprimé(s)"):("⚠️ "+okn+"/"+n+" supprimé(s) — "+last));
+      sgAdmin.sel={}; sgAdmin.selMode=false; sgAdminRender(); toast(okn===n?("🗑️ "+okn+" compte(s) supprimé(s)"):("⚠️ "+okn+"/"+n+" supprimé(s) - "+last));
     } else if(act==="block"||act==="unblock"){
       var on=(act==="block");
       if(!await sgConfirm({icon:on?"⛔":"🔓",warn:true,title:(on?"Bloquer ":"Débloquer ")+lab+" ?",html:on?"Ces clients ne pourront plus se connecter.":"Ces clients pourront se reconnecter.",ok:on?"Oui, bloquer":"Oui, débloquer"})) return;
@@ -1744,7 +1744,7 @@ function sgAdminInit(){
     as.disabled=true; as.classList.add("busy");
     Promise.resolve(window.sgSbSync?window.sgSbSync():{ok:false,err:"indisponible"}).then(function(res){
       as.disabled=false; as.classList.remove("busy");
-      if(res&&res.ok){ toast("✅ Supabase OK — lecture ET écriture — synchronisé"); sgAdminLoad(true); }
+      if(res&&res.ok){ toast("✅ Supabase OK - lecture ET écriture - synchronisé"); sgAdminLoad(true); }
       else { var pre=(res&&res.stage==="write")?"écriture refusée":((res&&res.stage==="read")?"lecture refusée":"échec"); toast("⚠️ Supabase ("+pre+") : "+((res&&res.err)||"lance le SQL")); }
     });
   });
@@ -1806,7 +1806,7 @@ async function sbSyncAll(){
   const c=sbReady(); if(!c) return {ok:false,err:"client indisponible (réseau ou librairie non chargée)"};
   try{
     const test=await c.from("profiles").select("email").limit(1);    // 1) test LECTURE
-    if(test.error) return {ok:false,stage:"read",err:(test.error.message||"lecture refusée — lance le SQL (politiques RLS)")};
+    if(test.error) return {ok:false,stage:"read",err:(test.error.message||"lecture refusée - lance le SQL (politiques RLS)")};
     const probe={ email:"__sg_probe__@strassgo.local", first_name:"probe", provider:"email", updated_at:new Date().toISOString() };
     const w=await c.from("profiles").upsert(probe,{onConflict:"email"}); // 2) test ÉCRITURE réel
     if(w.error) return {ok:false,stage:"write",err:w.error.message};
@@ -1968,7 +1968,7 @@ function busSVG(body,glass){
    +busWheel(72,92)+busWheel(196,92)
    +'</svg>';
 }
-/* version simplifiée (petit marqueur carte) — même livrée cyan/blanc */
+/* version simplifiée (petit marqueur carte) - même livrée cyan/blanc */
 function busMarkerSVG(){
   return '<svg class="vbus" viewBox="0 0 54 34" xmlns="http://www.w3.org/2000/svg">'
    +'<defs><linearGradient id="vbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b67f84"/><stop offset=".5" stop-color="#956368"/><stop offset="1" stop-color="#7d4e53"/></linearGradient></defs>'
@@ -2216,12 +2216,12 @@ async function openAirDetail(){
       +"&current=european_aqi,pm2_5,pm10,nitrogen_dioxide,ozone,sulphur_dioxide,carbon_monoxide&timezone=Europe%2FParis";
     const d=(await sgFetchJSON(u)).current||{};
     const aqi=Math.round(d.european_aqi||0), cat=aqiCat(aqi);
-    const advice = aqi<=20?"Air excellent — profitez-en dehors sans réserve."
-      : aqi<=40?"Bonne qualité — conditions idéales pour bouger."
-      : aqi<=60?"Qualité moyenne — ok pour la plupart, vigilance pour les personnes sensibles."
-      : aqi<=80?"Air dégradé — limitez les efforts intenses prolongés en extérieur."
-      : aqi<=100?"Mauvais — personnes sensibles : réduisez les sorties."
-      : "Très mauvais — évitez les efforts en extérieur.";
+    const advice = aqi<=20?"Air excellent - profitez-en dehors sans réserve."
+      : aqi<=40?"Bonne qualité - conditions idéales pour bouger."
+      : aqi<=60?"Qualité moyenne - ok pour la plupart, vigilance pour les personnes sensibles."
+      : aqi<=80?"Air dégradé - limitez les efforts intenses prolongés en extérieur."
+      : aqi<=100?"Mauvais - personnes sensibles : réduisez les sorties."
+      : "Très mauvais - évitez les efforts en extérieur.";
     const R=320, frac=Math.min(1,aqi/120), off=R*(1-frac);
     const gauge='<div class="aq-gauge"><svg width="120" height="120" viewBox="0 0 120 120">'
       +'<circle cx="60" cy="60" r="51" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="11"/>'
@@ -2323,7 +2323,7 @@ function moveNavInd(){
 
 function startLoops(){
   refreshVeh();
-  // fetch données API toutes les 15s (limite CTS : 1 req/15s — au-delà = ban, et l'API ne change pas plus vite)
+  // fetch données API toutes les 15s (limite CTS : 1 req/15s - au-delà = ban, et l'API ne change pas plus vite)
   St.timer=setInterval(refreshVeh,15000);
   // mouvement + mini-map recalculés toutes les 0,5s → glissement continu
   St.vtick=setInterval(()=>{tickVehicles();tickMini();tickLanding();},500);
@@ -2371,8 +2371,8 @@ function toast(msg){
 function shareCurrent(){
   const c=St.shareCtx||{}, url=location.href.split("#")[0];
   let text;
-  if(c.type==="veh") text=(c.mode==="tram"?"🚊 Tram ":"🚌 Bus ")+(c.line||"")+" → "+(c.dest||"")+" — en direct sur Strass Go";
-  else text="🚏 "+(c.name||"Arrêt CTS")+" — prochains passages bus & tram en direct sur Strass Go";
+  if(c.type==="veh") text=(c.mode==="tram"?"🚊 Tram ":"🚌 Bus ")+(c.line||"")+" → "+(c.dest||"")+" - en direct sur Strass Go";
+  else text="🚏 "+(c.name||"Arrêt CTS")+" - prochains passages bus & tram en direct sur Strass Go";
   if(navigator.share){ navigator.share({title:"Strass Go",text,url}).catch(()=>{}); }
   else { try{navigator.clipboard.writeText(text+" "+url);}catch(e){} toast("🔗 Lien copié"); }
 }
@@ -2421,7 +2421,7 @@ async function checkFavAlerts(){
         if(mins<=ALERT_MIN && mins>=0){
           const k=f.ref+"|"+line+"|"+dest+"|"+Math.round(exp/60000);
           if(!notified.has(k)){ notified.add(k);
-            fireNotif("🚍 "+(line||"Bus")+" → "+dest, (mins<=0?"À quai — ":"Dans "+mins+" min — ")+f.name); }
+            fireNotif("🚍 "+(line||"Bus")+" → "+dest, (mins<=0?"À quai - ":"Dans "+mins+" min - ")+f.name); }
         }
       }
     }catch(e){}
@@ -2442,7 +2442,7 @@ function registerSW(){
       nw.addEventListener("statechange", function(){
         if(nw.state==="installed" && navigator.serviceWorker.controller && !window.__sgReloaded){
           window.__sgReloaded=true;
-          try{ toast("🔄 Mise à jour — rechargement…"); }catch(e){}
+          try{ toast("🔄 Mise à jour - rechargement…"); }catch(e){}
           if(!/Instagram|FBAN|FBAV|Snapchat|TikTok/.test(navigator.userAgent||""))
             setTimeout(function(){ location.reload(); }, 400);
         }
@@ -2523,7 +2523,7 @@ function boot(){
     try{const s=localStorage.getItem("sc_proxy");if(s&&s.length>10){window.PROXY=s;}}catch(e){}
   }
   if(/COLLE-TON-URL/i.test(PROXY)){
-    // Onboarding inline minimal — pas de plein écran, juste un overlay discret
+    // Onboarding inline minimal - pas de plein écran, juste un overlay discret
     document.body.insertAdjacentHTML("beforeend",`
       <div id="ob" style="position:fixed;inset:0;background:rgba(8,11,18,.97);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;font-family:'Sora',sans-serif">
         <div style="max-width:440px;width:100%;background:#0c1020;border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:28px">
@@ -2554,7 +2554,7 @@ function boot(){
   mainBoot();
 }
 function mainBoot(){
-  /* ══ PORTAIL D'AUTORISATIONS — séquentiel + bloquant ══
+  /* ══ PORTAIL D'AUTORISATIONS - séquentiel + bloquant ══
      Géolocalisation PUIS notifications, l'une après l'autre. AUCUN chargement tiers
      (carte, CTS, météo, tuiles), AUCUNE boucle de fond, AUCUN accueil d'app tant que
      le client n'a pas répondu (oui OU non) aux DEUX demandes. Redemandé à CHAQUE connexion.
@@ -2598,7 +2598,7 @@ function mainBoot(){
     try{ switchView("home"); }catch(_){}                  // toujours l'ACCUEIL (météo + mini-carte), jamais Compte/Carte
     el.classList.add("hide");
     setTimeout(()=>{ if(el.classList.contains("hide")) el.style.display="none"; if(St.mini) St.mini.invalidateSize();   /* v85 : si le client s'est déconnecté entre-temps, on ne recache pas la landing */ if(St.map) St.map.invalidateSize(); moveNavInd(); },650);
-    /* PORTAIL D'AUTORISATIONS (GPS + notifications) À L'ARRIVÉE, après l'authentification — 1× par session.
+    /* PORTAIL D'AUTORISATIONS (GPS + notifications) À L'ARRIVÉE, après l'authentification - 1× par session.
        Ouvre la vraie fenêtre du navigateur pour la localisation, puis lance le suivi GPS. */
     try{
       if(window.SGGate && !window.SGGate._shownThisSession){

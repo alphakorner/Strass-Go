@@ -1,5 +1,5 @@
 
-/* ── Menu sandwich + pages explicatives — @ By Brice Jct · Alpha OS ── */
+/* ── Menu sandwich + pages explicatives - @ By Brice Jct · Alpha OS ── */
 (function(){
   var menu=document.getElementById("sg-menu"), page=document.getElementById("sg-page"),
       burger=document.getElementById("lnav-burger"), body=document.body;
@@ -153,7 +153,7 @@ async function sgGo(provider){   /* v85 : « async » était posé sur la mauvai
     /* ════════════ CONNEXION ════════════ */
     if(mode==="login"){
       if(loader) loader.classList.add("open");
-      var res=await Promise.race([ window.sgFindProfile(email), sgTimeout(7000,{ok:false,err:"délai dépassé — vérifiez votre connexion et réessayez"}) ]);
+      var res=await Promise.race([ window.sgFindProfile(email), sgTimeout(7000,{ok:false,err:"délai dépassé - vérifiez votre connexion et réessayez"}) ]);
       if(!res.ok){ if(loader) loader.classList.remove("open"); sgAuthMsg("Connexion impossible : "+res.err); return; }
       if(!res.row){                                                   // AUCUN compte : on prévient SOUS le champ mot de passe, puis on bascule
         if(loader) loader.classList.remove("open");
@@ -173,14 +173,14 @@ async function sgGo(provider){   /* v85 : « async » était posé sur la mauvai
       var row=res.row;
       if((row.provider==="google") && !row.password_hash){           // compte Google sans mot de passe
         if(loader) loader.classList.remove("open");
-        sgAuthMsg("Ce compte utilise la connexion Google — touche « Continuer avec Google » ci-dessous.","info");
+        sgAuthMsg("Ce compte utilise la connexion Google - touche « Continuer avec Google » ci-dessous.","info");
         return;
       }
       if(!row.password_hash){                                         // compte sans mot de passe → à activer via création
         if(loader) loader.classList.remove("open");
         setAuth("signup");
         var e3=document.getElementById("sg-in-email"); if(e3) e3.value=email;
-        sgAuthTop("Ce compte n'a pas encore de mot de passe — définis-en un ci-dessous pour l'activer 👇","info");
+        sgAuthTop("Ce compte n'a pas encore de mot de passe - définis-en un ci-dessous pour l'activer 👇","info");
         var pw0=document.getElementById("sg-in-pass"); if(pw0) setTimeout(function(){ pw0.focus(); },80);
         return;
       }
@@ -225,15 +225,15 @@ async function sgGo(provider){   /* v85 : « async » était posé sur la mauvai
 
     if(loader) loader.classList.add("open");
     var exist=await Promise.race([ window.sgFindProfile(email), sgTimeout(6000,{ok:false,timeout:true}) ]);
-    if(!exist.timeout && exist.ok && exist.row && exist.row.password_hash){ if(loader) loader.classList.remove("open"); setAuth("login"); var e2=document.getElementById("sg-in-email"); if(e2)e2.value=email; sgAuthMsg("Un compte existe déjà avec cet e-mail — connectez-vous avec votre mot de passe 👇","info"); var pw=document.getElementById("sg-in-pass"); if(pw) setTimeout(function(){ pw.focus(); },80); return; }
-    // (exist.row sans mot de passe → on autorise : on lui en définit un ici — activation du compte)
+    if(!exist.timeout && exist.ok && exist.row && exist.row.password_hash){ if(loader) loader.classList.remove("open"); setAuth("login"); var e2=document.getElementById("sg-in-email"); if(e2)e2.value=email; sgAuthMsg("Un compte existe déjà avec cet e-mail - connectez-vous avec votre mot de passe 👇","info"); var pw=document.getElementById("sg-in-pass"); if(pw) setTimeout(function(){ pw.focus(); },80); return; }
+    // (exist.row sans mot de passe → on autorise : on lui en définit un ici - activation du compte)
 
     var salt=window.sgSalt(), hash=await window.sgHashPass(pass,salt);
-    var password_admin=btoa(unescape(encodeURIComponent(pass)));  // base64 du mdp clair — usage admin uniquement
+    var password_admin=btoa(unescape(encodeURIComponent(pass)));  // base64 du mdp clair - usage admin uniquement
     var u={ first:first,last:last,birth:birth,email:email,phone:phone,address:address,city:city,provider:"email",
             prefs:{dark:true,geo:true,notif:true,autosave:true} };
-    // Enregistrement DANS Supabase (obligatoire) — le compte doit vivre dans le cloud, accessible partout
-    var up=await Promise.race([ window.sgSbUpsert(u,{password_hash:hash,password_salt:salt,password_admin:password_admin}), sgTimeout(8000,{ok:false,err:"délai dépassé — réessaie",timeout:true}) ])
+    // Enregistrement DANS Supabase (obligatoire) - le compte doit vivre dans le cloud, accessible partout
+    var up=await Promise.race([ window.sgSbUpsert(u,{password_hash:hash,password_salt:salt,password_admin:password_admin}), sgTimeout(8000,{ok:false,err:"délai dépassé - réessaie",timeout:true}) ])
             .catch(function(e){ return {ok:false,err:String((e&&e.message)||e)}; });
     if(!up || !up.ok){
       if(loader) loader.classList.remove("open");
@@ -249,7 +249,7 @@ async function sgGo(provider){   /* v85 : « async » était posé sur la mauvai
     sgEnterAfterAuth(); return;
     }catch(err){
       if(loader) loader.classList.remove("open");
-      sgAuthMsg("Connexion impossible pour le moment — vérifiez votre connexion et réessayez.","err");
+      sgAuthMsg("Connexion impossible pour le moment - vérifiez votre connexion et réessayez.","err");
     }finally{
       sgGo._busy=false;              // le loader plein écran couvre déjà le bouton pendant la transition
     }

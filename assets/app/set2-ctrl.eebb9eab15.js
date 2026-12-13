@@ -75,7 +75,7 @@ var PAGES={
       + rowAction("🗑️","Vider le cache & recharger","Libère l'espace, garde ton compte","clearcache")
       + rowAction("♻️","Réinitialiser mes préférences","Remet les réglages par défaut","resetprefs",true)
       + '</div>'
-      + '<p class="set2-about" style="margin-top:16px">Strass Go — navigation strasbourgeoise tout-en-un.<br>Bus &amp; tram CTS, trafic, parkings, caméras, Vélhop, météo.<br><b>@ Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</b></p>';
+      + '<p class="set2-about" style="margin-top:16px">Strass Go - navigation strasbourgeoise tout-en-un.<br>Bus &amp; tram CTS, trafic, parkings, caméras, Vélhop, météo.<br><b>@ Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</b></p>';
   }}
 };
 

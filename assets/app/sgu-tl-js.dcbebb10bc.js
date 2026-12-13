@@ -1,10 +1,10 @@
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   u_tl — Landing (avant authentification) : TOUTES les options de Strass Go
+   u_tl - Landing (avant authentification) : TOUTES les options de Strass Go
    présentées dans la frise « Timeline » (structure, sticky, ligne animée au
    scroll : reprise à l'identique du composant fourni, réécrite en JS natif,
    sans React / Tailwind / CDN). Textes = uniquement ce que l'app fait déjà
-   (repris des sections existantes de la landing) — aucune donnée inventée.
+   (repris des sections existantes de la landing) - aucune donnée inventée.
    @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
    ═══════════════════════════════════════════════════════════════════════════ */
 (function(){
@@ -162,7 +162,7 @@ var tries=0;
     b.setAttribute("data-cta1","1"); b.setAttribute("data-sg-tab","signup");
     var big=b.classList.contains("big")||b.id==="cta-discover"||b.classList.contains("sg-signup");
     var compact=b.classList.contains("lx-signin");
-    b.innerHTML=(compact?"Créer un compte":LBL)+(big?" "+ARW:""); b.setAttribute("aria-label",LBL+" — inscription ou connexion");
+    b.innerHTML=(compact?"Créer un compte":LBL)+(big?" "+ARW:""); b.setAttribute("aria-label",LBL+" - inscription ou connexion");
     if(big && !(b.nextElementSibling&&b.nextElementSibling.classList.contains("cta-note"))){
       var p=d.createElement("p"); p.className="cta-note"; p.innerHTML=NOTE.split(" · ").map(function(s,i,a){ return '<span class="cn-s">'+s+(i<a.length-1?" ·":"")+"</span>"; }).join(" "); b.parentNode.insertBefore(p,b.nextSibling);
       /* bouton dédié aux clients qui reviennent : « J'ai déjà un compte » (verre irisé) */
@@ -209,7 +209,7 @@ var tries=0;
     w.style.setProperty("height",avail+"px","important"); w.style.setProperty("top","auto","important"); d.documentElement.classList.add("sg-hero-ok"); }
   var ft=0; window.addEventListener("resize",function(){ clearTimeout(ft); ft=setTimeout(fitHero,120); });
   try{ run(); fitHero(); }catch(_){}   /* dès que le script est lu : textes définitifs + taille calculée, avant le premier affichage */
-  /* v11.4 · profondeur « 4D » : reflet de vitre + légère inclinaison suivant le téléphone (Android) — coupé si « réduire les animations » */
+  /* v11.4 · profondeur « 4D » : reflet de vitre + légère inclinaison suivant le téléphone (Android) - coupé si « réduire les animations » */
   function depth(){ var sh=d.querySelector("#sgl .lx-shell"), v=d.getElementById("lxView"); if(!sh||!v||v.querySelector(".ip-glare")) return;
     var g=d.createElement("span"); g.className="ip-glare"; g.setAttribute("aria-hidden","true"); v.appendChild(g);
     if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

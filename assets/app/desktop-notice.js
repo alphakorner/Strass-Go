@@ -5,7 +5,6 @@
   try { if (sessionStorage.getItem("sg-dn-seen")) return; } catch (e) {}
   if (!window.matchMedia || !matchMedia("(min-width:768px)").matches) return;
   if (/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return;
-  d.classList.add("sg-dn-on");
   function build() {
     if (document.getElementById("sg-dn")) return;
     var w = document.createElement("div");
@@ -25,12 +24,13 @@
       '</div>' +
       '<div class="dn-qr"><div class="dn-qr-box"><img src="assets/img/qr-strassgo.svg" width="158" height="158" alt="QR code pour ouvrir strassgo.fr sur ton téléphone"></div><span>strassgo.fr</span></div>' +
       '</div>';
-    document.body.appendChild(w);
+    document.documentElement.appendChild(w);
+    w.classList.add("dn-show"); w.style.setProperty("display", "flex", "important"); document.body.style.overflow = "hidden";
     var go = w.querySelector(".dn-go");
     function close() {
       try { sessionStorage.setItem("sg-dn-seen", "1"); } catch (e) {}
       w.classList.add("dn-out");
-      setTimeout(function () { d.classList.remove("sg-dn-on"); w.remove(); }, 240);
+      setTimeout(function () { document.body.style.overflow = ""; w.remove(); }, 240);
       document.removeEventListener("keydown", onKey);
     }
     function onKey(e) { if (e.key === "Escape") close(); if (e.key === "Tab") { e.preventDefault(); (document.activeElement === go ? w.querySelector(".dn-x") : go).focus(); } }

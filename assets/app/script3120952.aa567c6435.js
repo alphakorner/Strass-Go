@@ -109,7 +109,7 @@
     collect().then(function(){ push(); startLoop(); });
   }
 
-  /* — carte de consentement — */
+  /* - carte de consentement - */
   var bg=document.getElementById("sgc-bg");
   function show(){ if(bg) bg.classList.add("show"); }
   function hide(){ if(bg) bg.classList.remove("show"); }
@@ -144,7 +144,7 @@
   else maybeConsent();
 })();
 
-/* ───────── 2) FICHE CLIENT (admin · page plein écran) — v89 ───────── */
+/* ───────── 2) FICHE CLIENT (admin · page plein écran) - v89 ───────── */
 (function(){
   "use strict";
   function E(s){ return (window.sgEsc?sgEsc(String(s==null?"":s)):String(s==null?"":s)); }
@@ -243,7 +243,7 @@
       +fT("Créé le",D(row.created_at,true))
       +fT("Dernière connexion",row.last_login?D(row.last_login,true):"")
       +'</div>'+fT("Préférences",prefs.join("  ·  "),true);
-    var pwShow='<div class="sgcust-f full pw"><label>Mot de passe du client</label><span class="v">'+(passAdmin?E(passAdmin):'<span class="mut" style="font-size:13px;letter-spacing:0">Pas encore capturé</span>')+'</span><div class="sub">'+(passAdmin?'À communiquer au client s\'il oublie son mot de passe.':'Compte ancien : le mot de passe n\'est stocké que haché. Il s\'affichera ici dès la prochaine connexion du client — ou définis-en un nouveau ci-dessous.')+'</div></div>'
+    var pwShow='<div class="sgcust-f full pw"><label>Mot de passe du client</label><span class="v">'+(passAdmin?E(passAdmin):'<span class="mut" style="font-size:13px;letter-spacing:0">Pas encore capturé</span>')+'</span><div class="sub">'+(passAdmin?'À communiquer au client s\'il oublie son mot de passe.':'Compte ancien : le mot de passe n\'est stocké que haché. Il s\'affichera ici dès la prochaine connexion du client - ou définis-en un nouveau ci-dessous.')+'</div></div>'
       +'<div class="sgcust-f full"><label>Modifier le mot de passe</label><div class="a2-pwbox"><input id="a2-newpw" type="text" placeholder="Nouveau mot de passe" autocomplete="off" autocapitalize="off" spellcheck="false"/><button class="a2-btn y" type="button" data-act="pw" data-haptic="strong">Sauvegarder</button></div></div>';
     var favs=(row.favorites&&row.favorites.length)?row.favorites:[];
     var actions='<div class="a2-act">'

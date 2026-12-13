@@ -1,6 +1,6 @@
 /* Strass Go · message « app mobile » pour ordinateur et tablette */
 #sg-dn{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(1200px 700px at 50% 0%,rgba(80,120,255,.18),transparent 60%),rgba(4,4,6,.72);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);font-family:Sora,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f2f2f2}
-@media (min-width:768px){html.sg-dn-on #sg-dn{display:flex}html.sg-dn-on body{overflow:hidden}}
+@media (min-width:768px){#sg-dn.dn-show{display:flex}}
 #sg-dn .dn-card{position:relative;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;max-width:820px;width:100%;padding:44px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
 #sg-dn .dn-kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#a8b4ff;margin:0 0 14px}
 #sg-dn .dn-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:sgDnPulse 2s infinite}
@@ -18,9 +18,9 @@
 #sg-dn .dn-qr-box img{display:block;width:100%;height:100%}
 #sg-dn .dn-qr span{font-size:13px;color:#a1a1aa}
 #sg-dn .dn-x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer}
-@media (prefers-reduced-motion:no-preference){html.sg-dn-on #sg-dn{animation:sgDnFade .35s ease both}#sg-dn .dn-card{animation:sgDnUp .55s cubic-bezier(.2,.8,.2,1) both}#sg-dn .dn-qr-box{animation:sgDnUp .7s .12s cubic-bezier(.2,.8,.2,1) both}#sg-dn.dn-out{animation:sgDnFade .25s ease reverse both}}
+@media (prefers-reduced-motion:no-preference){#sg-dn.dn-show{animation:sgDnFade .35s ease both}#sg-dn .dn-card{animation:sgDnUp .55s cubic-bezier(.2,.8,.2,1) both}#sg-dn .dn-qr-box{animation:sgDnUp .7s .12s cubic-bezier(.2,.8,.2,1) both}#sg-dn.dn-out{animation:sgDnFade .25s ease reverse both}}
 @media (prefers-reduced-motion:reduce){#sg-dn .dn-dot{animation:none}}
 @keyframes sgDnFade{from{opacity:0}to{opacity:1}}
 @keyframes sgDnUp{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes sgDnPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-@media (max-width:860px){#sg-dn .dn-card{grid-template-columns:1fr;padding:36px 28px;text-align:center}#sg-dn ol{justify-items:center}#sg-dn .dn-actions{justify-content:center}}
+#sg-dn .dn-card{text-align:left}
